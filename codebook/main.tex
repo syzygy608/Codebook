@@ -1,0 +1,104 @@
+\documentclass[10pt, a4paper, twocolumn, oneside]{article}
+\title{CCU\_AnNinMiRu codebook}
+\setlength{\columnsep}{10pt}
+\setlength{\columnseprule}{0.3pt} 
+\author{}
+\date{}
+\usepackage{amsthm, amssymb, amsmath}
+\usepackage{mathtools}
+\usepackage{listings}
+\usepackage{import}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[Glenn]{fncychap}
+\usepackage{fancyhdr}
+\usepackage[left = 1.2cm, right = 1.2cm, top = 1.5cm, bottom = 1.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont={Noto Sans TC-Medium},AutoFakeSlant]{Noto Sans TC-Regular}
+\setmonofont{JetBrains Mono Regular}
+\setlength{\parindent}{0pt}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{1.0, 0.97, 0.91}
+
+\lstdefinestyle{mystyle}
+{
+    backgroundcolor = \color{backcolour},   
+    commentstyle = \color{codegreen},
+    keywordstyle = \color{magenta},
+    numberstyle = \tiny\color{codegray},
+    stringstyle = \color{codepurple},
+    basicstyle = \ttfamily\footnotesize,
+    breakatwhitespace = false,         
+    breaklines = true,                 
+    captionpos = b,                    
+    keepspaces = true,                 
+    numbers = none,                    
+    numbersep = 5pt,                  
+    showspaces = false,                
+    showstringspaces = false,
+    showtabs = false,                  
+    tabsize = 2
+}
+
+\lstset{style = mystyle}
+
+\begin{document}
+\pagestyle{fancy}
+\fancyfoot{}
+\fancyhead[L]{National Chung Cheng University AnNinMiRu}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\contentsname}{Contents} 
+
+\tableofcontents
+
+\section{Basic Skill}
+
+\subsection{Preparation}
+\lstinputlisting[language = C++]{basic/prepare.cpp}
+
+\subsection{Fast IO}
+\lstinputlisting[language = C++]{basic/fastread.cpp}
+
+\subsection{Useful Buildin Function}
+\lstinputlisting[language = C++]{basic/something.cpp}
+\lstinputlisting[language = C++]{basic/array_relate.cpp}
+\lstinputlisting[language = C++]{basic/string_relate.cpp}
+\lstinputlisting[language = C++]{basic/bits.cpp}
+
+\subsection{STL}
+
+bitset
+\lstinputlisting[language = C++]{stl/bitset.cpp}
+
+list
+\lstinputlisting[language = C++]{stl/list.cpp}
+
+set\_union/intersection/difference/symmetric\_difference\\
+將 A 和 B 兩個集合的聯集, 交集, 差集, 對稱差集 複製到 C 序列上\\
+\begin{lstlisting}[language = C++]
+// set\_union(A集合頭, 尾, B集合頭, 尾, C序列頭)
+auto i = set_union(first.begin(), first.end(), second.begin(), second.end(), u.begin());
+u.resize(i - u.begin());
+\end{lstlisting}
+
+\section{Data Structure}
+
+\section{Template}
+
+\section{Brute Force}
+
+\section{Dynamic Programming}
+
+\section{Graph}
+
+\section{Mathematics}
+
+\section{Geometry}
+
+\section{String}
+
+\end{document}
