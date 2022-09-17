@@ -1,32 +1,30 @@
-int k;
-ll a[maxn], block[maxn];
-
-void build(int n)
+const int maxn = 200005;
+int arr[maxn], add[450][450];
+void solve(int N, int Q)
 {
-    k = sqrt(n);
-    for(int i = 0; i < n; ++i)
-        block[i / k] = max(block[i / k], a[i]);
-}
-
-const int N = 5e5 + 5;
-int k, a[N], block[N];
-
-int query(int l, int r)
-{
-    int ans = 0;
-    for(int i = l; i <= r ; ++i)
+    int sqrt_N = sqrt(N);
+    while(Q--)
     {
-        if(i/k != l/k)
-            break;
-        ans = max(ans, a[i]);
+        int type;
+        cin >> type;
+        if(type == 1)
+        {
+            int A,B,C;
+            cin >> A >> B >> C;
+            if(B <= sqrt_N)
+                add[A][B] += C;
+            else
+                for(int i = A; i <= N; i += B)
+                    arr[i] += C;
+        }
+        else
+        {
+            int D;
+            cin >> D;
+            int ans = arr[D];
+            for(int i = 1; i <= sqrt_N; ++i)
+                ans += add[D % i][i];
+            cout << ans << '\n';
+        }
     }
-    for(int i = r; i >= l ; --i)
-    {
-        if(i/k != r/k)
-            break;
-        ans = max(ans, a[i]);
-    }
-    for(int i = l/k + 1; i < r/k; ++i)
-        ans = max(ans, block[i]);
-    return ans;
 }

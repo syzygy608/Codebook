@@ -54,6 +54,8 @@
 
 \tableofcontents
 
+\newpage
+
 \section{Basic Skill}
 
 \subsection{Preparation}
@@ -137,6 +139,8 @@ u.resize(i - u.begin());
 \subsection{quick mul}
 \lstinputlisting[language = C++]{template/qmul.cpp}
 
+\newpage
+
 \subsection{quick pow}
 \lstinputlisting[language = C++]{template/qpow.cpp}
 
@@ -164,6 +168,8 @@ u.resize(i - u.begin());
 
 \subsection{LIS}
 \lstinputlisting[language = C++]{dp/LIS.cpp}
+
+\newpage
 
 \subsection{Max Interval Sum}
 \lstinputlisting[language = C++]{dp/MaxIntervalSum.cpp}
@@ -227,6 +233,9 @@ $x_{1} - x_{3} \leq -2$ \\
 
 
 \section{Mathematics}
+\subsection{Divisor}
+\lstinputlisting[language = C++]{math/divisor.cpp}
+
 \subsection{Linear Sieve}
 \lstinputlisting[language = C++]{math/linearSieve.cpp}
 
@@ -375,6 +384,8 @@ $\Vec{AB} \times \Vec{AP} = 0$，則討論以下情況:\\
 
 \lstinputlisting[language = C++]{Tree/Centroid.cpp}
 
+\newpage
+
 \subsection{Tree Distacne}
 \lstinputlisting[language = C++]{Tree/DistanceTree.cpp}
 
@@ -404,15 +415,46 @@ $\Vec{AB} \times \Vec{AP} = 0$，則討論以下情況:\\
 \subsection{Longest Substring Without Rep}
 \lstinputlisting[language = C++]{string/LongestSubstringWithoutRep.cpp}
 
+\subsection{Suffix Array}
+\lstinputlisting[language = C++]{string/suffix_array.cpp}
+
 \section{Special Skill}
 
-\subsection{Square}
-\lstinputlisting[language = C++]{template/square.cpp}
+\subsection{Hash}
+\lstinputlisting[language = C++]{template/hash.cpp}
+
+\subsection{Block}
+\lstinputlisting[language = C++]{template/block.cpp}
 
 \subsection{Mo's algorithm}
 \lstinputlisting[language = C++]{template/mo.cpp}
 
+\subsection{Square Root Decomposition}
+難以預測要修改的元素可以觀察是否能用根號做法，
+將其以 $\sqrt{N}$ 為界分成兩種情況分析它們所有的性質：\\
+1. $B \leq \sqrt{N}$: B 只會有 $\sqrt{N}$ 種可能，而每個 B 對應的 A 最多也只有 $\sqrt{N}$ 種\\
+2. $B > \sqrt{N}$: 修改的元素數量最多為 $\frac{N}{B}$ 個，即修改的元素數量最多為 $\sqrt{N}$ 個
+
+\lstinputlisting[language = C++]{template/square.cpp}
+
 \section{Python}
 \lstinputlisting[language = Python]{sth.py}
+
+\section{Notes}
+\subsection{Tricks}
+1. $a + b = a \oplus b + 2 (a \& b) $ 延伸 $a + b = a | b + a \& b$ AND $ a \oplus b = a | b − a \& b $\\
+2. Any even number greater than 2 can be split into two prime numbers\\
+3. 遇到排序問題可以考慮把值index交換找規律\\
+4. 數學題找規律\\
+5. 規律可以從進制轉換, mod, 除去推找
+
+\subsection{如果一直錯誤時要注意甚麼}
+1. 注意變數名稱，進行各種運算或判斷時有沒有判斷錯變數\\
+2. 注意開頭跟結尾依照題目要求在不在判斷範圍內\\
+3. cpp的pow還有很多數學函式會自動轉成科學記號，慎用
+
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{miru.jpeg}
+\end{center}
 
 \end{document}
