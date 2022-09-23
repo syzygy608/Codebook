@@ -1,8 +1,7 @@
 int josephus2(int n)
 {
     int p = 1;
-    while (p <= n)
-        p *= 2;
+    while (p <= n) p *= 2;
     return (2 * n) - p + 1;
 }
 int josephus(int n, int k) { // from 0 index

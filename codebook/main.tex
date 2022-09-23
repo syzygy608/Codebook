@@ -132,6 +132,9 @@ u.resize(i - u.begin());
 \subsection{Monotonic Queue}
 \lstinputlisting[language = C++]{ds/MonotonicQueue.cpp}
 
+\subsection{Treap}
+\lstinputlisting[language = C++]{ds/Treap.cpp}
+
 \section{Template}
 \subsection{MatrixQuickPower}
 \lstinputlisting[language = C++]{template/matrix.cpp}
@@ -160,6 +163,8 @@ u.resize(i - u.begin());
 
 \subsection{Coin}
 \lstinputlisting[language = C++]{dp/coin.cpp}
+
+\newpage
 
 \subsection{Counting Tilings}
 \lstinputlisting[language = C++]{dp/CountingTilings.cpp}
@@ -200,6 +205,8 @@ What is the maximum number of edges in a matching?
 \subsection{Floyd Warshall}
 \lstinputlisting[language = C++]{graph/FloydWarshall.cpp}
 
+\newpage
+
 \subsection{差分約束}
 假設今天有四個變數 $x_{1}, x_{2}, x_{3}, x_{4}$ \\
 $x_{1} - x_{2} \leq 3$ \\
@@ -220,6 +227,8 @@ $x_{1} - x_{3} \leq -2$ \\
 
 \subsection{Tarjan's algo for AP}
 \lstinputlisting[language = C++]{graph/ap.cpp}
+
+\newpage
 
 \subsection{SCC Kosaraju's Algorithm}
 \lstinputlisting[language = C++]{graph/kosaraju.cpp}
@@ -293,8 +302,6 @@ int Phi(int x)
   \]
 因為莫比烏斯函數為一個積性函數，可在線性篩過程中$\mathcal{O}(maxV)$建表求出
 
-\newpage
-
 \subsection{Inverse}
 \lstinputlisting[language = C++]{math/Inverse.cpp}
 
@@ -345,8 +352,6 @@ $a^{\varphi (n)}\equiv 1{\pmod {n}}a^{{\varphi (n)}}\equiv 1{\pmod  n}$
 
 \subsection{Josephus}
 \lstinputlisting[language = C++]{math/JosephusProblem.cpp}
-
-\newpage
 
 \subsection{Xor basis}
 \lstinputlisting[language = C++]{math/xor_basis.cpp}
@@ -464,7 +469,11 @@ $\Vec{AB} \times \Vec{AP} = 0$，則討論以下情況:\\
 \subsection{如果一直錯誤時要注意甚麼}
 1. 注意變數名稱，進行各種運算或判斷時有沒有判斷錯變數\\
 2. 注意開頭跟結尾依照題目要求在不在判斷範圍內\\
-3. cpp的pow還有很多數學函式會自動轉成科學記號，慎用
+3. cpp的pow還有很多數學函式會自動轉成科學記號，慎用\\
+4. 如果要做位元運算把(1<<40)放入long long裡,要把1改成1LL,因為只有數字的話型別為int\\
+5. priority\_queue TLE時可以改用單調對列(deque)優化\\
+6. 當題目有取餘數時，要記得先+mod再％mod，避免出現負數\\
+
 
 \begin{center}
     \includegraphics[width=0.4\textwidth]{miru.jpeg}
