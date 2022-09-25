@@ -1,12 +1,14 @@
+mt19937 gen(chrono::steady_clock::now().time_since_epoch().count()); 
+// include chrono and random
+uniform_int_distribution<int> dis(0, 1000000000);
 const int inf = 1e9;
-
 typedef struct Node
 {
     int val, size, cnt, w;
     struct Node *l, *r;
     Node(int x)
     {
-        val = x, size = cnt = 1, w = rand();
+        val = x, size = cnt = 1, w = dis(gen);
         l = r = NULL;
     }
     void update_son()
@@ -18,7 +20,6 @@ typedef struct Node
             size += r->size;
     }
 }Node;
-
 Node *built()
 {
     Node* rt = new Node(inf);
@@ -27,28 +28,23 @@ Node *built()
     rt->update_son();
     return rt;
 }
-
 Node *root = built();
-
 void left_rotate(Node*& a)
 {
     Node* b=a->r;
     a->r=b->l, b->l=a, a=b;
     a->update_son(), a->l->update_son();
 }
-
 void right_rotate(Node*& a)
 {
     Node* b=a->l;
     a->l=b->r, b->r=a, a=b;
     a->update_son(), a->r->update_son();
 }
-
 int size(Node *node)
 {
     return node ? node->size : 0;
 }
-
 void insert(Node*& node, int val)
 {
     if(!node)
@@ -72,7 +68,6 @@ void insert(Node*& node, int val)
     }
     node->update_son();
 }
-
 void del(Node*& node, int val)
 {
     if(val < node->val)
@@ -119,7 +114,6 @@ void del(Node*& node, int val)
     }
     node->update_son();
 }
-
 int val_to_rank(Node *node, int val)
 {
     if(val == node->val) return size(node->l) + 1;
@@ -133,7 +127,7 @@ int rank_to_val(Node *node, int rank)
     else return rank_to_val(node->r,rank - size(node->l) - node->cnt);
 }
 int pref(Node* p, int val)
-{// 查詢比一個數小最大的數
+{//小於val且最大的數
     int pre=0;
     while(p)
     {
@@ -143,7 +137,7 @@ int pref(Node* p, int val)
     return pre;
 }
 int suff(Node* p, int val)
-{// 查詢比一個數大最小的數
+{//大於val寫最小的數
     int suf=0;
     while(p)
     {
