@@ -1,7 +1,7 @@
 \documentclass[10pt, a4paper, twocolumn, oneside]{article}
 \title{CCU\_AnNinMiRu codebook}
 \setlength{\columnsep}{10pt}
-\setlength{\columnseprule}{0.3pt} 
+\setlength{\columnseprule}{0pt} 
 \author{}
 \date{}
 \usepackage{amsthm, amssymb, amsmath}
@@ -60,15 +60,14 @@
 
 \subsection{Preparation}
 \lstinputlisting[language = C++]{basic/prepare.cpp}
-
-\subsection{Fast IO}
+\lstinputlisting[language = C++]{basic/template.cpp}
 \lstinputlisting[language = C++]{basic/fastread.cpp}
-
-\subsection{Useful Buildin Function}
 \lstinputlisting[language = C++]{basic/something.cpp}
 \lstinputlisting[language = C++]{basic/array_relate.cpp}
 \lstinputlisting[language = C++]{basic/string_relate.cpp}
 \lstinputlisting[language = C++]{basic/bits.cpp}
+
+\newpage
 
 \subsection{STL}
 
@@ -100,6 +99,8 @@ u.resize(i - u.begin());
 \subsection{zkw線段樹}
 \lstinputlisting[language = C++]{ds/zkw.cpp}
 
+\newpage
+
 \subsection{一般單點修改線段樹}
 \lstinputlisting[language = C++]{ds/segmentTree.cpp}
 
@@ -110,16 +111,16 @@ u.resize(i - u.begin());
 \lstinputlisting[language = C++]{ds/HJTTree.cpp}
 
 \subsection{PBDS}
-\subsubsection{紅黑樹}
+\textbf{紅黑樹}
 \lstinputlisting[language = C++]{ds/pbds_rbtree.cpp}
 
-\subsubsection{Trie}
+\textbf{Trie}
 \lstinputlisting[language = C++]{ds/pbds_trie.cpp}
 
-\subsubsection{Map}
+\textbf{Map}
 \lstinputlisting[language = C++]{ds/pbds_map.cpp}
 
-\subsubsection{Priority Queue}
+\textbf{Priority Queue}
 \lstinputlisting[language = C++]{ds/pbds_pq.cpp}
 
 \subsection{ext/rope 可持久化平衡樹}
@@ -142,13 +143,13 @@ u.resize(i - u.begin());
 \subsection{Discrete}
 \lstinputlisting[language = C++]{template/discretization.cpp}
 
-\newpage
-
 \subsection{quick mul}
 \lstinputlisting[language = C++]{template/qmul.cpp}
 
 \subsection{quick pow}
 \lstinputlisting[language = C++]{template/qpow.cpp}
+
+\newpage
 
 \section{Brute Force}
 
@@ -166,27 +167,29 @@ u.resize(i - u.begin());
 \subsection{Coin}
 \lstinputlisting[language = C++]{dp/coin.cpp}
 
+\subsection{Elevator Rides}
+\lstinputlisting[language = C++]{dp/ElevatorRides.cpp}
+
 \newpage
 
 \subsection{Counting Tilings}
 \lstinputlisting[language = C++]{dp/CountingTilings.cpp}
 
-\subsection{Elevator Rides}
-\lstinputlisting[language = C++]{dp/ElevatorRides.cpp}
-
 \subsection{LIS}
 \lstinputlisting[language = C++]{dp/LIS.cpp}
+
+\subsection{Max Interval Sum}
+\lstinputlisting[language = C++]{dp/MaxIntervalSum.cpp}
+
+\newpage
+
+\subsection{Knapsack}
+\lstinputlisting[language = C++]{dp/pack.cpp}
 
 \subsection{Tree Matching}
 A matching is a set of edges where each node is an endpoint of at most one edge. 
 What is the maximum number of edges in a matching?
 \lstinputlisting[language = C++]{dp/TreeMatching.cpp}
-
-\subsection{Max Interval Sum}
-\lstinputlisting[language = C++]{dp/MaxIntervalSum.cpp}
-
-\subsection{Knapsack}
-\lstinputlisting[language = C++]{dp/pack.cpp}
 
 \section{Graph}
 \subsection{DFS and BFS}
@@ -206,8 +209,6 @@ What is the maximum number of edges in a matching?
 
 \subsection{Floyd Warshall}
 \lstinputlisting[language = C++]{graph/FloydWarshall.cpp}
-
-\newpage
 
 \subsection{Johnson Algorithm}
 帶負權圖全點對最短路 $\mathcal{O}(nm\log m)$
@@ -237,12 +238,12 @@ $x_{1} - x_{3} \leq -2$ \\
 \subsection{SCC Kosaraju's Algorithm}
 \lstinputlisting[language = C++]{graph/kosaraju.cpp}
 
-\newpage
-
 \section{Flow}
 
 \subsection{Edmonds Karp}
 \lstinputlisting[language = C++]{graph/Maxflow.cpp}
+
+\newpage
 
 \subsection{Dicnic}
 \lstinputlisting[language = C++]{graph/dicnic.cpp}
@@ -259,6 +260,11 @@ $x_{1} - x_{3} \leq -2$ \\
 
 \subsection{Miller Rabin}
 \lstinputlisting[language = C++]{math/millerRabin.cpp}
+
+\subsection{Pollard Rho}
+\lstinputlisting[language = C++]{math/PollardRho.cpp}
+
+\newpage
 
 \subsection{歐拉函數}
 小於 x的正整數中與 x 互質的數的數目\\
@@ -397,10 +403,10 @@ $\Vec{AB} \times \Vec{AP} = 0$，則討論以下情況:\\
 \subsection{Cycle Sort}
 \lstinputlisting[language = C++]{sorting/cycleSort.cpp}
 
-\newpage
-
 \subsection{Traffic Lights}
 \lstinputlisting[language = C++]{sorting/TrafficLights.cpp}
+
+\newpage
 
 \section{Tree}
 \subsection{Tree Diameter}
@@ -416,32 +422,29 @@ $\Vec{AB} \times \Vec{AP} = 0$，則討論以下情況:\\
 \subsection{Indpt Tree DFS}
 \lstinputlisting[language = C++]{Tree/IndptTreeDFS.cpp}
 
+\subsection{MST}
+\lstinputlisting[language = C++]{Tree/MST.cpp}
+
 \newpage
 
 \subsection{LCA}
 \lstinputlisting[language = C++]{Tree/LCAbi.cpp}
 
-\subsection{MST}
-\lstinputlisting[language = C++]{Tree/MST.cpp}
-
 \section{String}
-
-\subsection{String Stream}
-\lstinputlisting[language = C++]{string/sstream.cpp}
 
 \subsection{KMP}
 \lstinputlisting[language = C++]{string/kmp.cpp}
 
-\newpage
-
 \subsection{LCS}
 \lstinputlisting[language = C++]{string/LCS.cpp}
 
-\subsection{最長迴文子字串}
-\lstinputlisting[language = C++]{string/LPSS.cpp}
-
 \subsection{Longest Substring Without Rep}
 \lstinputlisting[language = C++]{string/LongestSubstringWithoutRep.cpp}
+
+\newpage
+
+\subsection{最長迴文子字串}
+\lstinputlisting[language = C++]{string/LPSS.cpp}
 
 \subsection{Suffix Array}
 \lstinputlisting[language = C++]{string/suffix_array.cpp}
@@ -454,6 +457,8 @@ $\Vec{AB} \times \Vec{AP} = 0$，則討論以下情況:\\
 \subsection{Block}
 \lstinputlisting[language = C++]{template/block.cpp}
 
+\newpage
+
 \subsection{Mo's algorithm}
 \lstinputlisting[language = C++]{template/mo.cpp}
 
@@ -465,8 +470,13 @@ $\Vec{AB} \times \Vec{AP} = 0$，則討論以下情況:\\
 
 \lstinputlisting[language = C++]{template/square.cpp}
 
+\subsection{\_\_int128}
+\lstinputlisting[language = C++]{template/int128out.cpp}
+
 \section{Python}
 \lstinputlisting[language = Python]{sth.py}
+
+\newpage
 
 \section{Notes}
 \subsection{Tricks}

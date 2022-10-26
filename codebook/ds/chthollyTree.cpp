@@ -1,21 +1,3 @@
-#include <bits/stdc++.h>
-using namespace std;
-typedef long long ll;
-
-inline ll read() // fast read
-{
-    ll ans = 0;
-    char c = getchar();
-    while (!isdigit(c))
-        c = getchar();
-    while (isdigit(c))
-    {
-        ans = ans * 10 + c - '0';
-        c = getchar();
-    }
-    return ans;
-}
-
 struct node
 {
     ll l, r;

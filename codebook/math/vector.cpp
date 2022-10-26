@@ -5,14 +5,9 @@ struct point
     point operator / (int a) {return {x / a, y / a};}
     point operator + (point b) {return {x + b.x, y + b.y};}
     point operator - (point b) {return {x - b.x, y - b.y};}
-    // 內積
     double operator * (point b) {return x * b.x + y * b.y;}
-    // 外積
     double operator ^ (point b) {return x * b.y - y * b.x;}
-    bool operator < (point b)
-    {
-        return x == b.x ? y < b.y : x < b.x;
-    }
+    bool operator < (point b) {return x == b.x ? y < b.y : x < b.x;}
 };
 // len
 double abs(point a) {return sqrt(a.x * a.x + a.y * a.y);}

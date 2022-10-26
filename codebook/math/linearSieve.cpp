@@ -1,4 +1,4 @@
-const int N = 1000000;
+const int N = 10000;
 vector<int> lp(N + 5, 0);
 vector<int> prime;
 
