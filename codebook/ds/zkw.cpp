@@ -1,24 +1,49 @@
-const int N = 1e5;  // limit for array size
-int n, t[2 * N]; // n for arr size
-void build()
-{ // 0-base, input should be t[i + n]
-    for(int i = n - 1; i > 0; --i)
-        t[i] = t[i << 1] + t[i << 1 | 1];
-}
-void modify(int p, int value)
-{
-    for(t[p += n] = value; p > 1; p >>= 1)
-        t[p>>1] = t[p] + t[p ^ 1];
-}
-int query(int l, int r) // [l, r)
-{ 
-    int res = 0;
-    for(l += n, r += n; l < r; l >>= 1, r >>= 1)
+const int N = 200000;
+struct zkw_segtree{
+    long long sum[N<<1], tag[N], n;
+    void upd(int p, long long d, int h)
     {
-        if(l & 1)
-            res += t[l++];
-        if(r & 1)
-            res += t[--r];
+        sum[p] += d<<h;
+        if(p < n)
+            tag[p] += d;
     }
-    return res;
-}
+    void pull(int p){
+        for(int h=1; p>1; p>>=1, h++)
+            sum[p>>1] = \
+                sum[p^1]+sum[p] + (tag[p>>1]<<h);
+    }
+    void push(int p) {
+        for(int h = __lg(n); h >= 0; h--) {
+            int i = p>>h;
+            if(!tag[i>>1]) continue;
+            upd(i,tag[i>>1],h);
+            upd(i^1,tag[i>>1],h);
+            tag[i>>1] = 0;
+        }
+    }
+    void add(int l,int r,long long k) {
+        int tl = l, tr = r, h = 0;
+        push(l+n), push(r-1+n);
+        for(l+=n, r+=n; l<r; l>>=1, r>>=1, h++) {
+            if(l&1) upd(l++,k,h);
+            if(r&1) upd(--r,k,h);
+        }
+        pull(tl+n), pull(tr-1+n);
+    }
+    long long query(int l,int r) { // [l,r)
+        long long res = 0;
+        push(l+n), push(r-1+n);
+        for(l+=n, r+=n; l<r; l>>=1, r>>=1) {
+            if(l&1) res += sum[l++];
+            if(r&1) res += sum[--r];
+        }
+        return res;
+    }
+    void init(long long v[],int _n) {
+        n = _n;
+        for(int i = 0; i < n; i++)
+            sum[i+n] = v[i];
+        for(int i = n-1; i > 0; i--)
+            sum[i] = sum[i<<1]+sum[i<<1|1];
+    }
+}zkwsgt;

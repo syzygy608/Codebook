@@ -1,10 +1,8 @@
 const int maxn = 2e5 + 5;
-
 struct Node
 {
     ll data, tag;
 };
-
 Node seg[maxn << 2];
 ll arr[maxn];
 
@@ -12,13 +10,11 @@ ll get_val(int l, int r, int index)
 {
     return (r - l + 1) * seg[index].tag + seg[index].data;
 }
-
 void pull(int l, int r, int index)
 {
     int mid = (l + r) / 2;
     seg[index].data = get_val(l, mid, index << 1) + get_val(mid + 1, r, index << 1 | 1);
 }
-
 void push(int l, int r, int index)
 {
     seg[index].data = get_val(l, r, index);
@@ -26,7 +22,6 @@ void push(int l, int r, int index)
     seg[index<<1|1].tag += seg[index].tag;
     seg[index].tag = 0;
 }
-
 void build(int index, int l, int r)
 {
     if(l == r)
@@ -41,7 +36,6 @@ void build(int index, int l, int r)
     seg[index].data = seg[index << 1].data + seg[index << 1 | 1].data;
     return;
 }
-
 ll query(int ql, int qr, int l, int r, int index = 1)
 {
     if(qr < l || r < ql)
@@ -52,7 +46,6 @@ ll query(int ql, int qr, int l, int r, int index = 1)
     int mid = (l + r) / 2;
     return query(ql, qr, l, mid, index<<1) + query(ql, qr, mid + 1, r, index<<1|1);
 }
-
 void update(int ql, int qr, int val, int l, int r, int index = 1)
 {
     if(qr < l || r < ql)
