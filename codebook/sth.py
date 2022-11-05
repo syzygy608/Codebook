@@ -19,13 +19,7 @@ char_set = set(word)
 sort_set = sorted(list(char_set))
 print(*sort_set) # * 解包list 輸出以空白隔開之元素
 # -- tips -- #
-int(a, 進制) # 2 ~ 36皆可
 list1 = [1, 3, 5, 7]
 list2 = [2, 4, 6, 8]
 for a, b in zip(list1, list2):
 	print (a, b)
-# Output: 
-# 1 2
-# 3 4
-# 5 6
-# 7 8

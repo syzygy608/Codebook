@@ -16,6 +16,5 @@ int main(){
         }
     }
     cout << DP[m] << '\n';
-
     return 0;
 }
