@@ -25,6 +25,7 @@ void DFS(ll s){
         DFS(u);
     }
 }
+
 queue<ll>q;
 ll dis[N];
 void BFS(ll x){

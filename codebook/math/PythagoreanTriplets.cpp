@@ -1,4 +1,3 @@
-#include <bits/stdc++.h>
 void pythagoreanTriplets(int limit)
 {
     // triplet: a^2 + b^2 = c^2

@@ -1,48 +1,82 @@
-\documentclass[10pt, a4paper, twocolumn, oneside]{article}
-\title{CCU\_AnNinMiRu codebook}
-\setlength{\columnsep}{10pt}
-\setlength{\columnseprule}{0pt} 
-\author{}
-\date{}
-\usepackage{amsthm, amssymb, amsmath}
-\usepackage{mathtools}
-\usepackage{listings}
-\usepackage{import}
-\usepackage{graphicx}
-\usepackage{xcolor}
-\usepackage[Glenn]{fncychap}
-\usepackage{fancyhdr}
-\usepackage[left = 1.2cm, right = 1.2cm, top = 1.5cm, bottom = 1.2cm]{geometry}
-\usepackage{fontspec}
-\usepackage{xeCJK}
-\setCJKmainfont{微軟正黑體}
-\setlength{\parindent}{0pt}
-\definecolor{codegreen}{rgb}{0,0.6,0}
-\definecolor{codegray}{rgb}{0.5,0.5,0.5}
-\definecolor{codepurple}{rgb}{0.58,0,0.82}
-\definecolor{backcolour}{rgb}{1.0, 0.97, 0.91}
+\documentclass[a4paper,10pt,twocolumn,oneside]{article}
+\setlength{\columnsep}{10pt}                                                                    %兩欄模式的間距
+\setlength{\columnseprule}{0pt}                                                                %兩欄模式間格線粗細
 
-\lstdefinestyle{mystyle}
-{
-    backgroundcolor = \color{backcolour},   
-    commentstyle = \color{codegreen},
-    keywordstyle = \color{magenta},
-    numberstyle = \tiny\color{codegray},
-    stringstyle = \color{codepurple},
-    basicstyle = \ttfamily\footnotesize,
-    breakatwhitespace = false,         
-    breaklines = true,                 
-    captionpos = b,                    
-    keepspaces = true,                 
-    numbers = none,                    
-    numbersep = 5pt,                  
-    showspaces = false,                
-    showstringspaces = false,
-    showtabs = false,                  
-    tabsize = 2
+\usepackage{amsthm}								%定義，例題
+\usepackage{amssymb}
+\usepackage{fontspec}								%設定字體
+\usepackage{color}
+\usepackage[x11names]{xcolor}
+\usepackage{listings}								%顯示code用的
+\usepackage{fancyhdr}								%設定頁首頁尾
+\usepackage{graphicx}								%Graphic
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{amsmath}
+\usepackage[CheckSingle, CJKmath]{xeCJK}
+\titlespacing{\section}{0cm}{0cm}{0cm}
+\titlespacing{\subsection}{0cm}{0cm}{0cm}
+\usepackage{amsmath, courier, listings, fancyhdr, graphicx}
+\topmargin=0pt
+\headsep=5pt
+\textheight=780pt
+\footskip=0pt
+\voffset=-40pt
+\textwidth=550pt
+\marginparsep=0pt
+\marginparwidth=0pt
+\marginparpush=0pt
+\oddsidemargin=0pt
+\evensidemargin=0pt
+\hoffset=-50pt
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\setmainfont [				%主要字型
+    Path = .fonts/ttf/,
+    UprightFont = *-Regular,
+    BoldFont = *-Bold,
+    ItalicFont = *-Italic
+  ] {Consolas}
+
+\setmonofont [        
+    Path = .fonts/ttf/,
+    UprightFont = *-Regular
+  ] {JetBrainsMono}
+\setCJKmainfont{微軟正黑體}			%中文字型
+\XeTeXlinebreaklocale "zh"						%中文自動換行
+\XeTeXlinebreakskip = 0pt plus 1pt				%設定段落之間的距離
+\setcounter{secnumdepth}{3}						%目錄顯示第三層
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+\lst@CCPutMacro\lst@ProcessOther {"2D}{\lst@ttfamily{-{}}{-{}}}
+\@empty\z@\@empty
+\makeatother
+\lstset{											% Code顯示
+language=C++,										% the language of the code
+basicstyle=\footnotesize\ttfamily, 						% the size of the fonts that are used for the code
+numberstyle=\footnotesize,						% the size of the fonts that are used for the line-numbers
+stepnumber=1,										% the step between two line-numbers. If it's 1, each line  will be numbered
+numbersep=5pt,										% how far the line-numbers are from the code
+backgroundcolor=\color{Ivory1},					% choose the background color. You must add \usepackage{color}
+showspaces=false,									% show spaces adding particular underscores
+showstringspaces=false,							% underline spaces within strings
+showtabs=false,									% show tabs within strings adding particular underscores
+frame=false,											% adds a frame around the code
+tabsize=2,											% sets default tabsize to 2 spaces
+captionpos=b,										% sets the caption-position to bottom
+breaklines=true,									% sets automatic line breaking
+breakatwhitespace=false,							% sets if automatic breaks should only happen at whitespace
+escapeinside={\%*}{*)},							% if you want to add a comment within your code
+morekeywords={*},									% if you want to add more keywords to the set
+keywordstyle=\bfseries\color{Blue1},
+commentstyle=\itshape\color{Red4},
+stringstyle=\itshape\color{Green4},
 }
 
-\lstset{style = mystyle}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{document}
 \pagestyle{fancy}
@@ -52,9 +86,11 @@
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\contentsname}{Contents} 
 
+\scriptsize
 \tableofcontents
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\newpage
+\tableofcontents
 
 \section{Basic Skill}
 
@@ -67,17 +103,15 @@
 \lstinputlisting[language = C++]{basic/string_relate.cpp}
 \lstinputlisting[language = C++]{basic/bits.cpp}
 
-\newpage
-
 \subsection{STL}
 
-bitset
+\subsubsection{bitset}
 \lstinputlisting[language = C++]{stl/bitset.cpp}
 
-list
+\subsubsection{list}
 \lstinputlisting[language = C++]{stl/list.cpp}
 
-set\_union/intersection/difference/symmetric\_difference\\
+\subsubsection{set\_union/intersection/difference/symmetric\_difference}
 將 A 和 B 兩個集合的聯集, 交集, 差集, 對稱差集 複製到 C 序列上\\
 \begin{lstlisting}[language = C++]
 // set\_union(A集合頭, 尾, B集合頭, 尾, C序列頭)
@@ -85,7 +119,26 @@ auto i = set_union(first.begin(), first.end(), second.begin(), second.end(), u.b
 u.resize(i - u.begin());
 \end{lstlisting}
 
+\newpage
+
 \section{Data Structure}
+
+\subsection{PBDS}
+\subsubsection{紅黑樹}
+\lstinputlisting[language = C++]{ds/pbds_rbtree.cpp}
+
+\subsubsection{Trie}
+\lstinputlisting[language = C++]{ds/pbds_trie.cpp}
+
+\subsubsection{Map}
+\lstinputlisting[language = C++]{ds/pbds_map.cpp}
+
+\subsubsection{Priority Queue}
+\lstinputlisting[language = C++]{ds/pbds_pq.cpp}
+
+\subsubsection{ext/rope 可持久化平衡樹}
+
+\lstinputlisting[language = C++]{ds/ext_rope.cpp}
 
 \subsection{DSU}
 \lstinputlisting[language = C++]{ds/dsu.cpp}
@@ -93,51 +146,40 @@ u.resize(i - u.begin());
 \subsection{BIT}
 \lstinputlisting[language = C++]{ds/bit.cpp}
 
+\newpage
+
 \subsection{Sparse Table}
 \lstinputlisting[language = C++]{ds/sparse_table.cpp}
 
 \subsection{zkw線段樹}
 \lstinputlisting[language = C++]{ds/zkw.cpp}
 
+\newpage
+
 \subsection{區間修改線段樹}
 \lstinputlisting[language = C++]{ds/lazytagSegment.cpp}
+
+\newpage
 
 \subsection{持久化線段樹}
 \lstinputlisting[language = C++]{ds/HJTTree.cpp}
 
-\newpage
-
-\subsection{PBDS}
-\textbf{紅黑樹}
-\lstinputlisting[language = C++]{ds/pbds_rbtree.cpp}
-
-\textbf{Trie}
-\lstinputlisting[language = C++]{ds/pbds_trie.cpp}
-
-\textbf{Map}
-\lstinputlisting[language = C++]{ds/pbds_map.cpp}
-
-\textbf{Priority Queue}
-\lstinputlisting[language = C++]{ds/pbds_pq.cpp}
-
-\subsection{ext/rope 可持久化平衡樹}
-
-\lstinputlisting[language = C++]{ds/ext_rope.cpp}
 
 \subsection{柯朵莉樹}
 \lstinputlisting[language = C++]{ds/chthollyTree.cpp}
 
-\subsection{Monotonic Queue}
-\lstinputlisting[language = C++]{ds/MonotonicQueue.cpp}
+\newpage
 
 \subsection{Treap}
 \lstinputlisting[language = C++]{ds/Treap.cpp}
+
+\subsection{Monotonic Queue}
+\lstinputlisting[language = C++]{ds/MonotonicQueue.cpp}
 
 \section{Template}
 \subsection{MatrixQuickPower}
 \lstinputlisting[language = C++]{template/matrix.cpp}
 
-\newpage
 
 \subsection{Discrete}
 \lstinputlisting[language = C++]{template/discretization.cpp}
@@ -153,12 +195,15 @@ u.resize(i - u.begin());
 \subsection{Permutation}
 \lstinputlisting[language = C++]{brute_forces/perm.cpp}
 
-\newpage
-
 \subsection{Queen}
 \lstinputlisting[language = C++]{brute_forces/queen.cpp}
 
 \section{Dynamic Programming}
+
+\subsection{Knapsack}
+\lstinputlisting[language = C++]{dp/pack.cpp}
+
+\newpage
 
 \subsection{Activity Weight}
 \lstinputlisting[language = C++]{dp/ActivityWeight.cpp}
@@ -169,10 +214,11 @@ u.resize(i - u.begin());
 \subsection{Counting Tilings}
 \lstinputlisting[language = C++]{dp/CountingTilings.cpp}
 
-\newpage
 
 \subsection{Elevator Rides}
 \lstinputlisting[language = C++]{dp/ElevatorRides.cpp}
+
+\newpage
 
 \subsection{LIS}
 \lstinputlisting[language = C++]{dp/LIS.cpp}
@@ -180,8 +226,6 @@ u.resize(i - u.begin());
 \subsection{Max Interval Sum}
 \lstinputlisting[language = C++]{dp/MaxIntervalSum.cpp}
 
-\subsection{Knapsack}
-\lstinputlisting[language = C++]{dp/pack.cpp}
 
 \subsection{Tree Matching}
 A matching is a set of edges where each node is an endpoint of at most one edge. 
@@ -198,8 +242,6 @@ What is the maximum number of edges in a matching?
 \subsection{Dijkstra}
 \lstinputlisting[language = C++]{graph/Dijkstra.cpp}
 
-\newpage
-
 \subsection{Bellman Ford}
 \lstinputlisting[language = C++]{graph/BellmanFord.cpp}
 
@@ -209,10 +251,11 @@ What is the maximum number of edges in a matching?
 \subsection{Floyd Warshall}
 \lstinputlisting[language = C++]{graph/FloydWarshall.cpp}
 
+\newpage
+
 \subsection{Johnson Algorithm}
 帶負權圖全點對最短路 $\mathcal{O}(nm\log m)$
 \lstinputlisting[language = C++]{graph/Johnson.cpp}
-
 \subsection{差分約束}
 假設今天有四個變數 $x_{1}, x_{2}, x_{3}, x_{4}$ \\
 $x_{1} - x_{2} \leq 3$ \\
@@ -242,13 +285,21 @@ $x_{1} - x_{3} \leq -2$ \\
 \subsection{Edmonds Karp}
 \lstinputlisting[language = C++]{graph/Maxflow.cpp}
 
-\newpage
-
 \subsection{Dicnic}
 \lstinputlisting[language = C++]{graph/dicnic.cpp}
 
 \subsection{Bipartie Matching}
 \lstinputlisting[language = C++]{graph/BipartieMatching.cpp}
+
+\subsection{最大流最小割}
+\lstinputlisting[language = C++]{graph/mcmf.cpp}
+
+\newpage
+
+\subsection{2-SAT}
+有 $N$ 個 boolean 變數 $a_1 \sim a_N$，接著有 $M$ 條需要滿足的式子($a_i$ is true/false or $a_j$ is ture/false)
+問有沒有可能決定 $N$ 個變數分別為 true/false 的情況下，滿足 $M$ 條式子。
+\lstinputlisting[language = C++]{graph/2sat.cpp}
 
 \section{Mathematics}
 \subsection{Divisor}
@@ -256,14 +307,6 @@ $x_{1} - x_{3} \leq -2$ \\
 
 \subsection{Linear Sieve}
 \lstinputlisting[language = C++]{math/linearSieve.cpp}
-
-\subsection{Miller Rabin}
-\lstinputlisting[language = C++]{math/millerRabin.cpp}
-
-\subsection{Pollard Rho}
-\lstinputlisting[language = C++]{math/PollardRho.cpp}
-
-\newpage
 
 \subsection{歐拉函數}
 小於 x的正整數中與 x 互質的數的數目\\
@@ -313,17 +356,24 @@ int Phi(int x)
   \]
 因為莫比烏斯函數為一個積性函數，可在線性篩過程中$\mathcal{O}(maxV)$建表求出
 
+\subsection{Miller Rabin + Pollard Rho}
+\lstinputlisting[language = C++]{math/PollardRho.cpp}
+
+\newpage
+
 \subsection{Inverse}
 \lstinputlisting[language = C++]{math/Inverse.cpp}
 
 \subsection{Combination}
 \lstinputlisting[language = C++]{math/Choose.cpp}
 
-\subsection{Catalan Number}
-\lstinputlisting[language = C++]{math/CatalanNumbers.cpp}
-
 \subsection{Chinese Remainder}
 \lstinputlisting[language = C++]{math/ChineseRemainder.cpp}
+
+\newpage
+
+\subsection{Catalan Number}
+\lstinputlisting[language = C++]{math/CatalanNumbers.cpp}
 
 \subsection{Luca's lemma}
 $C^n_m$ mod p，將 n 跟 m 轉成 p 進位則上式結果可以拆成\\
@@ -361,6 +411,8 @@ $a^{\varphi (n)}\equiv 1{\pmod {n}}a^{{\varphi (n)}}\equiv 1{\pmod  n}$
 \subsection{Pythagorean Triplets}
 \lstinputlisting[language = C++]{math/PythagoreanTriplets.cpp}
 
+\newpage
+
 \subsection{Josephus}
 \lstinputlisting[language = C++]{math/JosephusProblem.cpp}
 
@@ -372,6 +424,8 @@ $a^{\varphi (n)}\equiv 1{\pmod {n}}a^{{\varphi (n)}}\equiv 1{\pmod  n}$
 
 \subsection{Burnside's Lemma}
 \lstinputlisting[language = C++]{math/CountingNecklaces.cpp}
+
+\newpage
 
 \subsection{Nim Game}
 \lstinputlisting[language = C++]{math/NimGame.cpp}
@@ -412,7 +466,6 @@ $\Vec{AB} \times \Vec{AP} = 0$，則討論以下情況:\\
 \lstinputlisting[language = C++]{Tree/diameter.cpp}
 
 \subsection{Tree Centroid}
-
 \lstinputlisting[language = C++]{Tree/Centroid.cpp}
 
 \subsection{Tree Distacne}
@@ -442,11 +495,11 @@ $\Vec{AB} \times \Vec{AP} = 0$，則討論以下情況:\\
 
 \newpage
 
-\subsection{最長迴文子字串}
-\lstinputlisting[language = C++]{string/LPSS.cpp}
-
 \subsection{Suffix Array}
 \lstinputlisting[language = C++]{string/suffix_array.cpp}
+
+\subsection{最長迴文子字串}
+\lstinputlisting[language = C++]{string/LPSS.cpp}
 
 \section{Special Skill}
 
@@ -477,6 +530,9 @@ $\Vec{AB} \times \Vec{AP} = 0$，則討論以下情況:\\
 
 \newpage
 
+\section{Shell}
+\lstinputlisting[language = sh]{compile.sh}
+
 \section{Notes}
 \subsection{Tricks}
 1. $a + b = a \oplus b + 2 (a \& b) $ 延伸 $a + b = a | b + a \& b$ AND $ a \oplus b = a | b − a \& b $\\
@@ -498,8 +554,8 @@ $\Vec{AB} \times \Vec{AP} = 0$，則討論以下情況:\\
     \includegraphics[width=0.4\textwidth]{miru.jpeg}
     \includegraphics[width=0.4\textwidth]{channels4_profile.jpg}
     \includegraphics[width=0.4\textwidth]{咪嚕新裝2.png}
-    \includegraphics[width=0.4\textwidth]{unnamed2.png}
     \includegraphics[width=0.4\textwidth]{47174225.png}
+    \includegraphics[width=0.4\textwidth]{unnamed2.png}
 \end{center}
 
 \end{document}

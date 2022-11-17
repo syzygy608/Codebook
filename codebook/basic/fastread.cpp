@@ -3,7 +3,6 @@
 #pragma GCC optimize ("unroll-loops")
 #pragma GCC target("avx,sse2,sse3,sse4,mmx")
 using ll = long long;
-
 inline int read()
 {
     int x = 0, w = 1;

@@ -3,7 +3,6 @@ ll countDer(ll n)
 {
     // base case
     if (n == 1 or n == 2) return n - 1;
-
     // Variable for just storing
     // previous values
     ll a = 0;
@@ -15,11 +14,9 @@ ll countDer(ll n)
         a = b;
         b = cur;
     }
- 
     // Return result for n
     return b;
 }
- 
 // Driver Code
 int main()
 {

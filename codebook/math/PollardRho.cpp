@@ -1,47 +1,81 @@
-bool isprime[MAX];
-int factors[MAX / 100], total;
+#define ll long long
+const int N = 44444;
 
-void sieve()
+ll mul(ll x, ll y, ll p)
 {
-    memset(isprime, true, sizeof(isprime));
-    isprime[1] = false;
-    for(int i = 4; i <= MAX; i += 2)
-        isprime[i] = false;
-    for(int i = 3; i <= LMT; i += 2)
-        if(isprime[i])
-            for(int j = i * i, k = i << 1; j <= MAX; j += k)
-                isprime[j] = false;
+    return (x * y - (ll)((long double)x / p * y) * p + p) % p;
 }
 
-int pollard_rho(int n)
+vector <ll> chk = {2, 325, 9375, 28178, 450775, 9780504, 1795265022};
+
+ll Pow(ll a, ll b, ll n)
 {
-    if(n % 2 == 0)
-        return 2;
-    int x = rand() % n + 1;
-    int c = rand() % n + 1;
-    int y = x;
-    int g = 1;
-    //fn is f(x) = x*x + c
-    while(g == 1)
-    {
-        x = ((x * x) % n + c) % n;    
-        y = ((y * y) % n + c) % n;
-        y = ((y * y) % n + c) % n;
-        g = __gcd(abs(x - y), n);
-    }
-    return g;
+    ll res = 1;
+    for (; b; b >>= 1, a = mul(a, a, n))
+        if(b & 1)
+            res = mul(res, a, n);
+    return res;
 }
 
-void factorize(int n) // O(n^1/4)   
+bool Check(ll a, ll d, int s, ll n)
 {
-    if(n == 1)
-        return;
-    if(isprime[n])
+    a = Pow(a, d, n);
+    if (a <= 1) return 1;
+    for (int i = 0; i < s; ++i, a = mul(a, a, n))
     {
-        factors[total++] = n;
+        if (a == 1) return 0;
+        if (a == n - 1) return 1;
+    }
+    return 0;
+}
+
+bool IsPrime(ll n)
+{
+    if (n < 2) return 0;
+    if (n % 2 == 0) return n == 2;
+    ll d = n - 1, s = 0;
+    while (d % 2 == 0)
+        d >>= 1, ++s;
+    for (ll i : chk)
+        if (!Check(i, d, s, n))
+            return 0;
+    return 1;
+}
+
+const vector <ll> small = {2, 3, 5, 7, 11, 13, 17, 19};
+
+ll FindFactor(ll n)
+{
+    if (IsPrime(n)) return 1;
+    for (ll p : small) 
+        if (n % p == 0) return p;
+    ll x, y = 2, d, t = 1;
+    auto f = [&](ll a) {return (mul(a, a, n) + t) % n;};
+    for (int l = 2; ; l <<= 1) {
+        x = y;
+        int m = min(l, 32);
+        for (int i = 0; i < l; i += m) {
+            d = 1;
+            for (int j = 0; j < m; ++j) {
+                y = f(y), d = mul(d, abs(x - y), n);
+            }
+            ll g = __gcd(d, n);
+            if (g == n) {
+                l = 1, y = 2, ++t;
+                break;
+            }
+            if (g != 1) return g;
+        }
+    }
+}
+
+map <ll, int> res;
+void PollardRho(ll n) {
+    if (n == 1) return;
+    if (IsPrime(n)) {
+        res[n]++;
         return;
     }
-    int divisor = pollard_rho(n);
-    factorize(divisor);
-    factorize(n / divisor);
+    ll d = FindFactor(n);
+    PollardRho(d), PollardRho(n / d);
 }
