@@ -1,0 +1,5 @@
+0. shell script
+1. __int128, __lg, __builtin_popcount
+2. judge speed v.s.local speed
+3. pragma CE?
+4. CE penalty?

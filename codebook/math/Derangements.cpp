@@ -1,4 +1,5 @@
 // Permutation such that no element appears in its original position
+// 錯牌
 ll countDer(ll n)
 {
     // base case
@@ -16,10 +17,4 @@ ll countDer(ll n)
     }
     // Return result for n
     return b;
-}
-// Driver Code
-int main()
-{
-    cout << "Count of Derangements is " << countDer(4);
-    return 0;
 }
