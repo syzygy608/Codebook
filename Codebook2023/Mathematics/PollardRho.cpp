@@ -1,13 +1,10 @@
 #define ll long long
 const int N = 44444;
-
 ll mul(ll x, ll y, ll p)
 {
     return (x * y - (ll)((long double)x / p * y) * p + p) % p;
 }
-
 vector <ll> chk = {2, 325, 9375, 28178, 450775, 9780504, 1795265022};
-
 ll Pow(ll a, ll b, ll n)
 {
     ll res = 1;
@@ -16,7 +13,6 @@ ll Pow(ll a, ll b, ll n)
             res = mul(res, a, n);
     return res;
 }
-
 bool Check(ll a, ll d, int s, ll n)
 {
     a = Pow(a, d, n);
@@ -28,7 +24,6 @@ bool Check(ll a, ll d, int s, ll n)
     }
     return 0;
 }
-
 bool IsPrime(ll n)
 {
     if (n < 2) return 0;
@@ -41,9 +36,7 @@ bool IsPrime(ll n)
             return 0;
     return 1;
 }
-
 const vector <ll> small = {2, 3, 5, 7, 11, 13, 17, 19};
-
 ll FindFactor(ll n)
 {
     if (IsPrime(n)) return 1;
@@ -68,9 +61,9 @@ ll FindFactor(ll n)
         }
     }
 }
-
 map <ll, int> res;
-void PollardRho(ll n) {
+void PollardRho(ll n)
+{
     if (n == 1) return;
     if (IsPrime(n)) {
         res[n]++;

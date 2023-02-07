@@ -77,23 +77,26 @@ $O(kE)$
 \lstinputlisting{Graph/tarjan_scc.cpp}
 \subsection{2-SAT}
 \lstinputlisting{Graph/2sat.cpp}
+\subsection{Maximum Clique}
+一張圖上，最多可以選幾個點，使選的彼此之間都有連邊
+\lstinputlisting{Graph/maxclique.cpp}
 
 \section{Mathematics}
 \subsection{Divisor}
 \lstinputlisting{Mathematics/divisor.cpp}
 \subsection{Linear Sieve}
 \lstinputlisting{Mathematics/linearSieve.cpp}
-\subsection{Euler Function}
-\input{Mathematics/euler_function.tex}
 \subsection{Miller Rabin + Pollard Rho}
 \lstinputlisting{Mathematics/PollardRho.cpp}
+\subsection{Euler Function}
+\input{Mathematics/euler_function.tex}
 \subsection{Inverse}
 \lstinputlisting{Mathematics/Inverse.cpp}
-\newpage
 \subsection{Combination}
 \lstinputlisting{Mathematics/Choose.cpp}
 \subsection{Chinese Remainder}
 \lstinputlisting{Mathematics/ChineseRemainder.cpp}
+\newpage
 \subsection{Catalen Number}
 \lstinputlisting{Mathematics/CatalanNumbers.cpp}
 \subsection{Luca's Lemma}
@@ -116,7 +119,7 @@ $O(kE)$
 \input{Mathematics/matrix_fast_pow.tex} 
 \lstinputlisting{Mathematics/matrix_fast_pow.cpp}
 
-\newpage
+
 \section{Tree}
 \subsection{Tree Diameter}
 \lstinputlisting{Tree/diameter.cpp}
@@ -132,10 +135,11 @@ $O(kE)$
 \lstinputlisting{Flow/MaxflowDinic.cpp}
 \subsection{MCMF}
 \lstinputlisting{Flow/MCMF.cpp}
-\subsection{Hungarian Algorithm}
-\lstinputlisting{Flow/Hungarian.cpp}
-\subsection{Kőnig's theorem}
-\input{Flow/Kőnig's_theorem.tex}
+\subsection{Flow theorem}
+\input{Flow/flow_theorem.tex}
+\subsection{Maximum Weight Perfect Bipartite Matching}
+$O(N^3)$, 最小權則是用負的做。
+\lstinputlisting{Flow/km.cpp}
 
 \section{Geometry}
 \subsection{Basic Template}
@@ -168,6 +172,7 @@ $O(kE)$
 \subsection{Z algorithm}
 $Z(i)=\begin{cases}max\{k{P[0,k-1]=P[i,i+k-1]}\}&\text{if \(k\) exists.}\\ 0&\text{otherwise.}\end{cases}$
 \lstinputlisting{String/z_algorithm.cpp}
+\newpage
 \subsection{Trie}
 \lstinputlisting{String/trie.cpp}
 \subsection{Suffix Array}
@@ -176,10 +181,16 @@ $Z(i)=\begin{cases}max\{k{P[0,k-1]=P[i,i+k-1]}\}&\text{if \(k\) exists.}\\ 0&\te
 \section{Speicial Skill}
 \subsection{block}
 \lstinputlisting{SpecialSkill/block.cpp}
+\newpage
 \subsection{Mo's algorithm}
 \lstinputlisting{SpecialSkill/mo.cpp}
 \subsection{Python}
-\lstinputlisting{SpecialSkill/sth.py}
+\lstinputlisting[language = Python]{SpecialSkill/sth.py}
 
 \section{Tricks}
 \input{trick.tex}
+
+\begin{center}
+    \includegraphics[width=8cm]{Image/miru_cover.jpeg}
+    \includegraphics[width=8cm]{Image/EamjlpiVAAEwRuF.jpeg}
+\end{center}
