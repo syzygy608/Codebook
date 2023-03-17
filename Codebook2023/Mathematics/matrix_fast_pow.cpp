@@ -1,36 +1,33 @@
 #define N 2
+typedef ll long long;
+typedef vector<ll> vi;
+typedef vector<vi> vvi;
 
-struct matrix
-{
-    int m[N][N];
-    matrix()
-    {
-        memset(m, 0, sizeof(m));
-    }
-};
+const ll M = 1073676287;
 
-matrix operator * (const matrix a, const matrix b)
+vvi mul(vvi x, vvi y)
 {
-    matrix ans;
-    for(int i = 0; i < N; ++i)
-        for(int j = 0; j < N; ++j)
-            for(int k = 0; k < N; ++k)
-                ans.m[i][j] += a.m[i][k] * b.m[k][j];
-    return ans;
+    vvi r(N, vi(N));
+    for(int j = 0; j < N; ++j)
+        for(int k = 0; k < N; ++k)
+            for(int l = 0; l < N; ++l)
+                r[j][k] = (r[j][k] + \
+                    x[j][l] * y[l][k] % M) % M;
+    return r;
 }
 
-matrix qpow(matrix x, int n)
+vvi modpow(vvi x, ll n)
 {
-    matrix res;
-    for(int i = 0; i < N; ++i)
-        res.m[i][i] = 1;
-    while(n)
+    if(n == 0)
     {
-        if(n & 1)
-            res = res * x;
-        x = x * x;
-        n >>= 1;
+        vvi r(N, vi(N));
+        for(int i = 0; i < N; ++i)
+            r[i][i] = 1;
+        return r;
     }
-    return res;
+    vvi u = modpow(x, n / 2);
+    u = mul(u, u);
+    if(n % 2)
+        u = mul(u, x);
+    return u;
 }
-// fab = qpow(a, n- 1) * base

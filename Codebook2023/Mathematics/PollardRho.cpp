@@ -17,8 +17,7 @@ bool Check(ll a, ll d, int s, ll n)
 {
     a = Pow(a, d, n);
     if (a <= 1) return 1;
-    for (int i = 0; i < s; ++i, a = mul(a, a, n))
-    {
+    for (int i = 0; i < s; ++i, a = mul(a, a, n)){
         if (a == 1) return 0;
         if (a == n - 1) return 1;
     }

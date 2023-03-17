@@ -11,8 +11,13 @@ void linear_sieve()
             lp[i] = i;
             prime.push_back(i);
         }
-        for(int j = 0; j < (int)prime.size() && \
-        prime[j] <= lp[i] && i * prime[j] <= N; ++j)
-            lp[i * prime[j]] = prime[j];
+        for(int p1: prime)
+        {
+            if(p1 * i > N)
+                break;
+            lp[p1 * i] = i;
+            if(i % p1 == 0)
+                break;
+        }
     }
 }
