@@ -1,13 +1,11 @@
-// use max BIT
- 
-void sol()
+int LIS(vector<int> &arr)
 {
-    ll mx = -1;
-    for(int i = 0; i < n; ++i)
+    vector<int> Lis;
+    for(int &num: arr)
     {
-        mx = max(mx, arr[i]);
-        ll q = query(arr[i] - 1ll); 
-        update(arr[i], q + 1ll);   
+        if(Lis.empty() || Lis.back() < num)
+            Lis.push_back(num);
+        else
+            *lower_bound(all(Lis), num) = num;
     }
-    cout << query(mx) << '\n';
 }

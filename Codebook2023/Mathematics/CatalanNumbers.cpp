@@ -9,10 +9,3 @@ ll catalan(ll n)
     }
     return cat;
 }
-
-int main()
-{
-    int n = 5;
-    catalan(n);
-    return 0;
-}

@@ -1,4 +1,4 @@
-struct Dinic // 0-base
+struct Dinic // 0-base O(V^2E) bipartite O(sqrt(V)E)
 {
     struct edge
     {

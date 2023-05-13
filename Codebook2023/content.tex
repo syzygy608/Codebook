@@ -9,8 +9,7 @@
 \lstinputlisting{Basic/todolist.txt}
 \subsection{Pragma}
 \lstinputlisting{Basic/pragma.cpp}
-\subsection{Fast IO}
-\lstinputlisting{Basic/FastIO.cpp}
+\newpage
 \subsection{Bitset}
 \lstinputlisting{Basic/bitset.cpp}
 \subsection{Random}
@@ -31,7 +30,9 @@
 \subsection{Sparse Table}
 \lstinputlisting{DataStructure/sparse_table.cpp}
 \subsection{Segment Tree}
-\lstinputlisting{DataStructure/segement_tree.cpp}
+\lstinputlisting{DataStructure/segment_tree.cpp}
+\subsection{2N segement tree}
+\lstinputlisting{DataStructure/2nsegment_tree.cpp}
 \subsection{Monotonic Queue}
 \lstinputlisting{DataStructure/MonotonicQueue.cpp}
 
@@ -50,17 +51,13 @@
 \subsection{int 128}
 \lstinputlisting{Template/int128.cpp}
 
+
 \section{Graph}
 
 \subsection{Topological Sort}
 \lstinputlisting{Graph/topo_sort.cpp}
-\newpage
-\subsection{Dijkstra}
-\lstinputlisting{Graph/Dijkstra.cpp}
-\subsection{Bellman Ford}
-\lstinputlisting{Graph/BellmanFord.cpp}
-\subsection{Floyd Warshall}
-\lstinputlisting{Graph/FloydWarshall.cpp}
+\subsection{Shortest Path Three in one}
+\lstinputlisting{Graph/shortestPath3in1.cpp}
 \subsection{Johnson Algorithm}
 find shortest path with negative edges\\
 $O(EV*log(V)+V²log(V))$
@@ -82,23 +79,31 @@ $O(kE)$
 \subsection{Maximum Clique}
 一張圖上，最多可以選幾個點，使選的彼此之間都有連邊
 \lstinputlisting{Graph/maxclique.cpp}
+\subsection{Euler Circuit}
+歐拉迴路\\
+無向圖: 所有點的度數為偶數\\
+有向圖: 所有點入度等於出度\\\\
+歐拉路徑\\
+無向圖: 有兩個點的度數為奇數\\
+有向圖: 全部點的入度出度一樣或剛好一個點出度‐1= 入度另一點入度‐1= 出度，\\
+其他點入度等於出度
+\lstinputlisting{Graph/EulerCircuit.cpp}
 
 \section{Mathematics}
 \subsection{Divisor}
 \lstinputlisting{Mathematics/divisor.cpp}
 \subsection{Linear Sieve}
 \lstinputlisting{Mathematics/linearSieve.cpp}
-\subsection{Miller Rabin + Pollard Rho}
-\lstinputlisting{Mathematics/PollardRho.cpp}
 \subsection{Euler Function}
 \input{Mathematics/euler_function.tex}
 \subsection{Inverse}
 \lstinputlisting{Mathematics/Inverse.cpp}
+\subsection{Miller Rabin + Pollard Rho}
+\lstinputlisting{Mathematics/PollardRho.cpp}
 \subsection{Combination}
 \lstinputlisting{Mathematics/Choose.cpp}
 \subsection{Chinese Remainder}
 \lstinputlisting{Mathematics/ChineseRemainder.cpp}
-\newpage
 \subsection{Catalen Number}
 \lstinputlisting{Mathematics/CatalanNumbers.cpp}
 \subsection{Luca's Lemma}
@@ -110,8 +115,6 @@ $O(kE)$
 \input{Mathematics/bezout.tex}
 \subsection{Euler Theorem}
 \input{Mathematics/euler_theorem.tex}
-\subsection{Other Theorems}
-\input{Mathematics/theorems.tex}
 \subsection{Xor Basis}
 \lstinputlisting{Mathematics/xor_basis.cpp}
 \subsection{Matrix}
@@ -120,32 +123,51 @@ $O(kE)$
 \subsubsection{Matrix Fast Pow}
 \input{Mathematics/matrix_fast_pow.tex} 
 \lstinputlisting{Mathematics/matrix_fast_pow.cpp}
-
+\subsection{josephus problem}
+\input{Mathematics/josephus.tex}
+\subsection{Baby Step Giant Step}
+\lstinputlisting{Mathematics/babyStepGiantStep.cpp}
+\subsection{Useful Math Content}
+\input{Mathematics/useful_math_content.tex}
+\subsection{Other Theorems}
+\input{Mathematics/theorems.tex}
 
 \section{Tree}
-\subsection{Tree Diameter}
-\lstinputlisting{Tree/diameter.cpp}
 \subsection{Tree Centroid}
 \lstinputlisting{Tree/Centroid.cpp}
-\subsection{Lowest Common Ancestor}
+\newpage
+\subsection{Binary Lifting LCA}
+\lstinputlisting{Tree/binaryLiftingLCA.cpp}
+\subsection{Tarjan Lowest Common Ancestor}
 \lstinputlisting{Tree/tarjan_lca.cpp}
+\subsection{Tree Difference}
+\lstinputlisting{Tree/treeDifference.cpp}
+\subsection{Tree Diameter}
+\lstinputlisting{Tree/diameter.cpp}
+\newpage
+\subsection{Tree Hashing}
+\lstinputlisting{Tree/treeHashing.cpp}
 \subsection{Heavy-light decomposition}
 \lstinputlisting{Tree/HLD.cpp}
+\newpage
 \subsection{Dominator Tree}
 \lstinputlisting{Tree/DominatorTree.cpp}
 
+\newpage
 \section{Flow}
+\subsection{Bipartite Matching}
+\lstinputlisting{Flow/bipartiteMatching.cpp}
 \subsection{Dinic MaxFlow}
 \lstinputlisting{Flow/MaxflowDinic.cpp}
 \subsection{MCMF}
 \lstinputlisting{Flow/MCMF.cpp}
 \subsection{Flow theorem}
 \input{Flow/flow_theorem.tex}
-\newpage
 \subsection{Maximum Weight Perfect Bipartite Matching}
 $O(N^3)$, 最小權則是用負的做。
 \lstinputlisting{Flow/km.cpp}
 
+\newpage
 \section{Geometry}
 \subsection{Basic Template}
 \lstinputlisting{Geometry/basic.cpp}
@@ -154,43 +176,55 @@ $O(N^3)$, 最小權則是用負的做。
 \lstinputlisting{Geometry/convex_hull.cpp}
 \subsection{Point in Polygon}
 \lstinputlisting{Geometry/point_in_polygon.cpp}
+\subsection{Polar Angle Sort}
+\lstinputlisting{Geometry/polarSort.cpp}
+\subsection{Distance of Point to segment}
+\lstinputlisting{Geometry/PointSegDis.cpp}
 
+\newpage
 \section{Dynamic Programming}
 \subsection{LCS}
 \lstinputlisting{DynamicProgramming/LCS.cpp}
 \subsection{LIS}
 \lstinputlisting{DynamicProgramming/LIS.cpp}
-\newpage
-\subsection{01 knapsack}
+\subsection{various knapsack}
 \lstinputlisting{DynamicProgramming/pack.cpp}
 \subsection{Activity Weighted}
 \lstinputlisting{DynamicProgramming/ActivityWeight.cpp}
+\subsection{Edit Distance}
+\lstinputlisting{DynamicProgramming/editDistance.cpp}
+\subsection{Subset sum}
+\lstinputlisting{DynamicProgramming/subsetSum.cpp}
 
 \section{String}
 \subsection{Hash}
 \lstinputlisting{String/hash.cpp}
-\newpage
 \subsection{Minimal Ratation}
 \lstinputlisting{String/mini_rotate.cpp}
+\subsection{Suffix Array}
+\lstinputlisting{String/suffix_array.cpp}
 \subsection{Knuth-Morris-Pratt}
 \lstinputlisting{String/kmp.cpp}
+\newpage
 \subsection{Z algorithm}
 $Z(i)=\begin{cases}max\{k{P[0,k-1]=P[i,i+k-1]}\}&\text{if \(k\) exists.}\\ 0&\text{otherwise.}\end{cases}$
 \lstinputlisting{String/z_algorithm.cpp}
-\newpage
 \subsection{Trie}
 \lstinputlisting{String/trie.cpp}
-\subsection{Suffix Array}
-\lstinputlisting{String/suffix_array.cpp}
 
 \section{Speicial Skill}
 \subsection{Set compare function}
 \lstinputlisting{SpecialSkill/set_cmp.cpp}
 \subsection{block}
 \lstinputlisting{SpecialSkill/block.cpp}
-\newpage
 \subsection{Mo's algorithm}
 \lstinputlisting{SpecialSkill/mo.cpp}
+\subsection{cin cout format}
+\lstinputlisting{SpecialSkill/format.cpp}
+\subsection{Bit hack}
+\lstinputlisting{SpecialSkill/bitHack.cpp}
+\subsection{Fast IO}
+\lstinputlisting{SpecialSkill/FastIO.cpp}
 \subsection{Python}
 \lstinputlisting[language = Python]{SpecialSkill/sth.py}
 

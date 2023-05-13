@@ -1,7 +1,7 @@
-class dsu
+struct DSU
 {
     vector<int> par;
-    dsu(int sz)
+    DSU(int sz)
     {
         par.assign(sz + 1, -1);
     }

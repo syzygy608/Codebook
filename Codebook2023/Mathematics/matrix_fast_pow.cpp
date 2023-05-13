@@ -1,33 +1,51 @@
-#define N 2
+#define sz 2
 typedef ll long long;
-typedef vector<ll> vi;
-typedef vector<vi> vvi;
+typedef vector<vector<ll>> Matrix;
 
-const ll M = 1073676287;
+const ll N = 1073676287;
 
-vvi mul(vvi x, vvi y)
+Matrix matrixMultiply(Matrix& a, Matrix& b)
 {
-    vvi r(N, vi(N));
-    for(int j = 0; j < N; ++j)
-        for(int k = 0; k < N; ++k)
-            for(int l = 0; l < N; ++l)
-                r[j][k] = (r[j][k] + \
-                    x[j][l] * y[l][k] % M) % M;
-    return r;
+    int m = a.size(), n = b[0].size();
+    Matrix res = Matrix(m, vector<ll>(n, 0));
+    for(int i = 0; i < m; ++i)
+        for(int j = 0; j < n; ++j)
+            for(int k = 0; k < b.size(); ++k)
+                res[i][j] = (res[i][j] + (a[i][k] \
+                    % N) * (b[k][j] % N)) % N;
+    return res;
 }
 
-vvi modpow(vvi x, ll n)
+Matrix matrixPower(Matrix m, ll pow)
 {
-    if(n == 0)
+    Matrix res = {
+        {1, 0},
+        {0, 1}
+    };
+    for(; pow; pow >>= 1, m = matrixMultiply(m, m))
+        if(pow & 1)
+            res = matrixMultiply(res, m);
+    return res;
+}
+
+int main()
+{
+    ll n, k;
+    cin >> n >> k;
+    Matrix transformation = {
+        {k - 2, k - 1},
+        {1, 0};
+    };
+    Matrix f1 = {
+        {0},
+        {k},
+    };
+    if(n <= 1)
     {
-        vvi r(N, vi(N));
-        for(int i = 0; i < N; ++i)
-            r[i][i] = 1;
-        return r;
+        cout << f1[n][0] << "\n";
+        return 0;
     }
-    vvi u = modpow(x, n / 2);
-    u = mul(u, u);
-    if(n % 2)
-        u = mul(u, x);
-    return u;
+    Matrix finalTrans = matrixPower(transformation, (n - 1));
+    cout << matrixMultiply(finalTrans, f1)[0][0] % N << "\n";
+    return 0;
 }

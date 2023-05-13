@@ -24,11 +24,11 @@ void build(ll n)
     for(int i = 2; i <= n; ++i)
     {
         pre[i] = pre[i - 1] * i % mod;
-        inv[i] = f_pow(n, mod - 2);
+        inv[i] = f_pow(i, mod - 2);
         pre_i[i] = pre_i[i - 1] * inv[i] % mod;
     }
 }
 ll C(ll n, ll m)
 {
-    return pre[n] * pre_i[m] % mod * pre_i[n - m] % mod;
+    return pre[n] * pre_i[m] % mod * pre_i[n-m] % mod;
 }

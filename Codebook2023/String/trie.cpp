@@ -2,9 +2,9 @@ struct trie
 {
     struct node
     {
-        int cnt;
+        int cnt, sz; // 以字串為結尾、以字串為前綴的數量
         vector<node*> next;
-        node():cnt(0), next(128, nullptr){}
+        node(): cnt(0), sz(0), next(128, nullptr){}
     };
     node* root;
     void insert(const string& str)
@@ -12,11 +12,13 @@ struct trie
         node* cur = root;
         for(const auto& i: str)
         {
+            cur->sz++;
             if(!cur->next[i])
                 cur->next[i] = new node;
             cur = cur->next[i];
         }
         cur->cnt++;
+        cur->sz++;
     }
     int find(const string& str)
     {
@@ -28,6 +30,17 @@ struct trie
             cur = cur->next[i];
         }
         return cur->cnt;
+    }
+    int find_prefix(const string& str)
+    {
+        node* cur = root;
+        for(const auto& i: str)
+        {
+            if(!cur->next[i])
+                return 0;
+            cur = cur->next[i];
+        }
+        return cur->sz;
     }
     void del(const node* cur)
     {

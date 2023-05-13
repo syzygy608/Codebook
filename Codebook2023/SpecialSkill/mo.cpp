@@ -1,47 +1,46 @@
-int pos[50005],a[50005],flag[50005],ans[50005];
-struct node
-{
-    int L,R,id;
-}Q[50005];
+int n, q, sz;
+vector<ll> arr;
+vector<array<int, 3>> qry;
 
-int cmp(node A,node B)
+void init()
 {
-    if(pos[A.L] == pos[B.L])
-        return (pos[A.L] & 1) ? A.R > B.R : A.R < B.R;
-    return pos[A.L] < pos[B.L];
+    cin >> n >> q;
+    sz = n / max(sqrt(q), 1);
+    arr.assign(n, 0);
+    for(ll &el: arr)
+        cin >> el;
+    int idx = 0;
+    for(array<int, 3> &el: qry)
+    {
+        cin >> el[0] >> el[1];
+        el[2] = idx++;
+    }
 }
-
-void add(int x){}
-void del(int x){}
-
-int main()
+// mo's algorithm
+void solve()
 {
-    int i, j, n, m, sz , L, R;
-    cin >> n >> m;
-    sz = sqrt(n);
-    for(i = 1; i <= n; ++i)
+    sort(qry.begin(), qry.end(), 
+    [&](array<int, 3> &a, array<int, 3> &b)
     {
-        cin >> a[i];
-        pos[i] = i / sz;
-    }
-    for(i = 1; i <= m; ++i)
+        if(a[0] / sz != b[0] / sz)
+            return a[1] < b[1];
+        return a[0] / sz < b[0] / sz;
+    });
+    vector<ll> ans(q);
+    ll cur = 0;
+    int l = 0, r = -1;
+    for(array<int, 3> &el: qry)
     {
-        cin >> Q[i].L >> Q[i].R;
-        Q[i].id = i;
+        while(l > el[0])
+            cur += arr[--l];
+        while(r < el[1])
+            cur += arr[++r];
+        while(l < el[0])
+            cur -= arr[l++];
+        while(r > el[1])
+            cur -= arr[r--];
+        ans[el[2]] = cur;
     }
-    sort(Q + 1, Q + m + 1, cmp);
-    L = 1, R = 0, res = 0;
-    for(i = 1; i <= m; ++i)
-    {
-        while(L < Q[i].L)
-            L++, del(L - 1);
-        while(L > Q[i].L)
-            add(L - 1), L--;
-        while(R < Q[i].R)
-            R++, add(R);
-        while(R > Q[i].R)
-            del(R), R--;
-        // calculate answer ans[i]=
-    }
-
+    for(ll &el: ans)
+        cout << el << '\n';
 }
