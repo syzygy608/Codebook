@@ -1,7 +1,6 @@
 struct segmentTree
 {
-    struct node
-    {
+    struct node{
         int data, lazy;
         node *l, *r;
         node() : data(0), lazy(0), l(0), r(0) {}
@@ -9,8 +8,7 @@ struct segmentTree
             if(l)
                 data = max(l->data, r->data);
         }
-        void down()
-        {
+        void down(){
             if(l)
             {
                 l->data += lazy, l->lazy += lazy;
@@ -65,12 +63,10 @@ struct segmentTree
         l = L, r = R;
         root = build(l, r, data);
     }
-    void modify(int L, int R, int x)
-    {
+    void modify(int L, int R, int x){
         s_modify(L, R, l, r, root, x);
     }
-    int query(int L, int R)
-    {
+    int query(int L, int R){
         return s_query(L, R, l, r, root);
     }
 };

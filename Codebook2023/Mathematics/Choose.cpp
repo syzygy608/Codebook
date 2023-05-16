@@ -1,21 +1,6 @@
 const ll MAXN = 100005, ll mod = 1e9 + 7;
 ll pre[MAXN], pre_i[MAXN], inv[MAXN];
 
-ll f_pow(ll a, ll b)
-{
-    ll base = a, cou = 1;
-    while(b)
-    {
-        if(b & 1)
-            cou *= base;
-        base *= base;
-        cou %= mod;
-        base %= mod;
-        b >>= 1;
-    }
-    return cou;
-}
-
 void build(ll n)
 {
     pre[0] = pre[1] = 1;
