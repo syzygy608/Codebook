@@ -1,13 +1,15 @@
 // Dijkstra
 struct edge
 {
-    int node, weigth;
+    int node;
+    ll weight;
+    edge(int node, ll weight) : node(node), weight(weight) {}
 };
 void Dijkstra(vector<edge> G[], vector<int> &dist, int src)
 {
     auto cmp = [](edge lhs, rhs)
     {
-        return lhs.weight < rhs.weight;
+        return lhs.weight > rhs.weight;
     }
     priority_queue<edge, vecotr<edge>, decltype(cmp)> pq(cmp);
     dist[src] = 0; pq.push({src, 0});
