@@ -10,8 +10,10 @@
 \subsection{Pragma}
 \lstinputlisting{Basic/pragma.cpp}
 \newpage
-\subsection{Bitset}
-\lstinputlisting{Basic/bitset.cpp}
+\subsection{Partial Array 2D}
+\lstinputlisting{Basic/partial_sum.cpp}
+\subsection{Difference Array 2D}
+\lstinputlisting{Basic/difference_array.cpp}
 \subsection{Random}
 \lstinputlisting{Basic/random.cpp}
 \subsection{Something}
@@ -24,24 +26,28 @@
 \lstinputlisting{DataStructure/rope.cpp}
 \subsection{DSU}
 \lstinputlisting{DataStructure/dsu.cpp}
-\newpage
 \subsection{BIT}
 \lstinputlisting{DataStructure/bit.cpp}
-\subsection{Sparse Table}
-\lstinputlisting{DataStructure/sparse_table.cpp}
 \subsection{Segment Tree}
 \lstinputlisting{DataStructure/segment_tree.cpp}
-\subsection{2N segement tree}
-\lstinputlisting{DataStructure/2nsegment_tree.cpp}
+\subsection{Sparse Table}
+\lstinputlisting{DataStructure/sparse_table.cpp}
+\subsection{Treap}
+\lstinputlisting{DataStructure/treap.cpp}
 \subsection{Monotonic Queue}
 \lstinputlisting{DataStructure/MonotonicQueue.cpp}
+\newpage
+\subsection{Wavelet Tree}
+\lstinputlisting{DataStructure/wavelet_tree.cpp}
 
 \section{Graph}
 
 \subsection{Topological Sort}
+有向圖 deg = 0, 無向 deg = 1
 \lstinputlisting{Graph/topo_sort.cpp}
 \subsection{Shortest Path Three in one}
 \lstinputlisting{Graph/shortestPath3in1.cpp}
+
 \subsection{Johnson Algorithm}
 find shortest path with negative edges\\
 $O(EV*log(V)+V²log(V))$
@@ -53,17 +59,17 @@ $O(kE)$
 \input{Graph/DifferenceConstraints.tex}
 \subsection{Tarjan’s algorithm for APs}
 \lstinputlisting{Graph/tarjan_ap.cpp}
-\newpage
-\subsection{Tarjan’s algorithm for BCCs}
+\subsection{Tarjan’s algorithm for BridgeCC}
+\lstinputlisting{Graph/tarjan_bridgecc.cpp}
+\subsection{Tarjan’s algorithm for BCC}
 \lstinputlisting{Graph/tarjan_bcc.cpp}
 \subsection{Tarjan’s algorithm for SCCs}
 \lstinputlisting{Graph/tarjan_scc.cpp}
-\newpage
 \subsection{2-SAT}
 \lstinputlisting{Graph/2sat.cpp}
-\newpage
 \subsection{Maximum Clique}
 一張圖上，最多可以選幾個點，使選的彼此之間都有連邊
+\newpage
 \lstinputlisting{Graph/maxclique.cpp}
 \subsection{Euler Circuit}
 歐拉迴路\\
@@ -74,13 +80,12 @@ $O(kE)$
 有向圖: 全部點的入度出度一樣或剛好一個點出度‐1= 入度另一點入度‐1= 出度，\\
 其他點入度等於出度
 \lstinputlisting{Graph/EulerCircuit.cpp}
-
 \section{Mathematics}
 \subsection{Divisor}
 \lstinputlisting{Mathematics/divisor.cpp}
 \subsection{Linear Sieve}
 \lstinputlisting{Mathematics/linearSieve.cpp}
-\newpage
+
 \subsection{Euler Function}
 \input{Mathematics/euler_function.tex}
 \subsection{Inverse}
@@ -89,7 +94,6 @@ $O(kE)$
 \lstinputlisting{Mathematics/PollardRho.cpp}
 \subsection{Combination}
 \lstinputlisting{Mathematics/Choose.cpp}
-\newpage
 \subsection{Chinese Remainder}
 \lstinputlisting{Mathematics/ChineseRemainder.cpp}
 \subsection{Catalen Number}
@@ -125,8 +129,8 @@ $O(kE)$
 \lstinputlisting{Tree/Centroid.cpp}
 \subsection{Binary Lifting LCA}
 \lstinputlisting{Tree/binaryLiftingLCA.cpp}
-\subsection{Tarjan Lowest Common Ancestor}
-\lstinputlisting{Tree/tarjan_lca.cpp}
+\subsection{Prim MST}
+\lstinputlisting{Tree/PrimMST.cpp}
 \subsection{Tree Difference}
 \lstinputlisting{Tree/treeDifference.cpp}
 \subsection{Tree Diameter}
@@ -135,11 +139,7 @@ $O(kE)$
 \lstinputlisting{Tree/treeHashing.cpp}
 \subsection{Heavy-light decomposition}
 \lstinputlisting{Tree/HLD.cpp}
-\newpage
-\subsection{Dominator Tree}
-\lstinputlisting{Tree/DominatorTree.cpp}
 
-\newpage
 \section{Flow}
 \subsection{Bipartite Matching}
 \lstinputlisting{Flow/bipartiteMatching.cpp}
@@ -153,21 +153,23 @@ $O(kE)$
 $O(N^3)$, 最小權則是用負的做。
 \lstinputlisting{Flow/km.cpp}
 
-\newpage
 \section{Geometry}
 \subsection{Basic Template}
 \lstinputlisting{Geometry/basic.cpp}
+\subsection{Intersection of Line and Line}
+\lstinputlisting{Geometry/intersect.cpp}
 \newpage
+\subsection{Polygon Area and Point Test}
+\lstinputlisting{Geometry/polygon.cpp}
 \subsection{Convex Hull}
 \lstinputlisting{Geometry/convex_hull.cpp}
-\subsection{Point in Polygon}
-\lstinputlisting{Geometry/point_in_polygon.cpp}
+\subsection{Farest Pair of Points}
+\lstinputlisting{Geometry/farest_pair.cpp}
 \subsection{Polar Angle Sort}
-\lstinputlisting{Geometry/polarSort.cpp}
-\subsection{Distance of Point to segment}
-\lstinputlisting{Geometry/PointSegDis.cpp}
+\lstinputlisting{Geometry/polar_sort.cpp}
+\subsection{Minimum Enclosing Circle}
+\lstinputlisting{Geometry/minimum_enclosing_circle.cpp}
 
-\newpage
 \section{Dynamic Programming}
 \subsection{LCS}
 \lstinputlisting{DynamicProgramming/LCS.cpp}
@@ -196,11 +198,11 @@ $Z(i)=\begin{cases}max\{k{P[0,k-1]=P[i,i+k-1]}\}&\text{if \(k\) exists.}\\ 0&\te
 \lstinputlisting{String/z_algorithm.cpp}
 \subsection{Trie}
 \lstinputlisting{String/trie.cpp}
-\newpage
-\section{Some Useful Template}
 
+\section{Some Useful Template}
 \subsection{Discrete}
 \lstinputlisting{Template/discrete.cpp}
+\newpage
 \subsection{Binary Search}
 \lstinputlisting{Template/binary_search.cpp}
 \subsection{Ternary Search}
@@ -215,17 +217,14 @@ $Z(i)=\begin{cases}max\{k{P[0,k-1]=P[i,i+k-1]}\}&\text{if \(k\) exists.}\\ 0&\te
 \section{Speicial Skill}
 \subsection{Set compare function}
 \lstinputlisting{SpecialSkill/set_cmp.cpp}
-\subsection{block}
-\lstinputlisting{SpecialSkill/block.cpp}
 \subsection{Mo's algorithm}
 \lstinputlisting{SpecialSkill/mo.cpp}
 \subsection{cin cout format}
 \lstinputlisting{SpecialSkill/format.cpp}
 \subsection{Bit hack}
 \lstinputlisting{SpecialSkill/bitHack.cpp}
-\subsection{Coloring Array}
-\lstinputlisting{SpecialSkill/coloring_array.cpp}
-\newpage
+\subsection{Unordered Map Speedup}
+\lstinputlisting{SpecialSkill/UnorderedMap.cpp}
 \subsection{Fast IO}
 \lstinputlisting{SpecialSkill/FastIO.cpp}
 \subsection{Python}
@@ -238,3 +237,63 @@ $Z(i)=\begin{cases}max\{k{P[0,k-1]=P[i,i+k-1]}\}&\text{if \(k\) exists.}\\ 0&\te
     \includegraphics[width=8cm]{Image/miru_cover.jpeg}
     \includegraphics[width=8cm]{Image/EamjlpiVAAEwRuF.jpeg}
 \end{center}
+
+\end{multicols}
+
+% one column for the following table
+
+\newpage
+\newpage
+
+\section{比賽題目分類}
+
+\begin{table}[ht]
+    \centering
+    \renewcommand{\arraystretch}{2}
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \toprule
+    \textbf{題號} &
+    \textbf{Accept} &
+    \textbf{暴力} &
+    \textbf{貪心} &
+    \textbf{字串} &
+    \textbf{圖論} &
+    \textbf{最大流} &
+    \textbf{動態規劃} &
+    \textbf{區間詢問} &
+    \textbf{數學} &
+    \textbf{賽局} &
+    \textbf{幾何} &
+    \textbf{實作} &
+    \textbf{其他} \\
+    \midrule
+    \textbf{A} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+    \midrule
+    \textbf{B} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+    \midrule
+    \textbf{C} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+    \midrule
+    \textbf{D} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+    \midrule
+    \textbf{E} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+    \midrule
+    \textbf{F} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+    \midrule
+    \textbf{G} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+    \midrule
+    \textbf{H} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+    \midrule
+    \textbf{I} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+    \midrule
+    \textbf{J} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+    \midrule
+    \textbf{K} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+    \midrule
+    \textbf{L} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+    \midrule
+    \textbf{M} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+    \midrule
+    \textbf{N} &  &  &  &  &  &  &  &  &  &  &  &  & \\
+    \bottomrule
+    \end{tabular}
+\end{table}

@@ -23,8 +23,8 @@ void solve()
     [&](array<int, 3> &a, array<int, 3> &b)
     {
         if(a[0] / sz != b[0] / sz)
-            return a[1] < b[1];
-        return a[0] / sz < b[0] / sz;
+            return a[0] < b[0];
+        return (a[0] / sz & 1) ? a[1] > b[1] : a[1] < b[1];
     });
     vector<ll> ans(q);
     ll cur = 0;

@@ -58,5 +58,5 @@ void FloydWarshall(int G[][N_NODE])
     for(int k = 0; k < N_NODE; ++k)
         for(int i = 0; i < N_NODE; ++i)
             for(int j = 0; j < N_NODE; ++j)
-                G[i][j] = min(G[i][j], G[i][k] + G[k][j]);
+                G[i][j] = min(G[i][j],G[i][k]+G[k][j]);
 }

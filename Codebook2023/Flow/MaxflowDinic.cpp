@@ -1,24 +1,24 @@
-struct Dinic // 0-base O(V^2E) bipartite O(sqrt(V)E)
+struct Dinic
 {
+    // 0 based VE^2 or V sqrt{E} in bipartite
     struct edge
     {
-        int to, cap, flow, rev;
+        ll to, cap, flow, rev;
     };
     vector<edge> adj[N];
-    int s, t, dis[N], cur[N], n;
-    int dfs(int u, int cap)
+    ll s, t, dis[N], cur[N], n;
+    ll dfs(int u, int cap)
     {
         if(u == t || !cap)
             return cap;
-        for(int &i = cur[u]; i<(int)adj[u].size();++i)
+        for(ll &i = cur[u]; i<(int)adj[u].size();++i)
         {
             edge &e = adj[u][i];
-            if(dis[e.to] == \
-                dis[u] + 1 && e.flow != e.cap)
+            if(dis[e.to] == dis[u] + 1 && e.flow != e.cap)
             {
-                int df = \
-                    dfs(e.to,min(e.cap-e.flow,cap));
-                if(df){
+                ll df = dfs(e.to, min(e.cap - e.flow, (ll)cap));
+                if(df)
+                {
                     e.flow += df;
                     adj[e.to][e.rev].flow -= df;
                     return df;
@@ -48,10 +48,10 @@ struct Dinic // 0-base O(V^2E) bipartite O(sqrt(V)E)
         }
         return dis[t] != -1;
     }
-    int maxflow(int _s, int _t)
+    ll maxflow(int _s, int _t)
     {
         s = _s, t = _t;
-        int flow = 0, df;
+        ll flow = 0, df;
         while(bfs())
         {
             fill_n(cur, n, 0);
@@ -73,7 +73,7 @@ struct Dinic // 0-base O(V^2E) bipartite O(sqrt(V)E)
     }
     void add_edge(int u, int v, int cap)
     {
-        adj[u].pb(edge{v, cap, 0, (int)adj[v].size()});
-        adj[v].pb(edge{u, 0, 0, (int)adj[u].size()-1});
+        adj[u].push_back(edge{v, cap, 0, (int)adj[v].size()});
+        adj[v].push_back(edge{u, 0, 0, (int)adj[u].size()-1});
     }
 };

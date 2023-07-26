@@ -31,3 +31,4 @@ void a.join(b);
 // b合併進a 前提是兩棵樹的key的取值範圍不相交
 void a.split(v, b)
 // key <= v 的元素屬於a，其餘的屬於b
+// LESS QUEAL UP 跟 LP 是反過來的

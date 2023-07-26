@@ -1,5 +1,8 @@
 const double eps = 1e-8, pi = acos(-1);
-int sign(double x) {return abs(x) <= eps ? 0 : (x > 0 ? 1 : -1);}
+int sign(double x)
+{
+    return abs(x) <= eps ? 0 : (x > 0 ? 1 : -1);
+}
 struct Pt
 {
     double x, y;
@@ -11,26 +14,37 @@ struct Pt
     double operator * (Pt o) {return x * o.x + y * o.y;}
     double operator ^ (Pt o) {return x * o.y - y * o.x;}
 };
-struct Line{
+struct Line
+{
     Pt a, b;
 };
-struct Cir{
+struct Cir
+{
     Pt o; double r;
 };
-double abs2(Pt o) {return o.x * o.x + o.y * o.y;}
-double abs(Pt o) {return sqrt(abs2(o));}
-int ori(Pt o, Pt a, Pt b) {return sign((o - a) ^ (o - b));}
+double abs2(Pt o)
+{
+    return o.x * o.x + o.y * o.y;
+}
+double abs(Pt o)
+{
+    return sqrt(abs2(o));
+}
+int ori(Pt o, Pt a, Pt b)
+{ // 0: on, 1: CCW, -1: CW
+    return sign((o - a) ^ (o - b));
+}
 bool btw(Pt a, Pt b, Pt c)
-{ // c on segment ab
+{ // c on segment ab?
     return ori(a, b, c) == 0 && sign((c - a) * (c - b)) <= 0;
 }
 double area(Pt a, Pt b, Pt c)
-{ // vec a-b a-c
-    return abs((a - b) ^ (a - c)) / 2.0;
+{
+    return abs((a - b) ^ (a - c)) / 2;
 }
 Pt unit(Pt o) {return o / abs(o);}
 Pt rot(Pt a, double o)
-{ // Counter clock
+{ // CCW
     double c = cos(o), s = sin(o);
     return Pt(c * a.x - s * a.y, s * a.x + c * a.y);
 }
@@ -38,23 +52,7 @@ Pt proj_vector(Pt a, Pt b, Pt c)
 { // vector ac proj to ab
     return (b - a) * ((c - a) * (b - a)) / ((b - a) * (b - a));
 }
-Pt proj_pt(Pt a, Pt b, Pt c)
+Pt proj_pt(Pt a, Pt b, Pt c) 
 { // point c proj to ab
     return proj_vector(a, b, c) + a;
-}
-bool collinearity(Pt p1, Pt p2, Pt p3)
-{
-    //檢查三點是否共線
-    return ((p2 - p1) ^ (p2 - p3)) == 0;
-}
-bool intersect(Pt a, Pt b, Pt c, Pt d)
-{
-    //ab線段跟cd線段是否相交
-    return ((((b - a) ^ (c - a)) * \ 
-        ((b - a) ^ (d - a))) < 0 && \
-        (((d - c) ^ (a - c)) * \
-        ((d - c) ^ (b - c))) < 0) \
-        || btw(a, b, c) || \
-        btw(a, b, d) || btw(c, d, a) \
-        || btw(c, d, b);
 }

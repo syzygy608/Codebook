@@ -1,33 +1,66 @@
-void dfs(int u, int pa = -1)
+struct BCC_Vertex
 {
-    int v, child = 0;
-    low[u] = vis[u] = ++Time;
-    sy.push(u);
-    for(auto v: G[u])
+    vector<int> low, depth;
+    vector<vector<int>> G;
+    vector<vector<pair<int, int>>> bcc;
+    stack<pair<int, int>> stk;
+    void init(int n)
     {
-        if(!vis[v])
+        depth.assign(n+1, 0);
+        low.assign(n+1, 0);
+        G.assign(n+1, vector<int>());
+        bcc.clear();
+    }
+    void add_edge(int u, int v) 
+    {
+        G[u].emplace_back(v);
+        G[v].emplace_back(u);
+    }
+    void solve(int root){
+        dfs(root, root, 1);
+    }
+    void dfs(int u, int parent, int dep)
+    {
+        depth[u] = low[u] = dep; 
+        for(auto &v : G[u])
         {
-            dfs(v, u);
-            ++child;
-            low[u] = min(low[u], low[v]);
-            if(vis[u] <= low[v])
+            if(v == parent)
+                continue;
+            if(depth[v] < depth[u])
+                stk.emplace(u,v);
+            if(depth[v] == 0)
             {
-                is_cut[u] = 1;
-                bcc[++bcc_cnt].clear();
-                int t;
-                do
+                dfs(v, u, dep+1);
+                low[u] = min(low[v], low[u]);
+                if(low[v] >= depth[u])
                 {
-                    t = st.top();
-                    bcc_id[t] = bcc_cnt;
-                    bcc[bcc_cnt].push_back(t);
-                }while(t != v);
-                bcc_id[u] = bcc_cnt;
-                bcc[bcc_cnt].push_back(u);
+                    pair<int, int> x;
+                    bcc.emplace_back(\
+                        vector<pair<int, int>>());
+                    do{
+                        x = stk.top(); stk.pop();
+                        bcc.back().emplace_back(x);
+                    }while(x != make_pair(u,v));
+                }
+            } 
+            else
+                low[u] = min(low[u], depth[v]);
+        }
+        if(u == parent)
+        {
+            while(!stk.empty())
+            {
+                pair<int, int> x;
+                bcc.emplace_back(\
+                    vector<pair<int, int>>());
+                do{
+                    x = stk.top(); stk.pop();
+                    bcc.back().emplace_back(x);
+                }while(x.first != 1);
             }
         }
-        else if(vis[v] < vis[u] && v != pa) 
-            low[u] = min(low[u], vis[v]);
     }
-    if(pa == -1 && child < 2)
-        is_cut[u] = 0;
-}
+    auto get_BCC_Vertex(){
+        return bcc;
+    }
+};

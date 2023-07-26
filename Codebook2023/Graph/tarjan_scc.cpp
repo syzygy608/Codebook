@@ -1,35 +1,42 @@
-void dfs(int u)
+int low[N], dfn[N], dfn_to_idx[N];
+int SCC_cnt, SCC_id[N];
+bool in_s[N];
+vector <int> adj[N], s; // s is stack
+void DFS(int x)
 {
-    dfn[u] = low[u] = ++stamp;
-    st.push(u);
-    in_st[u] = true;
-    for(int v: E[u])
+    static int ord = 1;
+    dfn[x] = low[x] = ord++;
+    s.push_back(x);
+    in_s[x] = 1;
+    for(auto v : adj[x])
     {
-        if(dfn[v])
+        if(!dfn[v])
         {
-            if(in_st[v])
-                low[u] = min(low[u], dfn[v]);
-            continue;
+            DFS(v);
+            low[x] = min(low[x], low[v]);
         }
-        dfs(v);
-        low[u] = min(low[u], low[v]);
+        else if(in_s[v])
+            low[x] = min(low[x], dfn[v]);
     }
-    if(low[u] == dfn[u])
+    if(dfn[x] == low[x])
     {
-        // 符合條件，將子圖分出去
-        vector<int> sub; // sub := subgraph
-        int v;
-        do
+        SCC_cnt++;
+        while(s.back() != x)
         {
-            v = st.top();
-            st.pop();
-            in_st[v] = false; // v 移出 st
-            sub.push_back(v);
-        }while(v != u);
-        SCC.push_back(sub);
+            SCC_id[s.back()] = SCC_cnt;
+            in_s[s.back()] = 0;
+            s.pop_back();
+        }
+        SCC_id[x] = SCC_cnt;
+        in_s[x] = 0;
+        s.pop_back();
     }
 }
-
-//for(int u = 0; u < n; u++)
-    //if(!dfn[u])
-        //dfs(u);
+int n, m;
+void Tarjan_SCC()
+{
+    SCC_cnt = 0;
+    for(int i = 1;i <= n;i++)
+        if(!dfn[i])
+            DFS(i);
+}

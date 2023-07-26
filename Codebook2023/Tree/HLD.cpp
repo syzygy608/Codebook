@@ -1,3 +1,4 @@
+// 1based, w = input, we for seg, 1 ~ idn is range
 void dfs(int now, int fa)
 {
     dep[now] = dep[fa] + 1;

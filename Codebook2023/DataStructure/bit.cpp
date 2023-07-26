@@ -1,25 +1,38 @@
 struct BIT
 {
-    int sz_;
-    vector<int> bits;
-    BIT(int sz)
+    int n, val[N];
+    inline void init(int _n, int v[])
     {
-        sz_ = sz;
-        bits.assign(sz + 1, 0);
-    }
-    void update(int idx, int val)
-    {
-        while(idx <= sz_)
+        n = _n;
+        for(int i = 1; i <= n; ++i)
+            val[i] = 0;
+        for(int i = 1; i <= n; ++i)
         {
-            bits[idx] += val;
-            idx += idx & (-idx);
+            val[i] += v[i];
+            if(i + (i & -i) <= n)
+                val[i + (i & -i)] += val[i];
         }
     }
-    int query(int x)
+    inline void modify(int p, int v)
     {
-        int res = 0;
-        while(x)
-            res += bits[x], x -= x & (-x);
-        return res;
+        for(; p <= n; p += p & -p)
+            val[p] += v;
     }
-};
+    inline int query(int p)
+    {
+        int ans = 0;
+        for(; p > 0; p -= p & -p)
+            ans += val[p];
+        return ans;
+    }
+    inline int search(int v)
+    {
+        int sum = 0, p = 0;
+        for(int i = 31 - __builtin_clz(n); i > 0; --i)
+            if(p + (1 << i) <= n && 
+                sum + val[p + (1 << i)] < v)
+                p += 1 << i, sum += val[p];
+        return p + 1;
+        // find the first position that prefix sum >= v
+    }
+}bit;

@@ -1,72 +1,67 @@
-struct segmentTree
+struct SegmentTree
 {
-    struct node{
-        int data, lazy;
-        node *l, *r;
-        node() : data(0), lazy(0), l(0), r(0) {}
-        void up(){
-            if(l)
-                data = max(l->data, r->data);
-        }
-        void down(){
-            if(l)
-            {
-                l->data += lazy, l->lazy += lazy;
-                r->data += lazy, r->lazy += lazy;
-            }
-            lazy = 0;
-        }
-    }*root;
-    int l, r;
-    node *build(int l, int r, int *data)
+    struct Node
     {
-        node *p = new node();
-        if(l == r)
-            return p->data = data[l], p;
-        int m = (l + r) / 2;
-        p->l = build(l, m, data),
-        p->r = build(m + 1, r, data);
-        return p->up(), p;
-    }
-    void s_modify
-    (
-        int L, int R, int l, int r, node *p, int x)
+        int val;
+        int tag;
+        Node(): val(0), tag(0){}
+        // mx = -inf, mn = inf, sum = 0, gcd = 1, lcm = 1
+        Node operator + (const Node &rhs) const
         {
-            if(r < L || l > R)return;
-                p->down();
-            if(L <= l && R >= r)
-            {
-                p->data += x;
-                p->lazy += x;
-                return;
-            }
-            int m = (l + r) / 2;
-            s_modify(L, R, l, m, p->l, x);
-            s_modify(L, R, m + 1, r, p->r, x);
-            p->up();
+            Node ret;
+            ret.val = val + rhs.val;
+            return ret;
         }
-    int s_query(int L, int R, int l, int r, node *p)
+    };
+    int inline id(int l, int r)
     {
-        p->down();
-        if(L <= l && R >= r)
-            return p->data;
-        int m = (l + r) / 2;
-        if(R <= m)
-            return s_query(L, R, l, m, p->l);
-        if(L > m)
-            return s_query(L, R, m + 1, r, p->r);
-        return max(s_query(L, R, l, m, p->l),
-        s_query(L, R, m + 1, r, p->r));
+        return (l + r) | (l != r);
     }
-    void init(int L, int R, int *data)
+    int n;
+    vector<Node> tree;
+    SegmentTree(int n): n(n), tree(n << 1){}
+    void push_up(int l, int r)
     {
-        l = L, r = R;
-        root = build(l, r, data);
+        int mid = (l + r) >> 1;
+        tree[id(l, r)] = tree[id(l, mid)] + tree[id(mid + 1, r)];
     }
-    void modify(int L, int R, int x){
-        s_modify(L, R, l, r, root, x);
+    void build(int l, int r, vector<int> &a)
+    {
+        if(l == r)
+        {
+            tree[id(l, r)].val = a[l];
+            return;
+        }
+        int mid = (l + r) >> 1;
+        build(l, mid, a);
+        build(mid + 1, r, a);
+        push_up(l, r);
     }
-    int query(int L, int R){
-        return s_query(L, R, l, r, root);
+    void update(int l, int r, int ql, int qr, int val)
+    {
+        if(ql <= l && r <= qr)
+        {
+            tree[id(l, r)].val += val;
+            tree[id(l, r)].tag += val;
+            return;
+        }
+        int mid = (l + r) >> 1;
+        if(ql <= mid)
+            update(l, mid, ql, qr, val);
+        if(qr > mid)
+            update(mid + 1, r, ql, qr, val);
+        push_up(l, r);
+    }
+    Node query(int l, int r, int ql, int qr)
+    {
+        if(ql <= l && r <= qr)
+            return tree[id(l, r)];
+        int mid = (l + r) >> 1;
+        Node ret;
+        if(ql <= mid)
+            ret = ret + query(l, mid, ql, qr);
+        if(qr > mid)
+            ret = ret + query(mid + 1, r, ql, qr);
+        return ret;
     }
 };

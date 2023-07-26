@@ -1,6 +1,10 @@
-int binray_search(int l, int r)
+ll r = 1e18, idx = 0;
+while(r)
 {
-    while(r - l > 1)
-        (check(l + r >> 1) ? r : l) = l + r >> 1;
-    return l; // [l, r)
+    // 1 1 1 0 0
+    // ans = idx, reverse = idx + 1
+    if(check(r + idx))
+        idx += r;
+    else
+        r >>= 1;
 }

@@ -1,4 +1,4 @@
-\documentclass[a4paper,10pt,twocolumn,oneside]{article}
+\documentclass[a4paper,10pt,oneside]{article}
 \setlength{\columnsep}{10pt}                                                                    %兩欄模式的間距
 \setlength{\columnseprule}{0pt}                                                                %兩欄模式間格線粗細
 
@@ -16,6 +16,9 @@
 \usepackage{titlesec}
 \usepackage{amsmath}
 \usepackage[CheckSingle, CJKmath]{xeCJK}
+\usepackage{booktabs}
+\usepackage{multicol} % For multicols environment
+\usepackage{array} % For array package
 
 \titlespacing{\section}{0cm}{0cm}{0cm}
 \titlespacing{\subsection}{0cm}{0cm}{0cm}
@@ -85,8 +88,10 @@ stringstyle=\itshape\color{Green4},
 \fancyhead[R]{\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\contentsname}{Contents} 
+\renewcommand{\arraystretch}{} % 表格行高
 
 \scriptsize
+\begin{multicols}{2}
 \tableofcontents
 
 \input{content.tex}
