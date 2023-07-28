@@ -1,48 +1,38 @@
-template <typename T>
-struct KM
+class KM
 {
-    // 0-based
-    T w[N][N], hl[N], hr[N], slk[N];
-    T fl[N], fr[N], pre[N]; int n;
-    bool vl[N], vr[N];
-    const T INF = 1e9;
-    queue <int> q;
-    KM (int _n) : n(_n)
-    {
-        for(int i = 0; i < n; ++i)
-            for(int j = 0; j < n; ++j)
-                w[i][j] = -INF;
-    }
-    void add_edge(int a, int b, int wei)
-    {
-        w[a][b] = wei;
-    }
+    private:
+    static constexpr ll INF = 1LL << 60;
+    vector<ll> hl, hr, slk;
+    vector<int> fl, fr, pre, qu;
+    vector<vector<ll>> w;
+    vector<bool> vl, vr;
+    int n, ql, qr;
     bool check(int x)
     {
-        if(vl[x] = 1, ~fl[x])
-            return q.push(fl[x]), vr[fl[x]] = 1;
-        while(~x)
+        if(vl[x] = true, fl[x] != -1)
+            return vr[qu[qr++] = fl[x]] = true;
+        while(x != -1)
             swap(x, fr[fl[x] = pre[x]]);
-        return 0;
+        return false;
     }
     void bfs(int s)
     {
-        fill(slk, slk + n, INF), fill(vl, vl + n, 0);
-        fill(vr, vr + n, 0);
-        q.push(s), vr[s] = 1;
-        while(1)
+        fill(slk.begin(), slk.end(), INF);
+        fill(vl.begin(), vl.end(), false);
+        fill(vr.begin(), vr.end(), false);
+        ql = qr = 0;
+        vr[qu[qr++] = s] = true;
+        while(true)
         {
-            T d;
-            while(!q.empty())
+            ll d;
+            while(ql < qr)
             {
-                int y = q.front(); q.pop();
-                for(int x = 0; x < n; ++x)
+                for(int x = 0, y = qu[ql++]; x < n; ++x)
                 {
-                    if(!vl[x] && slk[x] >= \
-                        (d = hl[x] + hr[y] - w[x][y]))
+                    if(!vl[x]&&slk[x]>=(d=hl[x]+hr[y]-w[x][y]))
                     {
                         if(pre[x] = y, d) slk[x] = d;
-                        else if(!check(x)) return;
+                        else if (!check(x)) return;
                     }
                 }
             }
@@ -54,23 +44,30 @@ struct KM
             {
                 if(vl[x]) hl[x] += d;
                 else slk[x] -= d;
-                if(vr[x]) hr[x] -= d;
+                if (vr[x]) hr[x] -= d;
             }
             for(int x = 0; x < n; ++x)
-                if(!vl[x] && !slk[x] && !check(x))
-                    return;
+                if (!vl[x] && !slk[x] && !check(x)) return;
         }
     }
-    T solve()
+    public:
+    void init( int n_ )
     {
-        fill(fl, fl + n, -1), fill(fr, fr + n, -1);
-        fill(hr, hr + n, 0);
+        qu.resize(n = n_);
+        fl.assign(n, -1); fr.assign(n, -1);
+        hr.assign(n, 0); hl.resize(n);
+        w.assign(n, vector<ll>(n));
+        slk.resize(n); pre.resize(n);
+        vl.resize(n); vr.resize(n);
+    }
+    void set_edge( int u, int v, ll x ){w[u][v] = x;}
+    lld solve()
+    {
         for(int i = 0; i < n; ++i)
-            hl[i] = *max_element(w[i], w[i] + n);
+            hl[i] = *max_element(w[i].begin(), w[i].end());
         for(int i = 0; i < n; ++i) bfs(i);
-        T res = 0;
-        for(int i = 0; i < n; ++i)
-            res += w[i][fl[i]];
+        lld res = 0;
+        for(int i = 0; i < n; ++i) res += w[i][fl[i]];
         return res;
     }
-};
+}km;

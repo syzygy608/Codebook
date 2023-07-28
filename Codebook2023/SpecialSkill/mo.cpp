@@ -1,46 +1,42 @@
-int n, q, sz;
-vector<ll> arr;
-vector<array<int, 3>> qry;
-
-void init()
+struct MoSolver
 {
-    cin >> n >> q;
-    sz = n / max(sqrt(q), 1);
-    arr.assign(n, 0);
-    for(ll &el: arr)
-        cin >> el;
-    int idx = 0;
-    for(array<int, 3> &el: qry)
+    struct query
     {
-        cin >> el[0] >> el[1];
-        el[2] = idx++;
+        int l, r, id;
+        bool operator < (const query &o)
+        {
+            if(l / C == o.l / C)
+                return (l / C) & 1 ? r > o.r : r < o.r;
+            return l / C < o.l / C;
+        }
+    };
+    int cur;
+    vector<int> ans;
+    void add(int x){}
+    void sub(int x){}
+    vector <query> Q;
+    void add_query(int l, int r, int id)
+    {
+        // [l, r)
+        Q.push_back({l, r, id});
+        ans.push_back(0);
     }
-}
-// mo's algorithm
-void solve()
-{
-    sort(qry.begin(), qry.end(), 
-    [&](array<int, 3> &a, array<int, 3> &b)
+    void run()
     {
-        if(a[0] / sz != b[0] / sz)
-            return a[0] < b[0];
-        return (a[0] / sz & 1) ? a[1] > b[1] : a[1] < b[1];
-    });
-    vector<ll> ans(q);
-    ll cur = 0;
-    int l = 0, r = -1;
-    for(array<int, 3> &el: qry)
-    {
-        while(l > el[0])
-            cur += arr[--l];
-        while(r < el[1])
-            cur += arr[++r];
-        while(l < el[0])
-            cur -= arr[l++];
-        while(r > el[1])
-            cur -= arr[r--];
-        ans[el[2]] = cur;
+        sort(Q.begin(), Q.end());
+        int pl = 0, pr = 0;
+        cur = 0;
+        for(query &i : Q)
+        {
+            while(pl > i.l)
+                add(a[--pl]);
+            while(pr < i.r)
+                add(a[pr++]);
+            while(pl < i.l)
+                sub(a[pl++]);
+            while(pr > i.r)
+                sub(a[--pr]);
+            ans[i.id] = cur;
+        }
     }
-    for(ll &el: ans)
-        cout << el << '\n';
-}
+};
