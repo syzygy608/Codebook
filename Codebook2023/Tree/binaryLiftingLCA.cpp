@@ -1,52 +1,39 @@
-struct binaryLiftingLCA
+void dfs(int u)
 {
-    int n, l;
-    vector<vector<int>> adj;
-    vector<int> depth;
-    vector<vector<int>> parent;
-    binaryLiftingLCA(int n): n(n), adj(n), depth(n), parent(n, vector<int>(20, -1)){}
-    void addEdge(int u, int v)
+    for(int v: adj[u])
     {
-        adj[u].push_back(v);
-        adj[v].push_back(u);
-    }
-    void dfs(int u, int p)
-    {
-        parent[u][0] = p;
-        for(int i = 1; i < 20; i++)
-            if(parent[u][i - 1] != -1)
-                parent[u][i] = \
-                    parent[parent[u][i - 1]][i - 1];
-        for(int v: adj[u])
+        if(!dep[v])
         {
-            if(v != p)
-            {
-                depth[v] = depth[u] + 1;
-                dfs(v, u);
-            }
+            par[v] = u;
+            dep[v] = dep[u] + 1;
+            dfs(v);
         }
     }
-    int lca(int u, int v)
+}
+void build()
+{
+    for(int i = 1; i <= n; ++i)
+        lca[i][0] = par[i];
+    for(int i = 1; i <= 19; ++i)
+        for(int j = 1; j <= n; ++j)
+            lca[j][i] = lca[lca[j][i - 1]][i - 1];
+}
+int getLCA(int u, int v)
+{
+    if(dep[u] < dep[v])
+        swap(u, v);
+    for(int i = 19; i >= 0; --i)
+        if(dep[u] - (1 << i) >= dep[v])
+            u = lca[u][i];
+    if(u == v)
+        return u;
+    for(int i = 19; i >= 0; --i)
     {
-        if(depth[u] < depth[v])
-            swap(u, v);
-        for(int i = 19; i >= 0; i--)
-            if(depth[u] - (1 << i) >= depth[v])
-                u = parent[u][i];
-        if(u == v)
-            return u;
-        for(int i = 19; i >= 0; i--)
+        if(lca[u][i] != lca[v][i])
         {
-            if(parent[u][i] != parent[v][i])
-            {
-                u = parent[u][i];
-                v = parent[v][i];
-            }
+            u = lca[u][i];
+            v = lca[v][i];
         }
-        return parent[u][0];
     }
-    int dist(int u, int v)
-    {
-        return depth[u]+depth[v]-2*depth[lca(u,v)];
-    }
-};
+    return lca[u][0];
+}

@@ -1,7 +1,6 @@
 #define N 111
-struct MaxClique
+struct MaxClique // 0-base
 {
-    // 0-base
     typedef bitset<N> Int;
     Int linkto[N], v[N];
     int n;
@@ -15,17 +14,11 @@ struct MaxClique
         }
     }
     void addEdge(int a, int b)
-    {
-        v[a][b] = v[b][a] = 1;
-    }
+        {v[a][b] = v[b][a] = 1;}
     int popcount(const Int& val)
-    {
-        return val.count();
-    }
+        {return val.count();}
     int lowbit(const Int& val)
-    {
-        return val._Find_first();
-    }
+        {return val._Find_first();}
     int ans, stk[N];
     int id[N], di[N], deg[N];
     Int cans;

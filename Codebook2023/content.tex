@@ -67,13 +67,16 @@ $O(kE)$
 \subsection{Tarjan’s algorithm for SCCs}
 \lstinputlisting{Graph/tarjan_scc.cpp}
 
-\newpage
 \subsection{2-SAT}
 \lstinputlisting{Graph/2sat.cpp}
 \subsection{Maximum Clique}
 一張圖上，最多可以選幾個點，使選的彼此之間都有連邊
-\newpage
 \lstinputlisting{Graph/maxclique.cpp}
+\subsection{Maximum Independent Set}
+一張圖上，最多可以選幾個點，使選的彼此之間都沒有連邊
+找補圖的最大團，就是最大獨立集
+\subsection{Minimum Mean Cycle}
+\lstinputlisting{Graph/minimum_mean_cycle.cpp}
 \subsection{Euler Circuit}
 歐拉迴路\\
 無向圖: 所有點的度數為偶數\\
@@ -139,6 +142,7 @@ $O(kE)$
 \lstinputlisting{Tree/diameter.cpp}
 \subsection{Tree Hashing}
 \lstinputlisting{Tree/treeHashing.cpp}
+\newpage
 \subsection{Heavy-light decomposition}
 \lstinputlisting{Tree/HLD.cpp}
 
@@ -152,7 +156,6 @@ $O(kE)$
 \subsection{Maximum Weight Perfect Bipartite Matching}
 $O(N^3)$, 最小權則是用負的做。
 \lstinputlisting{Flow/km.cpp}
-\newpage
 \subsection{Flow theorem}
 \input{Flow/flow_theorem.tex}
 
@@ -200,10 +203,10 @@ $O(N^3)$, 最小權則是用負的做。
 \subsection{Z algorithm}
 $Z(i)=\begin{cases}max\{k{P[0,k-1]=P[i,i+k-1]}\}&\text{if \(k\) exists.}\\ 0&\text{otherwise.}\end{cases}$
 \lstinputlisting{String/z_algorithm.cpp}
+\newpage
 \subsection{Trie}
 \lstinputlisting{String/trie.cpp}
 
-\newpage
 \section{Some Useful Template}
 \subsection{Discrete}
 \lstinputlisting{Template/discrete.cpp}
@@ -227,6 +230,7 @@ $Z(i)=\begin{cases}max\{k{P[0,k-1]=P[i,i+k-1]}\}&\text{if \(k\) exists.}\\ 0&\te
 \lstinputlisting{SpecialSkill/format.cpp}
 \subsection{Bit hack}
 \lstinputlisting{SpecialSkill/bitHack.cpp}
+\newpage
 \subsection{Unordered Map Speedup}
 \lstinputlisting{SpecialSkill/UnorderedMap.cpp}
 \subsection{Fast IO}
@@ -236,13 +240,6 @@ $Z(i)=\begin{cases}max\{k{P[0,k-1]=P[i,i+k-1]}\}&\text{if \(k\) exists.}\\ 0&\te
 
 \section{Tricks}
 \input{trick.tex}
-
-\begin{center}
-    \includegraphics[width=8cm]{Image/miru_cover.jpeg}
-    \includegraphics[width=8cm]{Image/EamjlpiVAAEwRuF.jpeg}
-\end{center}
-
-\end{multicols}
 
 % one column for the following table
 
@@ -301,3 +298,7 @@ $Z(i)=\begin{cases}max\{k{P[0,k-1]=P[i,i+k-1]}\}&\text{if \(k\) exists.}\\ 0&\te
     \bottomrule
     \end{tabular}
 \end{table}
+
+\begin{center}
+    \includegraphics[width=16cm]{Image/miru_cover.jpg}
+\end{center}
