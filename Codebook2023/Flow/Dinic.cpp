@@ -1,22 +1,23 @@
+template <typename T>
 struct Dinic
 {
-    // 0 based VE^2 or V sqrt{E} in bipartite
+    const T INF = 1 << 30;
     struct edge
     {
-        ll to, cap, flow, rev;
+        int to, rev;
+        T cap, flow;
     };
     vector<edge> adj[N];
-    ll s, t, dis[N], cur[N], n;
-    ll dfs(int u, int cap)
+    int s, t, dis[N], cur[N], n;
+    T dfs(int u, T cap)
     {
-        if(u == t || !cap)
-            return cap;
-        for(ll &i = cur[u]; i<(int)adj[u].size();++i)
+        if(u == t || !cap) return cap;
+        for(int &i = cur[u]; i < adj[u].size(); ++i)
         {
             edge &e = adj[u][i];
             if(dis[e.to] == dis[u] + 1 && e.flow != e.cap)
             {
-                ll df = dfs(e.to, min(e.cap - e.flow, (ll)cap));
+                T df = dfs(e.to, min(e.cap - e.flow, cap));
                 if(df)
                 {
                     e.flow += df;
@@ -48,10 +49,10 @@ struct Dinic
         }
         return dis[t] != -1;
     }
-    ll maxflow(int _s, int _t)
+    T solve(int _s, int _t)
     {
         s = _s, t = _t;
-        ll flow = 0, df;
+        T flow = 0, df;
         while(bfs())
         {
             fill_n(cur, n, 0);
@@ -69,11 +70,12 @@ struct Dinic
     void reset()
     {
         for(int i = 0; i < n; ++i)
-        for(auto &j : adj[i])j.flow = 0;
+            for(auto &j : adj[i])
+                j.flow = 0;
     }
-    void add_edge(int u, int v, int cap)
+    void add_edge(int u, int v, T cap)
     {
-        adj[u].push_back(edge{v, cap, 0, (int)adj[v].size()});
-        adj[v].push_back(edge{u, 0, 0, (int)adj[u].size()-1});
+        adj[u].pb(edge{v, (int)adj[v].size(), cap, 0});
+        adj[v].pb(edge{u, (int)adj[u].size() - 1, 0, 0});
     }
 };

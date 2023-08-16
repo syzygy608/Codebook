@@ -1,0 +1,7 @@
+\begin{itemize}
+    \item 2D Prefix Sum: $pref[i][j] = pref[i-1][j] + pref[i][j-1] - pref[i-1][j-1] + a[i][j]$ \\
+    Query: $pref[x2][y2] - pref[x1-1][y2] - pref[x2][y1-1] + pref[x1-1][y1-1]$
+    \item 2D Difference Array: $diff[x1][y1] += 1, diff[x2+1][y1] -= 1, diff[x1][y2+1] -= 1, diff[x2+1][y2+1] += 1$ \\
+    Update: $diff[x][y] += val, diff[x][y+1] -= val, diff[x+1][y] -= val, diff[x+1][y+1] += val$ \\
+    Query: $diff[i][j] = diff[i-1][j] + diff[i][j-1] - diff[i-1][j-1]$
+\end{itemize}

@@ -1,54 +1,32 @@
-void FirstRowOpt(int i, int j){
-    swap(A[i], A[j]);
-}
-void SecondRowOpt(int i, double k){
-    for (int j = 0; j < MAXCOL; ++j) 
-        A[i].col[j] *= k;
-}
-void ThirdRowOpt(int i, int j, double k){
-    for (int l = 0; l < MAXCOL; ++l)
-        A[j].col[l] += k * A[i].col[l];
-}
-void GaussianElimination()
+double mat[maxn][maxn];
+bool fail;
+
+inline void gauss_jordan()
 {
-    int pivot = -1;
-    for(int i = 0; i < MAXROW; ++i)
-    { // pick a pivot row
-        bool flag = 1;
-        while(flag)
-        {
-            ++pivot;
-            if(pivot == MAXCOL) 
-                break;
-            if(A[i].col[pivot]) 
-                flag = 0;
-            int maxabsi = i;
-            for(int j = i + 1; j < MAXROW; ++j)
-            {
-                if(fabs(A[j].col[pivot]) > 
-                    fabs(A[maxabsi].col[pivot]))
-                {
-                    maxabsi = j;
-                    flag = 0;
-                }
-            }
-            FirstRowOpt(i, maxabsi);
-        }
-        SecondRowOpt(i, 1.0 / A[i].col[pivot]);
-        for(int j = i + 1; j < MAXROW; ++j) 
-            ThirdRowOpt(i, j, -A[j].col[pivot]);
-    }
-    // 以下code將矩陣運算為簡化列梯形
-    for(int i = MAXROW - 1; i >= 1; --i)
+    for(int i = 1; i <= n; ++i)
     {
-        for(int j = 0; j < MAXCOL; ++j)
-        { // find pivot
-            if(A[i].col[j])
+        int r = i;
+        for(int j = i + 1; j <= n; ++j)
+            if(fabs(mat[r][i]) < fabs(mat[j][i]))
+                r = j; // find the max value
+        if(r != i)
+            for(int j = 1; j <= n + 1; ++j) 
+                swap(mat[i][j], mat[r][j]);
+        if(fabs(mat[i][i]) < EPS)
+        {
+            fail = true;
+            return;
+        }
+        for(int j = 1; j <= n; ++j)
+        {
+            if(j != i)
             {
-                for(int k = i - 1; k >= 0; --k)
-                    ThirdRowOpt(i, k, -A[k].col[j]);
-                break;
+                double t = mat[j][i] / mat[i][i];
+                for(int k = i + 1; k <= n + 1; ++k)
+                    mat[j][k] -= mat[i][k] * t;
             }
         }
     }
-}
+    for(int i = 1; i <= n; ++i)
+        mat[i][n + 1] /= mat[i][i];
+} 

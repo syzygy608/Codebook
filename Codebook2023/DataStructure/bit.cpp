@@ -1,4 +1,4 @@
-struct BIT
+struct BIT1D
 {
     int n, val[N];
     inline void init(int _n, int v[])
@@ -35,4 +35,29 @@ struct BIT
         return p + 1;
         // find the first position that prefix sum >= v
     }
-}bit;
+};
+struct BIT2D
+{
+    ll BIT[N][N], n, m;
+    inline void init(int _n, int _m)
+    {
+        n = _n, m = _m;
+        for(int i = 1; i <= n; ++i)
+            for(int j = 1; j <= m; ++j)
+                BIT[i][j] = 0;
+    }
+    inline void modify(int x, int y, ll v)
+    {
+        for(int i = x; i <= n; i += i & -i)
+            for(int j = y; j <= m; j += j & -j)
+                BIT[i][j] += v;
+    }
+    inline ll query(int x, int y)
+    {
+        ll ans = 0;
+        for(int i = x; i > 0; i -= i & -i)
+            for(int j = y; j > 0; j -= j & -j)
+                ans += BIT[i][j];
+        return ans;
+    }
+};

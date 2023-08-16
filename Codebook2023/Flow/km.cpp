@@ -51,7 +51,7 @@ class KM
         }
     }
     public:
-    void init( int n_ )
+    void init(int n_)
     {
         qu.resize(n = n_);
         fl.assign(n, -1); fr.assign(n, -1);
@@ -60,7 +60,7 @@ class KM
         slk.resize(n); pre.resize(n);
         vl.resize(n); vr.resize(n);
     }
-    void set_edge( int u, int v, ll x ){w[u][v] = x;}
+    void set_edge(int u, int v, ll x){w[u][v] = x;}
     lld solve()
     {
         for(int i = 0; i < n; ++i)

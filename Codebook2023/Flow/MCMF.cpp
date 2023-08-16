@@ -1,87 +1,82 @@
 template <typename T>
 struct MCMF
 {
-    const T INF = 1ll << 60;
-    struct edge{
-        int v;
-        T f, c;
-        edge(int _v, T _f, T _c): v(_v), f(_f), c(_c){}
+    struct Edge
+    {
+        int to, rev;
+        T cap, flow, cost;
     };
-    vector<edge> E;
-    vector<vector <int>> adj;
-    vector<T> dis, pot;
-    vector<int> rt;
-    int n, s, t;
-    MCMF(int _n, int _s, int _t) : n(_n), s(_s), t(_t)
+    int n, s, t, cur[N], p[N], pid[N];
+    vector<Edge> G[N];
+    T dis[N];
+    bitset<N> vis;
+    pair<T, T> SPFA()
     {
-        adj.resize(n);
-    }
-    void add_edge(int u, int v, T f, T c)
-    {
-        adj[u].pb(E.size()), E.pb(edge(v, f, c));
-        adj[v].pb(E.size()), E.pb(edge(u, 0, -c));
-    }
-    bool SPFA()
-    {
-        rt.assign(n, -1), dis.assign(n, INF);
-        vector <bool> vis(n, false);
-        queue <int> q;
-        q.push(s), dis[s] = 0, vis[s] = true;
-        while(!q.empty())
+        T flow = 0, cost = 0;
+        while(true)
         {
-            int v = q.front(); q.pop();
-            vis[v] = false;
-            for(int id : adj[v])
+            fill_n(dis, n, INF);
+            vis.reset();
+            dis[s] = 0;
+            queue<int> q;
+            q.push(s);
+            while(!q.empty())
             {
-                if(E[id].f > 0 && dis[E[id].v] > dis[v] + E[id].c + pot[v] - pot[E[id].v])
+                int u = q.front();
+                q.pop();
+                vis[u] = 0;
+                for(int i = 0; i < G[u].size(); i++)
                 {
-                    dis[E[id].v] = dis[v] + E[id].c + pot[v] - pot[E[id].v], rt[E[id].v] = id;
-                    if (!vis[E[id].v])
-                        vis[E[id].v] = true, q.push(E[id].v);
+                    Edge &e = G[u][i];
+                    if(e.cap > e.flow && dis[e.to] > dis[u] + e.cost)
+                    {
+                        dis[e.to] = dis[u] + e.cost;
+                        p[e.to] = u;
+                        pid[e.to] = i;
+                        if(!vis[e.to])
+                        {
+                            vis[e.to] = 1;
+                            q.push(e.to);
+                        }
+                    }
                 }
             }
-        }
-        return dis[t] != INF;
-    }
-    bool dijkstra()
-    {
-        rt.assign(n, -1), dis.assign(n, INF);
-        priority_queue <pair <T, int>, vector <pair <T, int>>, greater <pair <T, int>>> pq;
-        dis[s] = 0, pq.emplace(dis[s], s);
-        while(!pq.empty())
-        {
-            int d, v; tie(d, v) = pq.top(); pq.pop();
-            if(dis[v] < d)
-                continue;
-            for(int id : adj[v]) if (E[id].f > 0 && dis[E[id].v] > dis[v] + E[id].c + pot[v] - pot[E[id].v])
+            if(dis[t] == INF) break;
+            T a = INF;
+            for(int i = t; i != s; i = p[i])
+                a = min(a, G[p[i]][pid[i]].cap - G[p[i]][pid[i]].flow);
+            flow += a, cost += a * dis[t];
+            for(int i = t; i != s; i = p[i])
             {
-                dis[E[id].v] = dis[v] + E[id].c + pot[v] - pot[E[id].v], rt[E[id].v] = id;
-                pq.emplace(dis[E[id].v], E[id].v);
+                Edge &e = G[p[i]][pid[i]];
+                e.flow += a;
+                G[e.to][e.rev].flow -= a;
             }
+            return make_pair(flow, cost);
         }
-        return dis[t] != INF;
     }
-    pair <T, T> solve()
+    T mincost(int _n, int _s, int _t)
     {
-        pot.assign(n, 0);
-        T cost = 0, flow = 0;
-        bool fr = true;
-        while((fr ? SPFA() : dijkstra()))
+        n = _n, s = _s, t = _t;
+        T flow = 0, cost = 0;
+        while(true)
         {
-            for(int i = 0; i < n; i++)
-                dis[i] += pot[i] - pot[s];
-     
-            T add = INF;
-            for(int i = t; i != s; i = E[rt[i] ^ 1].v)
-                add = min(add, E[rt[i]].f);
-
-            for(int i = t; i != s; i = E[rt[i] ^ 1].v)
-                E[rt[i]].f -= add, E[rt[i] ^ 1].f += add;
-
-            flow += add, cost += add * dis[t];
-            fr = false;
-            swap(dis, pot);
+            pair<T, T> p = SPFA();
+            if(p.first == 0)
+                break;
+            flow += p.first, cost += p.second;
         }
-        return make_pair(flow, cost);
+        return cost;
+    }
+    void add_edge(int u, int v, T cap, T cost)
+    {
+        G[u].push_back({v, G[v].size(), cap, 0, cost});
+        G[v].push_back({u, G[u].size() - 1, 0, 0, -cost});
+    }
+    void init(int _n, int _s, int _t)
+    {
+        n = _n, s = _s, t = _t;
+        for (int i = 0; i <= n; i++)
+            G[i].clear();
     }
 };

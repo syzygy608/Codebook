@@ -1,4 +1,4 @@
-struct bipartiteMatching // O(VE)
+struct bipartiteMatching
 {
     int n, m, match[N], vis[N];
     vector<int> g[N];

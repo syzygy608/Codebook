@@ -12,8 +12,7 @@ struct AP_bridge
         AP.clear();
         Bridge.clear();
     }
-    void add_edge(int u, int v)
-    {
+    void add_edge(int u, int v){
         G[u].emplace_back(v);
         G[v].emplace_back(u);
     }
