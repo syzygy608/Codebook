@@ -5,6 +5,5 @@ while(r)
     // ans = idx, reverse = idx + 1
     if(check(r + idx))
         idx += r;
-    else
-        r >>= 1;
+    r >>= 1;
 }

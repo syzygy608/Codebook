@@ -1,39 +1,30 @@
-struct BIT1D
+struct FT
 {
-    int n, val[N];
-    inline void init(int _n, int v[])
+    // 0 based
+    vector<ll> s;
+    FT(int n) : s(n) {}
+    void update(int pos, ll dif)
     {
-        n = _n;
-        for(int i = 1; i <= n; ++i)
-            val[i] = 0;
-        for(int i = 1; i <= n; ++i)
-        {
-            val[i] += v[i];
-            if(i + (i & -i) <= n)
-                val[i + (i & -i)] += val[i];
-        }
+        for(; pos < sz(s); pos |= pos + 1)
+            s[pos] += dif;
     }
-    inline void modify(int p, int v)
+    ll query(int pos)
     {
-        for(; p <= n; p += p & -p)
-            val[p] += v;
+        // [0, pos)
+        ll res = 0;
+        for(; pos > 0; pos &= pos - 1)
+            res += s[pos - 1];
+        return res;
     }
-    inline int query(int p)
-    {
-        int ans = 0;
-        for(; p > 0; p -= p & -p)
-            ans += val[p];
-        return ans;
-    }
-    inline int search(int v)
-    {
-        int sum = 0, p = 0;
-        for(int i = 31 - __builtin_clz(n); i > 0; --i)
-            if(p + (1 << i) <= n && 
-                sum + val[p + (1 << i)] < v)
-                p += 1 << i, sum += val[p];
-        return p + 1;
-        // find the first position that prefix sum >= v
+    int lower_bound(ll sum)
+    {// min pos st sum of [0, pos] >= sum
+        // Returns n if no sum is >= sum, or -1 if empty sum is.
+        if(sum <= 0) return -1;
+        int pos = 0;
+        for(int pw = 1 << 25; pw; pw >>= 1)
+            if(pos + pw <= sz(s) && s[pos + pw-1] < sum)
+                pos += pw, sum -= s[pos-1];
+        return pos;
     }
 };
 struct BIT2D

@@ -1,73 +1,43 @@
-#define ll long long
-const int N = 44444;
-ll mul(ll x, ll y, ll p)
+typedef unsigned long long ull;
+ull modmul(ull a, ull b, ull M)
 {
-    return (x * y - (ll)((long double)x / p * y) * p + p) % p;
+	ll ret = a * b - M * ull(1.L / M * a * b);
+	return ret + M * (ret < 0) - M * (ret >= (ll)M);
 }
-vector <ll> chk = {2, 325, 9375, 28178, 450775, 9780504, 1795265022};
-ll Pow(ll a, ll b, ll n)
+bool isPrime(ull n)
 {
-    ll res = 1;
-    for (; b; b >>= 1, a = mul(a, a, n))
-        if(b & 1)
-            res = mul(res, a, n);
-    return res;
+	if(n < 2 || n % 6 % 4 != 1)
+	    return (n | 1) == 3;
+	ull A[] = {2, 325, 9375, 28178, 450775, 9780504, 1795265022},
+	    s = __builtin_ctzll(n-1), d = n >> s;
+	for(ull a: A)
+	{ 
+		ull p = modpow(a % n, d, n), i = s;
+		while(p != 1 && p != n - 1 && a % n && i--)
+			p = modmul(p, p, n);
+		if(p != n-1 && i != s) return 0;
+	}
+	return 1;
 }
-bool Check(ll a, ll d, int s, ll n)
+ull pollard(ull n) // O(n^1/4)
 {
-    a = Pow(a, d, n);
-    if (a <= 1) return 1;
-    for (int i = 0; i < s; ++i, a = mul(a, a, n)){
-        if (a == 1) return 0;
-        if (a == n - 1) return 1;
-    }
-    return 0;
+	auto f = [n](ull x) { return modmul(x, x, n) + 1; };
+	ull x = 0, y = 0, t = 30, prd = 2, i = 1, q;
+	while(t++ % 40 || __gcd(prd, n) == 1)
+	{
+		if(x == y) x = ++i, y = f(x);
+		if((q = modmul(prd, max(x,y) - min(x,y), n)))
+		    prd = q;
+		x = f(x), y = f(f(y));
+	}
+	return __gcd(prd, n);
 }
-bool IsPrime(ll n)
+vector<ull> factor(ull n)
 {
-    if (n < 2) return 0;
-    if (n % 2 == 0) return n == 2;
-    ll d = n - 1, s = 0;
-    while (d % 2 == 0)
-        d >>= 1, ++s;
-    for (ll i : chk)
-        if (!Check(i, d, s, n))
-            return 0;
-    return 1;
-}
-const vector <ll> small = {2, 3, 5, 7, 11, 13, 17, 19};
-ll FindFactor(ll n)
-{
-    if (IsPrime(n)) return 1;
-    for (ll p : small) 
-        if (n % p == 0) return p;
-    ll x, y = 2, d, t = 1;
-    auto f = [&](ll a) {return (mul(a, a, n) + t) % n;};
-    for (int l = 2; ; l <<= 1) {
-        x = y;
-        int m = min(l, 32);
-        for (int i = 0; i < l; i += m) {
-            d = 1;
-            for (int j = 0; j < m; ++j) {
-                y = f(y), d = mul(d, abs(x - y), n);
-            }
-            ll g = __gcd(d, n);
-            if (g == n) {
-                l = 1, y = 2, ++t;
-                break;
-            }
-            if (g != 1) return g;
-        }
-    }
-}
-map <ll, int> res;
-void PollardRho(ll n)
-{
-    if (n == 1) return;
-    if (IsPrime(n)) {
-        res[n]++;
-        return;
-    }
-    ll d = FindFactor(n);
-    PollardRho(d), PollardRho(n / d);
+	if(n == 1) return {};
+	if(isPrime(n)) return {n};
+	ull x = pollard(n);
+	auto l = factor(x), r = factor(n / x);
+	l.insert(l.end(), all(r));
+	return l;
 }
