@@ -24,4 +24,4 @@ bool is_point_in_polygon(vector<Pt> pol, Pt p)
             cnt++;
     }
     return cnt % 2 == 1;
-}
+} // include ori / btw

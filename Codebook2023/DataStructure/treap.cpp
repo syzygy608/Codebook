@@ -1,37 +1,77 @@
-struct Treap
-{
-    int sz, val, pri, tag;
+struct Treap{
+    int val, pri, sz, tag;
     Treap *l, *r;
-    Treap(int _val)
-    {
-        val = _val; sz = 1;
-        pri = rand();
-        l = r = NULL; tag = 0;
+    Treap(int c): val(c), pri(rand()), size(1), tag(0), l(NULL), r(NULL){}
+    void addTag(int v){
+        tag += v;
+        val += v * sz;
     }
-};
-void push(Treap *a)
+    ~Treap(){
+        if(l) delete l;
+        if(r) delete r;
+    }
+}*root;
+inline int getSz(Treap *t) { return t?t->sz:0;}
+void push(Treap *t)
 {
-    if(a->tag)
+    for(auto ch : {t->l, t->r})
+        if(ch && t->tag)
+            ch->addTag(tag);
+    t->tag = 0;
+}
+void pull(Treap *t)
+{
+    t->sz = 1 + getSz(t->l) + getSz(t->r);
+}
+void traverse(Treap *t)
+{
+    if(t->l)
+        traverse(t->l);
+    if(t->r)
+        traverse(t->r);
+    pull(t);
+}
+Treap *build(vector<int> &v)
+{
+    vector<Treap*>st;
+    for(auto i : v)
     {
-        Treap *swp = a->l; 
-        a->l = a->r; a->r = swp;
-        int swp2;
-        if(a->l) 
-            a->l->tag ^= 1;
-        if(a->r)
-            a->r->tag ^= 1;
-        a->tag = 0;
+        Treap *nd = new Treap(i);
+        while(!st.empty() && st.back()->pri < nd->pri)
+        {
+            nd->l = st.back();
+            st.pop_back();
+        }
+        if(!st.empty())
+            st.back()->r = nd;
+        st.push_back(nd);
+    }
+    traverse(st[0]);
+    return st[0];
+}
+void split(Treap *t, Treap *&a, Treap *&b, int k)
+{
+    if(!t)
+        a = b = NULL;
+    else if(getSz(t->l) + 1 <= k)
+    {
+        a = t;
+        push(a);
+        split(t->r, a->r, b, k - getSz(t->l) - 1);
+        pull(a);
+    }
+    else
+    {
+        b = t;
+        push(b);
+        split(t->l, a, b->l, k);
+        pull(b);
     }
 }
-inline int Size( Treap * a ){ return a ? a->sz : 0; }
-void pull( Treap * a )
-{
-    a->sz = Size(a->l) + Size(a->r) + 1;
-}
-Treap* merge(Treap *a, Treap *b)
+Treap* merge(Treap* a, Treap* b)
 {
     if(!a || !b)
-        return a?:b;
+        return a ? a : b;
     if(a->pri > b->pri)
     {
         push(a);
@@ -47,55 +87,10 @@ Treap* merge(Treap *a, Treap *b)
         return b;
     }
 }
-void split_kth(Treap *t, int k, Treap*&a, Treap*&b)
+void cutAndPaste(Treap *&t, int l, int r)
 {
-    if(!t)
-    {
-        a = b = NULL; return;
-    }
-    push(t);
-    if(Size(t->l) + 1 <= k)
-    {
-        a = t;
-        split_kth(t->r, k - Size(t->l) - 1, a->r, b);
-        pull(a);
-    }
-    else{
-        b = t;
-        split_kth(t->l, k, a, b->l);
-        pull(b);
-    }
-}
-void split_key(Treap *t, int k, Treap*&a, Treap*&b)
-{
-    if(!t)
-    { 
-        a = b = NULL; return;
-    }
-    push(t);
-    if(k <= t->val)
-    {
-        b = t;
-        split_key(t->l, k, a, b->l);
-        pull(b);
-    }
-    else
-    {
-        a = t;
-        split_key(t->r, k, a->r, b);
-        pull(a);
-    }
-}
-void insert(int x)
-{
-    Treap *left, *right;
-    splitByKey(root, x, left, right);
-    root = merge(left, merge(new Treap(x), right));
-}
-void erase(int val)
-{
-    Treap *l, *mid, *r;
-    splitByKey(root, val, l, r);
-    splitByKey(l, val - 1, l, mid); 
-    root = merge(merge(l, merge(m->l, m->r)), r);
+    Treap *a, *b, *c;
+    split(t, a, b, l - 1);
+    split(b, b, c, r - l + 1);
+    t = merge(merge(a, c), b);
 }

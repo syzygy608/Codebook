@@ -18,4 +18,4 @@ vector<Pt> convex_hull(vector<Pt> pts)
         reverse(pts.begin(), pts.end());
     }
     return ret;
-}
+} // include ori / sign 

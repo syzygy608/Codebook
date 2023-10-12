@@ -14,4 +14,4 @@ Pt intersect_point(Pt a, Pt b, Pt c, Pt d)
     int adc = (d - a) ^ (c - a);
     int bdc = (d - b) ^ (b - a);
     return (a * bdc + b * adc) / (adc + bdc);
-}
+} // include ori / sign / btw

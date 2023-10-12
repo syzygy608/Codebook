@@ -14,4 +14,4 @@ double farest_pair_of_point(vector<Pt> hull)
         ret = max({ret, abs(hull[i] - hull[j]), abs(hull[i + 1] - hull[j])});
     }
     return ret;
-}
+} // include abs / abs2

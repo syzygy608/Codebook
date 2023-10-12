@@ -1,40 +1,42 @@
-vector<Pt> half_plane_intersection(vector<Line> lines)
+// for point or line solution, change > to >=
+bool onleft(Line L, Pt p)
 {
-    int n = vec.size();
-    sort(all(vec), [&](Line a, Line b)
+	return sign(L.v^(p-L.s)) > 0;
+} // segment should add Counterclockwise
+// assume that Lines intersect
+vector<Pt> HPI(vector<Line> &L)
+{
+    sort(L.begin(), L.end()); // sort by angle
+    int n = L.size(), fir, las;
+    Pt *p = new Pt[n];
+    Line *q = new Line[n];
+    q[fir = las = 0] = L[0];
+    for(int i = 1; i < n; ++i)
     {
-        Pt A = a.b - a.a, B = b.b - b.a;
-        if(pos(A) == pos(B))
+        while(fir < las && !onleft(L[i], p[las-1]))
+            las--;
+        while(fir < las && !onleft(L[i], p[fir]))
+            fir++;
+        q[++las] = L[i];
+        if(sign(q[las].v^q[las-1].v) == 0)
         {
-            if(sign(A ^ B) == 0)
-                return sign((b.a - a.a) ^ (b.b - a.a)) > 0;
-            return sign(A ^ B) > 0;
+            las--;
+            if(onleft(q[las], L[i].s))
+                q[las] = L[i];
         }
-        return pos(A) < pos(B);
-    });
-    auto same = [&](Line a, Line b)
-    {
-        return sign((a.b - a.a) ^ (b.b - b.a)) == 0 &&
-                sign((a.b - a.a) * (b.b - b.a)) > 0;
-    };
-    deque <Pt> inter;
-    deque <Line> seg;
-    for(int i = 0; i < n; ++i)
-        if(!i || !same(vec[i - 1], vec[i]))
-        {
-            while(seg.size() >= 2 && sign((vec[i].b - inter.back()) ^
-                (vec[i].a - inter.back())) == 1)
-            seg.pop_back(), inter.pop_back();
-            while(seg.size() >= 2 && sign((vec[i].b - inter.front()) ^
-                (vec[i].a - inter.front())) == 1)
-            seg.pop_front(), inter.pop_front();
-            seg.push_back(vec[i]);
-            if(seg.size() >= 2)
-                inter.pb(LinesInter(seg[seg.size() - 2], seg.back()));
-        }
-    while(seg.size() >= 2 && sign((seg.front().b - inter.back()) ^ 
-        (seg.front().a - inter.back())) == 1)
-        seg.pop_back(), inter.pop_back();
-    inter.push_back(LinesInter(seg.front(), seg.back()));
-    return vector<Pt>(all(inter));
-}
+        if(fir < las)
+            p[las-1] = \
+                intersect_point(q[las-1].a, q[las-1].b,\
+                    q[las].a, q[las].b);
+    }
+    while(fir < las && !onleft(q[fir], p[las-1]))
+        las--;
+    if(las-fir <= 1)
+        return {};
+    p[las] = intersect_point(q[las].a, q[las].b, q[fir].a, q[fir].b);
+    int m = 0;
+    vector<Pt> ans(las-fir+1);
+    for(int i = fir ; i <= las ; i++)
+        ans[m++] = p[i];
+    return ans;
+} // include sign / intersect_point

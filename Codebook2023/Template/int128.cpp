@@ -1,31 +1,35 @@
-inline __int128 read()
-{
-    __int128 ret = 0, flag = 1;
-    string s;
-    cin >> s;
-    for(auto el: s)
-    {
-        if(el == '-')
-            flag = -1;
-        else if(el >= '0' && el <= '9')
-            ret = ret * 10 + el - '0';
-    }
-    return ret * flag;
-}
-
-void out(__int128 a)
+istream& operator>>(istream& in, __int128& x)
 {
     string s;
-    if(a == 0)
-        cout << "0";
-    else
+    in >> s;
+    __int128_t t = 0;
+    int flag = 1;
+    for(char c: s)
     {
-        while(a)
+        if(c == '-')
         {
-            s.pb((a % 10) + '0');
-            a /= 10;
+            flag = -1;
+            continue;
         }
-        reverse(all(s));
-        cout << s;
+        t = t * 10 + c - '0';
     }
+    x = flag * t;
+    return in;
+}
+ostream& operator<<(ostream& out, __int128 x)
+{
+    string s;
+    if(x < 0)
+    {
+        out << '-';
+        x = -x;
+    }
+    while(x)
+    {
+        s += x % 10 + '0';
+        x /= 10;
+    }
+    reverse(s.begin(), s.end());
+    out << s;
+    return out;
 }

@@ -32,4 +32,4 @@ Cir minimum_enclosing_circle(vector<Pt> p)
         }
     }
     return {cent, sqrt(r)};
-}
+} // include rot / proj_vector / abs2

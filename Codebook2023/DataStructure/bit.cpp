@@ -1,30 +1,49 @@
 struct FT
 {
-    // 0 based
     vector<ll> s;
-    FT(int n) : s(n) {}
-    void update(int pos, ll dif)
+    int n;
+    FT(int _n) : s(_n + 1), n(_n) {}
+    int lowbit(x) {return x&(-x);}
+    void build(vector<int> &a)
     {
-        for(; pos < sz(s); pos |= pos + 1)
-            s[pos] += dif;
+        for(int i = 1; i <= n; ++i)
+        {
+            s[i] += a[i];
+            int j = i + lowbit(i);
+            if(j <= n)bit[j] += bit[i];
+        }
     }
-    ll query(int pos)
+    ll get(int r)
     {
-        // [0, pos)
-        ll res = 0;
-        for(; pos > 0; pos &= pos - 1)
-            res += s[pos - 1];
-        return res;
+        ll ret = 0;
+        while(r)
+        {
+            ret += s[r];
+            r -= lowbit(r);
+        }        
+        return ret;
     }
-    int lower_bound(ll sum)
-    {// min pos st sum of [0, pos] >= sum
-        // Returns n if no sum is >= sum, or -1 if empty sum is.
-        if(sum <= 0) return -1;
-        int pos = 0;
-        for(int pw = 1 << 25; pw; pw >>= 1)
-            if(pos + pw <= sz(s) && s[pos + pw-1] < sum)
-                pos += pw, sum -= s[pos-1];
-        return pos;
+    void add(int x, int v)
+    {
+        while(x <= n)
+        {
+            s[x] += v;
+            x += lowbit(x);
+        }
+    }
+    int findk(int k)
+    {
+        int id = 0, res = 0;
+        int mx = __lg(n) + 1;
+        for(int i = mx; i >= 0; --i)
+        {
+            if((id | (1 << i)) > n)
+                continue;
+            if(res + s[id | (1 << i)] < k)
+                id |= (1 << i);
+                res += s[id];
+        }
+        return id + 1;
     }
 };
 struct BIT2D
