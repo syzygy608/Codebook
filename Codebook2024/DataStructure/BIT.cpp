@@ -3,7 +3,7 @@ struct FT
     vector<ll> s;
     int n;
     FT(int _n) : s(_n + 1), n(_n) {}
-    int lowbit(x) {return x&(-x);}
+    int lowbit(int x) {return x&(-x);}
     void build(vector<int> &a)
     {
         for(int i = 1; i <= n; ++i)

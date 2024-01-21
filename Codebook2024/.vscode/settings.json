@@ -10,6 +10,14 @@
         "string_view": "cpp",
         "rope": "cpp",
         "ranges": "cpp",
-        "span": "cpp"
+        "span": "cpp",
+        "string": "c",
+        "unordered_map": "c",
+        "unordered_set": "c",
+        "initializer_list": "c",
+        "regex": "c",
+        "valarray": "c",
+        "bitset": "cpp",
+        "utility": "cpp"
     }
 }

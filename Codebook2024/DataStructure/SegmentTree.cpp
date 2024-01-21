@@ -17,12 +17,12 @@ struct SegmentTree
     int n;
     vector<Node> tree;
     SegmentTree(int n): n(n), tree(n << 1){}
-    void push_up(int l, int r)
+    void pull_up(int l, int r)
     {
         int mid = (l + r) >> 1;
         tree[id(l, r)] = tree[id(l, mid)] + tree[id(mid + 1, r)];
     }
-    void pull_down(int l, int r)
+    void push_down(int l, int r)
     {
         int mid = (l + r) >> 1;
         if(tree[id(l, r)].tag)
@@ -44,7 +44,7 @@ struct SegmentTree
         int mid = (l + r) >> 1;
         build(l, mid, arr);
         build(mid + 1, r, arr);
-        push_up(l, r);
+        pull_up(l, r);
     }
     void update(int l, int r, int ql, int qr, int val)
     {
@@ -53,19 +53,19 @@ struct SegmentTree
             tree[id(l, r)].tag += val;
             return;
         }
-        pull_down(l, r);
+        push_down(l, r);
         int mid = (l + r) >> 1;
         if(ql <= mid)
             update(l, mid, ql, qr, val);
         if(qr > mid)
             update(mid + 1, r, ql, qr, val);
-        push_up(l, r);
+        pull_up(l, r);
     }
     Node query(int l, int r, int ql, int qr)
     {
         if(ql <= l && r <= qr)
             return tree[id(l, r)];
-        pull_down(l, r);
+        push_down(l, r);
         int mid = (l + r) >> 1;
         Node ret;
         if(ql <= mid)

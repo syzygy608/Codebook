@@ -1,32 +1,20 @@
-ll x[N], m[N];
-
-pair<ll, ll> gcd(int a, int b)
+ll chinese(ll a, ll m, ll b, ll n)
 {
-    if(b == 0)
-        return {1, 0};
-    pair<ll, ll> q = gcd(b, a % b);
-    return {q.second, q.first - q.second * (a / b)};
+    // x = a %m, x = b%n, gcd(m,n)=1
+    ll x, y;
+    euclid(m, n, x, y);
+    ll ret = a * (y + m) % m * n + \
+        b * (x + n) % n * m;
+    if(ret >= m * n)
+        ret -= m * n;
+    return ret;
 }
-
-ll CRT(ll x1, ll m1, ll x2, ll m2)
+ll chinese_common(ll a, ll m, ll b, ll n)
 {
-    ll g = __gcd(m1, m2);
-    if((x2 - x1) % g)
-        return -1;// no sol
-    m1 /= g; m2 /= g;
-    pair<ll,ll> p = gcd(m1, m2);
-    ll lcm = m1 * m2 * g;
-    ll res = p.first * (x2 - x1) * m1 + x1;
-    return (res % lcm + lcm) % lcm;
-}
-ll solve(int n)
-{ // n>=2,be careful with no solution
-    ll res = CRT(x[0], m[0], x[1], m[1]);
-    ll p = m[0] / __gcd(m[0], m[1]) * m[1];
-    for(int i = 2; i < n; ++i)
-    {
-        res = CRT(res, p, x[i], m[i]);
-        p = p / __gcd(p, m[i]) * m[i];
-    }
-    return res;
+    ll d = __gcd(m, n);
+    if(((b -= a) %= n) < 0)
+        b += n;
+    if(b % d)
+        return -1;
+    return d * chinese(ll(0), m / d, b / d, n / d) + a;
 }

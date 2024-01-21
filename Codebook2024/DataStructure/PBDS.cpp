@@ -3,11 +3,6 @@
 // #include <ext/pb_ds/hash_policy.hpp>
 using namespace std;
 using namespace __gnu_pbds;
-gp_hash_table<string, int> h;
-
-h["Ican'tAKIOI"] = 1; // 新增map
-// h.find();
-
 priority_queue<int, greater<int>, pairing_heap_tag> Q;
 
 Q.push(x);

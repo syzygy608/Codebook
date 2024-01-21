@@ -41,7 +41,7 @@ ll query_range(int x, int y)
         x = far[topf[x]];
     }
     if(id[x] > id[y])
-        swap(x , y);
+        swap(x, y);
     res = (res + sgt.query(1, 1, idn, \
         id[x], id[y])) % mod;
     return res;

@@ -1,43 +1,43 @@
-typedef long long int lld;
-#define start first.second
-#define endd first.first
-#define weight second
-vector<pair<pair<lld,lld>,lld> > v1;
-int bi_se(lld s, lld t,lld goal)
+struct Activity
 {
-    if(s == t) //need rest
+    int start, end, weight, idx, len;
+    bool operator<(const Activity &a) const
     {
-        if(goal <= v1[s].endd)
-            return s - 1; // or <
-        else
-            return s;
+        return end < a.end;
     }
-    lld mid = (s + t) / 2;
-    if(goal <= v1[mid].endd)
-        return bi_se(s, mid, goal);
-    else
-        return bi_se(mid + 1, t, goal);
-}
+};
+
 int main()
 {
-    lld n;
-    cin >> n;//activities
-    lld s, t, w;
-    v1.push_back({{0, 0}, 0});
-    for(lld i = 0; i < n; ++i)
+    int n;
+    cin >> n;
+    vector<Activity> a(n + 1);
+    for(int i = 1; i <= n; ++i)
     {
-        cin >> s >> t >> w;
-        v1.push_back(make_pair(make_pair(t, s), w));
+        cin >> a[i].start >> a[i].end >> a[i].weight;
+        a[i].len = a[i].end - a[i].start;
+        a[i].idx = i;
     }
-    vector<lld> dp;
-    dp.push_back(0);
-    sort(v1.begin(), v1.end());
-    for(lld i = 1; i <= n; ++i)
+    sort(a.begin() + 1, a.end());
+    vector<pair<ll, ll>> dp(n + 1);
+    // {weight, time_duration}, weight max, time min
+    vector<int> pre(n + 1);
+    dp[0] = {0, 0};
+    pre[0] = 0;
+    a[0] = {0, 0, 0, 0, 0};
+    for(int i = 1; i <= n; ++i)
     {
-        lld tmp = bi_se(0, i - 1, v1[i].start);
-        lld ch = dp[tmp] + v1[i].weight;
-        dp.push_back(max(ch, dp[i - 1]));
+        auto it = upper_bound(a.begin(), a.begin() + i, Activity{0, a[i].start, 0, 0, 0});
+        if(it != a.begin())
+        {
+            --it;
+            int idx = it - a.begin();
+            dp[i] = max(dp[i - 1], {dp[idx].first + a[i].weight, dp[idx].second - a[i].len});
+            if(dp[i] == dp[i - 1])
+                pre[i] = -1;
+            else
+                pre[i] = idx;
+        }
     }
-    cout << dp[n] << "\n";
-    return 0;
+    cout << dp[n].first << ' ' << -dp[n].second;
 }
