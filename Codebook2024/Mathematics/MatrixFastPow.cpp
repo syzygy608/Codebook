@@ -1,30 +1,33 @@
-#define sz 2
-typedef ll long long;
-typedef vector<vector<ll>> Matrix;
-
-const ll N = 1073676287;
-
-Matrix matrixMultiply(Matrix& a, Matrix& b)
+struct Matrix
 {
-    int m = a.size(), n = b[0].size();
-    Matrix res = Matrix(m, vector<ll>(n, 0));
-    for(int i = 0; i < m; ++i)
-        for(int j = 0; j < n; ++j)
-            for(int k = 0; k < b.size(); ++k)
-                res[i][j] = (res[i][j] + (a[i][k] \
-                    % N) * (b[k][j] % N)) % N;
-    return res;
-}
+    int n, m;
+    vector<vector<int>> a;
+    Matrix(int _n, int _m) : 
+        n(_n), m(_m), a(_n, vector<int>(_m)) {}
+    Matrix operator*(const Matrix &b) const
+    {
+        Matrix res(n, b.m);
+        for(int i = 0; i < n; ++i)
+            for(int j = 0; j < b.m; ++j)
+                for(int k = 0; k < m; ++k)
+                    res.a[i][j] = (res.a[i][j] + 
+                        1LL * a[i][k] * b.a[k][j]) % mod;
+        return res;
+    }
+};
 
-Matrix matrixPower(Matrix m, ll pow)
+Matrix fastPow(Matrix a, int b)
 {
-    Matrix res = {
-        {1, 0},
-        {0, 1}
-    };
-    for(; pow; pow >>= 1, m = matrixMultiply(m, m))
-        if(pow & 1)
-            res = matrixMultiply(res, m);
+    Matrix res(a.n, a.m);
+    for(int i = 0; i < a.n; ++i)
+        res.a[i][i] = 1;
+    while(b)
+    {
+        if(b & 1)
+            res = res * a;
+        a = a * a;
+        b >>= 1;
+    }
     return res;
 }
 
@@ -32,12 +35,14 @@ int main()
 {
     ll n, k;
     cin >> n >> k;
-    Matrix transformation = {
-        {k - 2, k - 1},
-        {1, 0};
+    Matrix transformation(2, 2);
+    transformation.a = {
+        {0, 1},
+        {k, k},
     };
-    Matrix f1 = {
-        {0},
+    Matrix f1(2, 1);
+    f1.a = {
+        {1},
         {k},
     };
     if(n <= 1)
@@ -45,7 +50,7 @@ int main()
         cout << f1[n][0] << "\n";
         return 0;
     }
-    Matrix finalTrans = matrixPower(transformation, (n - 1));
-    cout << matrixMultiply(finalTrans, f1)[0][0] % N << "\n";
+    Matrix final = fastPow(transformation, n - 1) * f1;
+    cout << final.a[1][0] << "\n";
     return 0;
 }
