@@ -1,0 +1,22 @@
+\begin{itemize}
+    \item $\pi = acos(-1)$
+    \item $a + b = a \oplus b + 2 (a \& b) $ \\ 延伸 $a + b = a | b + a \& b$ \\ $ a \oplus b = a | b − a \& b $
+    \item Any even number greater than 2 can be split into two prime numbers
+    \item 遇到排序問題可以考慮把值index交換找規律
+    \item 數學題找規律 \\ 規律可以從進制轉換, mod, 除去推找
+    \item $2 \times 500000004 \equiv 1 \pmod{10^9 + 7}$
+    \item $1 \oplus 2 \oplus \cdots \oplus n = \begin{cases} n & \text{if } n \equiv 0 \pmod{4} \\ 1 & \text{if } n \equiv 1 \pmod{4} \\ n + 1 & \text{if } n \equiv 2 \pmod{4} \\ 0 & \text{if } n \equiv 3 \pmod{4} \end{cases}$ 
+    \item 大小寫英文字母的 ASCII 去 and 31 後就可以轉換成 1-26 的數字
+    \item 遇到曼哈頓問題，可以嘗試把坐標系順時針旋轉45度， \\
+        這樣可以把曼哈頓距離轉換成切比雪夫距離。 \\
+        $(x', y') = (x + y, y - x)$ \\
+        則可以得出 $|x_1 - x_2| + |y_1 - y_2| = \max (|x_1' - x_2'|, |y_1' - y_2'|)$
+    \item $a \oplus b, a \| b, a + b$ 是等差為 $a \& b$ 的等差數列
+    \item 如果一直錯誤時要注意甚麼 \\
+    1. 注意變數名稱，進行各種運算或判斷時有沒有判斷錯變數\\
+    2. 注意開頭跟結尾依照題目要求在不在判斷範圍內\\
+    3. cpp的pow還有很多數學函式會自動轉成科學記號，慎用\\
+    4. linux stack size too small: ulimit -s unlimited\\
+    5. Chicken McNugget Theorem: 最大不能用 $ax + by$ 組合的數字為 $ab - a - b$, $a, b$ 互質\\
+    6. python 的 min, max 很慢，慎用
+\end{itemize}

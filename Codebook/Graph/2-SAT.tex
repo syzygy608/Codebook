@@ -1,0 +1,14 @@
+Some freqency used patterns of 2-SAT are as follows:
+\begin{enumerate}
+    \item $X \lor Y \equiv \neg X \Rightarrow Y, \neg Y \Rightarrow X$
+    \item $X$ 和 $Y$ 恰有一真 $\equiv X \lor Y \land \neg X \lor \neg Y$
+    \item $X$ 和 $Y$ 同真 $\equiv X \Rightarrow Y \land Y \Rightarrow X$
+\end{enumerate}
+use Kosaraju to find SCC \\
+\\
+This 2-SAT is unsatisfiable IFF\\
+exist a statement $SCC\_id[L_i]$ == $SCC\_id[\neg L_i]$ \\
+\\
+We choose $L_i$ to be true when $L_i$' s SCC id is smaller than $\neg L_i$'s SCC id.\\
+\textbf{字典序最小解} \\
+\lstinputlisting{Graph/2-SAT.cpp}

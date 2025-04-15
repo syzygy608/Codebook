@@ -1,0 +1,300 @@
+\section{Basic}
+\subsection{Vimrc}
+\lstinputlisting{Basic/.vimrc}
+\subsection{Complier Shell}
+\lstinputlisting[language = sh]{Basic/Compile.sh}
+\subsection{Testing TODO list}
+\lstinputlisting{Basic/ToDoList.txt}
+\subsection{Pragma}
+\lstinputlisting{Basic/Pragma.cpp}
+\newpage
+\subsection{Array Skiil}
+\input{Basic/ArraySkill.tex}
+\subsection{Random}
+\lstinputlisting{Basic/Random.cpp}
+\subsection{Something}
+\lstinputlisting{Basic/Something.cpp}
+
+\section{Data Structure}
+\subsection{BIT}
+\lstinputlisting{DataStructure/BIT.cpp}
+\subsection{Segment Tree}
+\lstinputlisting{DataStructure/SegmentTree.cpp}
+\subsection{PBDS}
+\lstinputlisting{DataStructure/PBDS.cpp}
+\subsection{DSU}
+\lstinputlisting{DataStructure/DSU.cpp}
+
+\subsection{Sparse Table}
+\lstinputlisting{DataStructure/SparseTable.cpp}
+
+\section{Graph}
+\subsection{Shortest Path Three in one}
+\lstinputlisting{Graph/ShortestPath3in1.cpp}
+\subsection{Shortest Path Faster Algorithm}
+$O(kE)$
+\lstinputlisting{Graph/SPFA.cpp}    
+\subsection{AP and Bridge}
+點雙連通: DFS 遇到 AP 就停，\\
+邊雙連通: 不包含橋
+\lstinputlisting{Graph/AP_Bridge.cpp}
+\subsection{Kosaraju SCC}
+\lstinputlisting{Graph/KosarajuSCC.cpp}
+\subsection{2-SAT}
+\input{Graph/2-SAT.tex}
+\subsection{Tarjan SCC}
+\lstinputlisting{Graph/TarjanSCC.cpp}
+\subsection{Difference Constraints}
+\input{Graph/DifferenceConstraints.tex}
+\subsection{Maximum Clique}
+一張圖上，最多可以選幾個點，使選的彼此之間都有連邊
+\lstinputlisting{Graph/MaxClique.cpp}
+\subsection{Maximum Independent Set}
+一張圖上，最多可以選幾個點，使選的彼此之間都沒有連邊
+找補圖的最大團，就是最大獨立集
+\subsection{Minimum Mean Cycle}
+\lstinputlisting{Graph/MinimumMeanCycle.cpp}
+\subsection{Euler Circuit}
+歐拉迴路\\
+無向圖: 所有點的度數為偶數\\
+有向圖: 所有點入度等於出度\\\\
+歐拉路徑\\
+無向圖: 有兩個點的度數為奇數\\
+有向圖: 全部點的入度出度一樣或剛好一個點出度‐1= 入度另一點入度‐1= 出度，\\
+其他點入度等於出度
+\section{Mathematics}
+\subsection{Divisor}
+\lstinputlisting{Mathematics/Divisor.cpp}
+\subsection{Linear Sieve}
+\lstinputlisting{Mathematics/LinearSieve.cpp}
+
+\subsection{Eratothenes Sieve With Bitset}
+\lstinputlisting{Mathematics/EratosthenesBitset.cpp}
+
+\subsection{Euler Function}
+\input{Mathematics/EulerFunction.tex}
+\subsection{Inverse}
+\lstinputlisting{Mathematics/Inverse.cpp}
+\subsection{Miller Rabin + Pollard Rho}
+\lstinputlisting{Mathematics/PollardRho.cpp}
+\subsection{Pascal Triangle}
+\lstinputlisting{Mathematics/Pascal.cpp}
+\subsection{Combination}
+\lstinputlisting{Mathematics/Choose.cpp}
+\subsection{Chinese Remainder}
+\lstinputlisting{Mathematics/ChineseRemainder.cpp}
+\subsection{Type II Stiriling Number}
+\lstinputlisting{Mathematics/Stirling.cpp}
+\subsection{Luca's Lemma}
+\input{Mathematics/LucasLemma.tex}
+\subsection{Bezout's Lemma}
+\input{Mathematics/Bezout.tex}
+\subsection{Euler Theorem}
+\input{Mathematics/EulerTheorem.tex}
+\subsection{Xor Basis}
+\lstinputlisting{Mathematics/XorBasis.cpp}
+\subsection{Matrix}
+\subsubsection{Matrix Fast Pow}
+\input{Mathematics/MatrixFastPow.tex} 
+\lstinputlisting{Mathematics/MatrixFastPow.cpp}
+\subsubsection{Gaussian Eilmination}
+\lstinputlisting{Mathematics/Gaussian.cpp}
+\subsection{Berlekamp-Massey and Linear Recurrence}
+\lstinputlisting{Mathematics/BerlekampMassey.cpp}
+\subsection{josephus problem}
+\input{Mathematics/Josephus.tex}
+\subsection{Baby Step Giant Step}
+\lstinputlisting{Mathematics/BabyStepGiantStep.cpp}
+\subsection{Discrete Square Root}
+\lstinputlisting{Mathematics/DiscreteSqrt.cpp}
+\subsection{FFT}
+\lstinputlisting{Mathematics/FFT.cpp}
+\subsection{Prime}
+\input{Mathematics/Prime.tex}
+
+\subsection{Useful Math Content}
+\input{Mathematics/UsefulMathContent.tex}
+\subsection{Other Theorems}
+\input{Mathematics/Theorems.tex}
+\section{Tree}
+\subsection{Binary Lifting LCA}
+\lstinputlisting{Tree/BinaryLiftingLCA.cpp}
+\subsection{Prim MST}
+\lstinputlisting{Tree/PrimMST.cpp}
+\subsection{Tree Difference}
+\lstinputlisting{Tree/TreeDifference.cpp}
+\subsection{Tree Diameter}
+\lstinputlisting{Tree/Diameter.cpp}
+\subsection{Tree Hashing}
+\lstinputlisting{Tree/TreeHashing.cpp}
+\subsection{Heavy-light decomposition}
+\lstinputlisting{Tree/HLD.cpp}
+\subsection{Centroid Decomposition}
+\lstinputlisting{Tree/CentroidDecomposition.cpp}
+\subsection{Directed MST}
+\lstinputlisting{Tree/DirectedMST.cpp}
+\subsection{Reroot DP}
+\lstinputlisting{Tree/RerootDP.cpp}
+
+\section{Flow}
+\subsection{Bipartite Matching}
+\lstinputlisting{Flow/BipartiteMatching.cpp}
+\subsection{Dinic MaxFlow}
+\lstinputlisting{Flow/Dinic.cpp}
+\subsection{MCMF}
+\lstinputlisting{Flow/MCMF.cpp}
+\subsection{Maximum Weight Perfect Bipartite Matching}
+$O(N^3)$, 最小權則是用負的做。
+\lstinputlisting{Flow/KM.cpp}
+\subsection{Bouned Max Flow}
+\lstinputlisting{Flow/BoundedMaxFlow.cpp}
+\subsection{Flow theorem}
+\input{Flow/FlowTheorem.tex}
+
+\section{Geometry}
+\subsection{Basic Template}
+\lstinputlisting{Geometry/Basic.cpp}
+\subsection{Intersection of Line and Line}
+\lstinputlisting{Geometry/Intersect.cpp}
+\subsection{Polygon Area and Point Test}
+\lstinputlisting{Geometry/Polygon.cpp}
+\subsection{Static Convex Hull}
+\lstinputlisting{Geometry/ConvexHull.cpp}
+\subsection{Dynamic Convex Hull}
+\lstinputlisting{Geometry/DynamicConvexHull.cpp}
+\subsection{Farest Pair of Points}
+\lstinputlisting{Geometry/FarestPair.cpp}
+\subsection{Polar Angle Sort}
+\lstinputlisting{Geometry/PolarSort.cpp}
+\subsection{Minimum Enclosing Circle}
+\lstinputlisting{Geometry/MinimumEnclosingCircle.cpp}
+\subsection{Minimum Euclidean Distance}
+\lstinputlisting{Geometry/MinimumEuclideanDistance.cpp}
+\subsection{Pick's Theorem}
+\input{Geometry/Pick'sTherom.tex}
+\subsection{Half Plane Intersection}
+\lstinputlisting{Geometry/HalfPlaneIntersection.cpp}
+\subsection{Minkowskisum}
+\lstinputlisting{Geometry/MinkowskiSum.cpp}
+
+\section{Dynamic Programming}
+\subsection{Various Knapsack}
+\lstinputlisting{DynamicProgramming/VariousPack.cpp}
+\subsection{Activity Weighted}
+\lstinputlisting{DynamicProgramming/ActivityWeight.cpp}
+\subsection{LCS}
+\lstinputlisting{DynamicProgramming/LCS.cpp}
+\subsection{Digit DP}
+\lstinputlisting[language=Python]{DynamicProgramming/DigitDP.cpp}
+\subsection{Bit Mask DP}
+\lstinputlisting{DynamicProgramming/BitMask.cpp}
+
+\subsection{LIS}
+\lstinputlisting{DynamicProgramming/LIS.cpp}
+
+\section{String}
+\subsection{Hash}
+\lstinputlisting{String/Hash.cpp}
+\subsection{Minimal Rotation}
+\lstinputlisting{String/MiniRotate.cpp}
+\subsection{Z algorithm}
+$Z(i)=\begin{cases}max\{k{P[0,k-1]=P[i,i+k-1]}\}&\text{if \(k\) exists.}\\ 0&\text{otherwise.}\end{cases}$
+\lstinputlisting{String/ZAlgorithm.cpp}
+\subsection{Knuth-Morris-Pratt}
+\lstinputlisting{String/KMP.cpp}
+\subsection{Suffix Array}
+\lstinputlisting{String/SuffixArray.cpp}
+\subsection{Trie}
+\lstinputlisting{String/Trie.cpp}
+\subsection{Manacher}
+\lstinputlisting{String/Manacher.cpp}
+\section{Speicial Skill}
+\subsection{int 128}
+\lstinputlisting{SpecialSkill/INT128.cpp}
+\subsection{Set compare function}
+\lstinputlisting{SpecialSkill/SetCmp.cpp}
+\subsection{Unordered Map Speedup}
+\lstinputlisting{SpecialSkill/UnorderedMap.cpp}
+\subsection{Bit hack}
+\lstinputlisting{SpecialSkill/BitHack.cpp}
+\subsection{Mo's algorithm}
+\lstinputlisting{SpecialSkill/Mo.cpp}
+
+\subsection{Stress Test Debug Shell}
+\lstinputlisting{SpecialSkill/Debug.sh}
+\subsection{Python}
+\lstinputlisting[language = Python]{SpecialSkill/Some.py}
+\subsection{K-th Largest Subsequence Sum}
+\lstinputlisting{SpecialSkill/KthLargestSubsequenceSum.cpp}
+\subsection{Subarray OR, AND, GCD}
+\lstinputlisting{SpecialSkill/SubarrayOperation.cpp}
+
+\subsection{Ternary Search}
+\lstinputlisting{SpecialSkill/TernarySearch.cpp}
+\subsection{Pisano Period}
+\lstinputlisting{SpecialSkill/PisanoPeriod.cpp}
+\subsection{Default Code}
+\lstinputlisting{Basic/DefaultCode.cpp}
+
+\subsection{C++20 Features}
+\lstinputlisting{SpecialSkill/CPP20.cpp}
+
+\section{Tricks}
+\input{Trick.tex}
+
+\newpage
+\cleardoublepage
+
+% \section{比賽題目分類}
+
+% \begin{table}[ht]
+%     \centering
+%     \renewcommand{\arraystretch}{2}
+%     \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+%     \toprule
+%     \textbf{題號} &
+%     \textbf{Accept} &
+%     \textbf{暴力} &
+%     \textbf{貪心} &
+%     \textbf{字串} &
+%     \textbf{圖論} &
+%     \textbf{最大流} &
+%     \textbf{動態規劃} &
+%     \textbf{區間詢問} &
+%     \textbf{數學} &
+%     \textbf{賽局} &
+%     \textbf{幾何} &
+%     \textbf{其他} \\
+%     \midrule
+%     \textbf{A} &  &  &  &  &  &  &  &  &  &  &  &   \\
+%     \midrule
+%     \textbf{B} &  &  &  &  &  &  &  &  &  &  &  &   \\
+%     \midrule
+%     \textbf{C} &  &  &  &  &  &  &  &  &  &  &  &   \\
+%     \midrule
+%     \textbf{D} &  &  &  &  &  &  &  &  &  &  &  &   \\
+%     \midrule
+%     \textbf{E} &  &  &  &  &  &  &  &  &  &  &  &   \\
+%     \midrule
+%     \textbf{F} &  &  &  &  &  &  &  &  &  &  &  &   \\
+%     \midrule
+%     \textbf{G} &  &  &  &  &  &  &  &  &  &  &  &   \\
+%     \midrule
+%     \textbf{H} &  &  &  &  &  &  &  &  &  &  &  &   \\
+%     \midrule
+%     \textbf{I} &  &  &  &  &  &  &  &  &  &  &  &   \\
+%     \midrule
+%     \textbf{J} &  &  &  &  &  &  &  &  &  &  &  &   \\
+%     \midrule
+%     \textbf{K} &  &  &  &  &  &  &  &  &  &  &  &   \\
+%     \midrule
+%     \textbf{L} &  &  &  &  &  &  &  &  &  &  &  &   \\
+%     \midrule
+%     \textbf{M} &  &  &  &  &  &  &  &  &  &  &  &   \\
+%     \bottomrule
+%     \end{tabular}
+% \end{table}
+
+% \begin{center}
+    % \includegraphics[width=18cm]{Image/miru_cover.jpg}
+% \end{center}
