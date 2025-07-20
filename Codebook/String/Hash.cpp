@@ -26,24 +26,18 @@ struct Hash
         int n = s.size();
         h.assign(n + 1, 0);
         p.assign(n + 1, 0);
-        for(int i = 0; i < n; i++)
-            h[i + 1] = (BASE * h[i] + s[i] - 'a' + 1) % P;
         p[0] = 1;
         for(int i = 0; i < n; i++)
+        {
+            h[i + 1] = (BASE * h[i] % P + (s[i] & 31)) % P;
             p[i + 1] = (BASE * p[i]) % P;
+        }            
     }
-    // [l, r), 0-based
+    // [l, r], 0-based
     ll get(int l, int r)
     {
         if(l >= r) return 0;
-        ll val = (h[r] - (h[l] * p[r - l]) % P + P) % P;
+        ll val = (h[r + 1] - (h[l] * p[r - l + 1]) % P + P) % P;
         return val;
-    }
-    ll getHash(std::string &s)
-    {
-        ll hash = 0;
-        for(char c : s)
-            hash = (BASE * hash + (c - 'a' + 1)) % P;
-        return hash;
     }
 };

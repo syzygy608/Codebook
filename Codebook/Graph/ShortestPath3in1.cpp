@@ -41,7 +41,7 @@ bool BellmanFord(vector<edge> G[], vector<int> &dist, int src)
             {
                 if(dist[e.node] > dist[u] + e.weight)
                 {
-                    dist[e.node] = dist[i] + e.weight;
+                    dist[e.node] = dist[u] + e.weight;
                     update = true;
                 }
             }

@@ -2,8 +2,6 @@
     \item $\pi = acos(-1)$
     \item $a + b = a \oplus b + 2 (a \& b) $ \\ 延伸 $a + b = a | b + a \& b$ \\ $ a \oplus b = a | b − a \& b $
     \item Any even number greater than 2 can be split into two prime numbers
-    \item 遇到排序問題可以考慮把值index交換找規律
-    \item 數學題找規律 \\ 規律可以從進制轉換, mod, 除去推找
     \item $2 \times 500000004 \equiv 1 \pmod{10^9 + 7}$
     \item $1 \oplus 2 \oplus \cdots \oplus n = \begin{cases} n & \text{if } n \equiv 0 \pmod{4} \\ 1 & \text{if } n \equiv 1 \pmod{4} \\ n + 1 & \text{if } n \equiv 2 \pmod{4} \\ 0 & \text{if } n \equiv 3 \pmod{4} \end{cases}$ 
     \item 大小寫英文字母的 ASCII 去 and 31 後就可以轉換成 1-26 的數字
@@ -18,5 +16,10 @@
     3. cpp的pow還有很多數學函式會自動轉成科學記號，慎用\\
     4. linux stack size too small: ulimit -s unlimited\\
     5. Chicken McNugget Theorem: 最大不能用 $ax + by$ 組合的數字為 $ab - a - b$, $a, b$ 互質\\
-    6. python 的 min, max 很慢，慎用
 \end{itemize}
+
+小範圍數據：nums 只有 1 個數？只有 2 個數？只有 3 個數？\\
+萬裡挑一：nums 所有數字都相同？只有一個數不一樣？有兩個數不一樣？某個數特別大？\\
+黑白世界：只有兩種數？例如 [0,1,0,1,0,1] 或 ababab。\\
+反向思考：如果答案是 1，輸入會是什麼樣的？如果答案是 2？是 nums[0]？是 nums[1]？\\
+列舉歸納：試試小範圍打表，暴力列舉所有狀況，找規律。

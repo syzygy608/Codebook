@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-g++ $1.cpp -o $1 # brute
-g++ $2.cpp -o $2 # your code
+g++ $1.cpp -o $1 # your code
+g++ $2.cpp -o $2 # brute
 g++ $3.cpp -o $3 # generator
 for i in {1..100} ; do
     ./$3 > input.txt
@@ -20,4 +20,3 @@ for i in {1..100} ; do
     exit 1
 done
 echo OK!
-./Debug.sh main good gen

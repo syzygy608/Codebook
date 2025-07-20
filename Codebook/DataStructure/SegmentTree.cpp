@@ -52,5 +52,6 @@ ll qry(Node *r, int ql, int qr)
         res = min(res, qry(r->lc, ql, qr));
     if(qr > mid)
         res = min(res, qry(r->rc, ql, qr));
+    r->pull();
     return res;
 }

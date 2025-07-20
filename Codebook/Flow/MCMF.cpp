@@ -11,27 +11,31 @@ struct MCMF
     vector<ll> h, dis;
     vector<int> pre;
     MCMF(int n) : n(n), g(n) {}
-    bool dijkstra(int s, int t)
+    bool spfa(int s, int t)
     {
         dis.assign(n, numeric_limits<ll>::max());
         pre.assign(n, -1);
-        priority_queue<pair<ll, int>, vector<pair<ll, int>>, greater<>> pq;
+        vector<bool> inqueue(n, false);
+        queue<int> q;
         dis[s] = 0;
-        pq.emplace(0, s);
-        while(!pq.empty())
+        q.push(s);
+        while(!q.empty())
         {
-            auto [d, u] = pq.top();
+            int u = q.front();
             pq.pop();
-            if(dis[u] < d)
-                continue;
+            inqueue[u] = false;
             for(int i : g[u])
             {
                 auto [v, c, f] = e[i];
-                if(c > 0 && dis[v] > d + h[u] - h[v] + f)
+                if(c > 0 && dis[v] > f + dist[u])
                 {
-                    dis[v] = d + h[u] - h[v] + f;
+                    dis[v] = dist[u] + f;
                     pre[v] = i;
-                    pq.emplace(dis[v], v);
+                    if(!inqueue[v])
+                    {
+                        q.push(v);
+                        inqueue[v] = true;
+                    }
                 }
             }
         }
@@ -49,9 +53,8 @@ struct MCMF
         int flow = 0;
         ll cost = 0;
         h.assign(n, 0);
-        while(dijkstra(s, t))
+        while(spfa(s, t))
         {
-            for(int i = 0; i < n; ++i) h[i] += dis[i];
             int aug = numeric_limits<int>::max();
             for(int i = t; i != s; i = e[pre[i] ^ 1].to)
                 aug = min(aug, e[pre[i]].cap);
