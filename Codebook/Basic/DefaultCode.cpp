@@ -4,8 +4,8 @@
 #define all(x) (x).begin(), (x).end()
 #define IO (*cin.tie(0)).sync_with_stdio(0);
 using namespace std;
-using i64 = long long;
-const int INF = numeric_limits<int>::max();
+using ll = long long;
+const int INF = numeric_limits<int>::max() >> 1;
 int main()
 {
     IO

@@ -1,9 +1,3 @@
-// cstring to int
-sscanf(str, "%d", &num);
-
-/* return true if str 1 < 2 */
-lexicographical_compare(beg1, end1, beg2, end2);
-
 // count the leftmost bit
 __builtin_clz(); // or __lg();
 // count bits

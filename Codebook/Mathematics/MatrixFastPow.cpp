@@ -1,56 +1,45 @@
-struct Matrix
-{
+struct Matrix {
     int n, m;
-    vector<vector<int>> a;
-    Matrix(int _n, int _m) : 
-        n(_n), m(_m), a(_n, vector<int>(_m)) {}
+    unique_ptr<int[]> a;
+
+    Matrix(int _n, int _m, bool identity = false)
+        : n(_n), m(_m), a(new int[_n * _m]()) {
+        if(identity)
+        {
+            for(int i = 0; i < min(n, m); ++i)
+                (*this)(i, i) = 1;
+        }
+    }
+    inline int &operator()(int r, int c) { return a[r * m + c]; }
+    inline int operator()(int r, int c) const { return a[r * m + c]; }
+
     Matrix operator*(const Matrix &b) const
     {
         Matrix res(n, b.m);
         for(int i = 0; i < n; ++i)
-            for(int j = 0; j < b.m; ++j)
-                for(int k = 0; k < m; ++k)
-                    res.a[i][j] = (res.a[i][j] + 
-                        1LL * a[i][k] * b.a[k][j]) % mod;
+        {
+            for(int k = 0; k < m; ++k)
+            {
+                int val = (*this)(i, k);
+                if(!val)
+                    continue;
+                for(int j = 0; j < b.m; ++j)
+                    res(i, j) = (res(i, j) + 1LL * val * b(k, j)) % MOD;
+            }
+        }
         return res;
     }
 };
 
-Matrix fastPow(Matrix a, int b)
+Matrix fastPow(Matrix base, long long exp)
 {
-    Matrix res(a.n, a.m);
-    for(int i = 0; i < a.n; ++i)
-        res.a[i][i] = 1;
-    while(b)
+    Matrix res(base.n, base.m, true);
+    while(exp)
     {
-        if(b & 1)
-            res = res * a;
-        a = a * a;
-        b >>= 1;
+        if(exp & 1)
+            res = res * base;
+        base = base * base;
+        exp >>= 1;
     }
     return res;
-}
-
-int main()
-{
-    ll n, k;
-    cin >> n >> k;
-    Matrix transformation(2, 2);
-    transformation.a = {
-        {0, 1},
-        {k, k},
-    };
-    Matrix f1(2, 1);
-    f1.a = {
-        {1},
-        {k},
-    };
-    if(n <= 1)
-    {
-        cout << f1[n][0] << "\n";
-        return 0;
-    }
-    Matrix final = fastPow(transformation, n - 1) * f1;
-    cout << final.a[1][0] << "\n";
-    return 0;
 }

@@ -1,57 +1,74 @@
 struct Node
 {
-    int L, R;
-    ll val, lazy_val;
+    ll val, tag;
     Node *lc, *rc;
+    Node() :
+        val(0), tag(0) {}
     void pull()
     {
-        val = min(lc->val, rc->val);
+        val = lc->val + rc->val;
     }
-    void push()
+    void push(int L, int R)
     {
-        if(!lazy_val)
+        if(!tag)
             return;
-        if(L != R)
+        if(R != L)
         {
-            lc->val = lazy_val;
-            rc->val = lazy_val;
-            lc->lazy_val = lazy_val;
-            rc->lazy_val = lazy_val;
+            int mid = (L + R) >> 1;
+            lc->val += (mid - L + 1ll) * tag;
+            rc->val += (R - mid) * 1ll * tag;
+            lc->tag += tag;
+            rc->tag += tag;
         }
-        lazy_val = 0;
+        tag = 0;
     }
 };
-void update(Node *r, int ql, int qr, ll val)
+Node st[N << 1], *last_node = st;
+int arr[N];
+void build(Node *u, int L, int R)
 {
-    if(ql <= r->L && r->R <= qr)
+    if(L == R)
     {
-        r->val = val;
-        r->lazy_val = val;
+        u->val = arr[L];
         return;
     }
-    r->push();
-    int mid = r->L + r->R >> 1;
-    if(!r->lc)
-        r->lc = new Node();
-    if(!r->rc)
-        r->rc = new Node();
-    if(ql <= mid)
-        update(r->lc, ql, qr, val);
-    if(qr > mid)
-        update(r->rc, ql, qr, val);
-    r->pull();
+    int mid = (L + R) >> 1;
+    u->lc = ++last_node;
+    u->rc = ++last_node;
+    build(u->lc, L, mid);
+    build(u->rc, mid + 1, R);
+    u->pull();
 }
-ll qry(Node *r, int ql, int qr) 
+void update(Node *u, int L, int R, int ql, int qr, int v)
 {
-    if(ql <= r->L && r->R <= qr)
-        return r->val;
-    r->push();
-    int mid = r->L + r->R >> 1;
-    ll res = 1ll<<60;
+    if(ql <= L && R <= qr)
+    {
+        u->val += (R - L + 1ll) * v;
+        u->tag += v;
+        return;
+    }
+    u->push(L, R);
+    int mid = (L + R) >> 1;
     if(ql <= mid)
-        res = min(res, qry(r->lc, ql, qr));
+        update(u->lc, L, mid, ql, qr, v);
     if(qr > mid)
-        res = min(res, qry(r->rc, ql, qr));
-    r->pull();
+        update(u->rc, mid + 1, R, ql, qr, v);
+    u->pull();
+}
+ll qry(Node *u, int L, int R, int ql, int qr)
+{
+    if(ql <= L && R <= qr)
+        return u->val;
+    u->push(L, R);
+    int mid = (L + R) >> 1;
+    ll res = 0;
+    if(ql <= mid)
+        res += qry(u->lc, L, mid, ql, qr);
+    if(qr > mid)
+        res += qry(u->rc, mid + 1, R, ql, qr);
     return res;
 }
+// fill(begin(st), end(st), Node());
+// Node *root = st;
+// last_node = root;
+// build(root, 1, n);
