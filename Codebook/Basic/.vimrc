@@ -1,12 +1,6 @@
-syn on
-filetype indent on
-set t_Co=256
-set cin et rnu nu si ai ts=4 sw=4 bs=2 sts=4 bg=dark
-set cursorline clipboard=unnamed
-set noic incsearch hlsearch
+set nocompatible mouse=a clipboard=unnamed nowrap number cursorline cursorcolumn hlsearch incsearch ts=4 sw=4 ai si cin smarttab
+filetype plugin indent on
 colo desert
+inoremap { {}<Left> | inoremap {<CR> {<CR>}<Esc>O | inoremap {{ { | inoremap {} {}
+autocmd FileType cpp nnoremap <C-C> :s/^\(\s*\)/\1\/\/<CR>:s/^\(\s*\)\/\/\/\//\1<CR>$
 
-imap {<CR> {<CR>}<Esc>ko
-imap [ []<Esc>i
-imap ( ()<Esc>i
-imap <C-l> <Esc>la
