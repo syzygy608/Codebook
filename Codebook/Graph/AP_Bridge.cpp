@@ -1,47 +1,28 @@
-struct AP_bridge
+int n, m, dp[N], h[N];
+basic_string<int> g[N], cuts;
+basic_string<pair<int, int>> bridge;
+ 
+void dfs(int u, int p)
 {
-    vector<int> low, depth;
-    vector<vector<int>> G;
-    vector<int> AP;
-    vector<pair<int, int>> Bridge;
-    void init(int n)
+    int cnt = 0, pre = 0;
+    for(int v : g[u])
     {
-        depth.assign(n+1, 0);
-        low.assign(n+1, 0);
-        G.assign(n+1, vector<int>());
-        AP.clear();
-        Bridge.clear();
-    }
-    void add_edge(int u, int v)
-    {
-        G[u].emplace_back(v);
-        G[v].emplace_back(u);
-    }
-    void solve(int root){ dfs(root, root, 1); }
-    void dfs(int u, int parent, int dep)
-    {
-        depth[u] = low[u] = dep;
-        int child = 0;
-        bool isAP = false;     
-        for(auto &v: G[u])
+        if(v != p)
         {
-            if(v == parent) continue;
-            if(depth[v] == 0)
+            if(!~h[v])
             {
-                child++;
-                dfs(v, u, dep+1);
-                low[u] = min(low[v], low[u]);
-                if(low[v] >= depth[u])
-                    isAP = true;
-                if(low[v] > depth[u])
-                    Bridge.emplace_back(u,v);
+                h[v] = h[u] + 1;
+                dfs(v, u);
+                dp[u] += dp[v];
+                cnt += dp[u] == pre;
             }
-            else
-                low[u] = min(low[u], depth[v]);
+            else if(h[v] < h[u])
+                dp[u]++, dp[v]--;
+            pre = dp[u];
         }
-        if(u == parent && child < 2)
-            isAP = false;
-        if(isAP)
-            AP.emplace_back(u);
     }
-};
+    if((p == -1 && cnt > 1) || (cnt && p != -1))
+        cuts += u;
+    if(!dp[u] && p != -1)
+        bridge += make_pair(u, p);
+}

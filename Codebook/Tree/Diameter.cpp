@@ -2,15 +2,15 @@ const int maxn = 2e5 + 5;
 vector<pair<int, int>> graph[maxn];
 int ans;
 
-void dfs(int u, int parent)
+ll dfs(int u, int parent)
 {
     int mx = 0, smx = 0;
-    for(auto v.first: graph[u])
+    for(auto v: graph[u])
     {
         if(v.first == parent)
             continue;
-        dfs(v, u);
-        int d = dfs(v, u) + v.second;
+        dfs(v.first, u);
+        int d = dfs(v.first, u) + v.second;
         if(d > mx)
             smx = mx, mx = d;
         else if(d > smx)

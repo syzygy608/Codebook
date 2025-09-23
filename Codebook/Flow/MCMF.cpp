@@ -8,7 +8,7 @@ struct MCMF
     const int n;
     vector<Edge> e;
     vector<vector<int>> g;
-    vector<ll> h, dis;
+    vector<ll> dis;
     vector<int> pre;
     MCMF(int n) : n(n), g(n) {}
     bool spfa(int s, int t)
@@ -22,14 +22,14 @@ struct MCMF
         while(!q.empty())
         {
             int u = q.front();
-            pq.pop();
+            q.pop();
             inqueue[u] = false;
             for(int i : g[u])
             {
                 auto [v, c, f] = e[i];
-                if(c > 0 && dis[v] > f + dist[u])
+                if(c > 0 && dis[v] > f + dis[u])
                 {
-                    dis[v] = dist[u] + f;
+                    dis[v] = dis[u] + f;
                     pre[v] = i;
                     if(!inqueue[v])
                     {
@@ -52,7 +52,6 @@ struct MCMF
     {
         int flow = 0;
         ll cost = 0;
-        h.assign(n, 0);
         while(spfa(s, t))
         {
             int aug = numeric_limits<int>::max();
@@ -64,7 +63,7 @@ struct MCMF
                 e[pre[i] ^ 1].cap += aug;
             }
             flow += aug;
-            cost += 1ll * aug * h[t];
+            cost += 1ll * aug * dis[t];
         }
         return make_pair(flow, cost);
     }
