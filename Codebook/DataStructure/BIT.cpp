@@ -3,7 +3,7 @@ struct BIT
     vector<ll> s;
     int n;
     BIT(int _n) : s(_n + 1), n(_n) {}
-    int lowbit(int x) {return x&(-x);}
+    int lowbit(int x) {return x & (-x);}
     ll get(int r)
     {
         ll ret = 0;

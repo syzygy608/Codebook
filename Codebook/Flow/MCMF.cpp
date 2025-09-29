@@ -1,25 +1,29 @@
+template<class T, class C>
 struct MCMF
 {
     struct Edge
     {
-        int to, cap, cost;
+        int to;
+        C cap;
+        T cost;
         Edge(int v, int c, int f) : to(v), cap(c), cost(f) {}
     };
+    const T INF = numeric_limits<T>::max() / 2;
     const int n;
     vector<Edge> e;
     vector<vector<int>> g;
-    vector<ll> dis;
+    vector<T> dis;
     vector<int> pre;
     MCMF(int n) : n(n), g(n) {}
     bool spfa(int s, int t)
     {
-        dis.assign(n, numeric_limits<ll>::max());
+        dis.assign(n, INF);
         pre.assign(n, -1);
         vector<bool> inqueue(n, false);
         queue<int> q;
         dis[s] = 0;
         q.push(s);
-        while(!q.empty())
+        while(q.size())
         {
             int u = q.front();
             q.pop();
@@ -39,7 +43,7 @@ struct MCMF
                 }
             }
         }
-        return dis[t] != numeric_limits<ll>::max();
+        return dis[t] != INF;
     }
     void addEdge(int u, int v, int cap, int cost)
     {
@@ -48,13 +52,13 @@ struct MCMF
         g[v].push_back(e.size());
         e.emplace_back(u, 0, -cost);
     }
-    pair<int, ll> flow(int s, int t)
+    pair<C, T> flow(int s, int t)
     {
-        int flow = 0;
-        ll cost = 0;
+        C flow = 0;
+        T cost = 0;
         while(spfa(s, t))
         {
-            int aug = numeric_limits<int>::max();
+            T aug = INF;
             for(int i = t; i != s; i = e[pre[i] ^ 1].to)
                 aug = min(aug, e[pre[i]].cap);
             for(int i = t; i != s; i = e[pre[i] ^ 1].to)

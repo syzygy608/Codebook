@@ -1,19 +1,24 @@
-ll euclid(ll a, ll b, ll &x, ll &y)
+pair<ll, ll> CRT(ll x1, ll m1, ll x2, ll m2)
 {
-	if(!b) return x = 1, y = 0, a;
-	ll d = euclid(b, a % b, y, x);
-	return y -= a/b * x, d;
+    ll g = gcd(m1, m2);
+    if((x2 - x1) % g)
+        return {-1, -1};
+    m1 /= g, m2 /= g;
+    pair<ll, ll> p = extgcd(m1, m2);
+    ll lcm = m1 * m2 * g;
+    ll res = p.first * (x2 - x1) * m1 + x1;
+    return {((res % lcm) + lcm) % lcm, lcm};
 }
-ll crt(int n, ll *a, ll *m)
+
+// 多個方程的廣義 CRT，返回 {最小非負解, LCM} 或 {-1, -1} 如果無解
+pair<ll, ll> general_CRT(int n, ll *a, ll *m)
 {
-    ll tmp = 1, res = 0;
-    for(int i = 0; i < n; i++)
-        tmp *= m[i];
-    for(int i = 0; i < n; i++)
+    pair<ll, ll> current = {a[0], m[0]};
+    for(int i = 1; i < n; i++)
     {
-        ll mm = tmp / m[i], x, y;
-        euclid(mm, m[i], x, y);
-        res = (res + a[i] * mm % tmp * x % tmp) % tmp;
+        current = CRT(current.first, current.second, a[i], m[i]);
+        if(current.first == -1)
+            return {-1, -1};
     }
-    return (res % tmp + tmp) % tmp;
+    return current;
 }

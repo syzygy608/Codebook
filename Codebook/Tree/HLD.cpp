@@ -1,11 +1,12 @@
-// 1based, w = input, we for seg, 1 ~ idn is range
+int dep[N], sz[N], far[N], mxson[N], topf[N], idx[N], timer = -1;
+ll w_timed[N], node_w[N];
 void dfs(int now, int fa)
 {
     dep[now] = dep[fa] + 1;
     sz[now] = 1;
     far[now] = fa;
     mxson[now] = 0;
-    for(auto v: graph[now])
+    for(auto v: G[now])
     {
         if(v != fa)
         {
@@ -16,41 +17,33 @@ void dfs(int now, int fa)
         }
     }
 }
-
 void dfs2(int now, int top)
 {
     topf[now] = top;
-    id[now] = ++idn;
-    we[idn] = w[now];
+    idx[now] = ++timer;
+    w_timed[timer] = node_w[now];
     if(mxson[now])
         dfs2(mxson[now], top);
-    for(auto v: graph[now])
+    for(auto v: G[now])
         if(v != far[now] && v != mxson[now])
-            dfs2(v, v);
+            dfs2(v, v); // new chain
 }
-
-ll query_range(int x, int y)
+ll query_path(int x, int y)
 {
     ll res = 0;
     while(topf[x] != topf[y])
     {
         if(dep[topf[x]] < dep[topf[y]])
             swap(x, y);
-        res = (res + sgt.query(1, 1, idn, \
-            id[topf[x]], id[x])) % mod;
+        res = (res + qry(0, timer, idx[topf[x]], idx[x])) % mod;
         x = far[topf[x]];
     }
-    if(id[x] > id[y])
+    if(idx[x] > idx[y])
         swap(x, y);
-    res = (res + sgt.query(1, 1, idn, \
-        id[x], id[y])) % mod;
+    res = (res + qry(0, timer, idx[x], idx[y])) % mod;
     return res;
 }
-
-ll query_son(int x)
+ll query_subtree(int x)
 {
-    ll res = 0;
-    res = (res + sgt.query(1, 1, idn, \
-        id[x], id[x] + sz[x] - 1)) % mod;
-    return res;
+    return qry(0, timer, idx[x], idx[x] + sz[x] - 1);
 }

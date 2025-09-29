@@ -1,74 +1,59 @@
 struct Node
 {
-    ll val, tag;
-    Node *lc, *rc;
-    Node() :
-        val(0), tag(0) {}
-    void pull()
-    {
-        val = lc->val + rc->val;
-    }
-    void push(int L, int R)
-    {
-        if(!tag)
-            return;
-        if(R != L)
-        {
-            int mid = (L + R) >> 1;
-            lc->val += (mid - L + 1ll) * tag;
-            rc->val += (R - mid) * 1ll * tag;
-            lc->tag += tag;
-            rc->tag += tag;
-        }
-        tag = 0;
-    }
+    ll val{}, tag{};
 };
-Node st[N << 1], *last_node = st;
-int arr[N];
-void build(Node *u, int L, int R)
+vector<Node> SGT;
+int id(int L, int R)
 {
-    if(L == R)
+    return ((L + R) | (L != R));
+}
+void pull(int L, int R)
+{
+    Node &u = SGT[id(L, R)];
+    int M = (L + R) >> 1;
+    u.val = SGT[id(L, M)].val + SGT[id(M + 1, R)].val;
+}
+void push(int L, int R)
+{
+    Node &u = SGT[id(L, R)];
+    if(!u.tag)
+        return;
+    u.val += (R - L + 1LL) * u.tag; 
+    if(L != R)
     {
-        u->val = arr[L];
+        int M = (L + R) >> 1;
+        SGT[id(L, M)].tag += u.tag;
+        SGT[id(M + 1, R)].tag += u.tag;
+    }
+    u.tag = 0;
+}
+void update(int L, int R, int qL, int qR, int v)
+{
+    Node &u = SGT[id(L, R)];
+    push(L, R);
+    if(qR < L || qL > R)
+        return;
+    if(qL <= L && R <= qR)
+    {
+        u.tag += v;
+        push(L, R);
         return;
     }
-    int mid = (L + R) >> 1;
-    u->lc = ++last_node;
-    u->rc = ++last_node;
-    build(u->lc, L, mid);
-    build(u->rc, mid + 1, R);
-    u->pull();
+    int M = (L + R) >> 1;
+    update(L, M, qL, qR, v);
+    update(M + 1, R, qL, qR, v);
+    pull(L, R);
 }
-void update(Node *u, int L, int R, int ql, int qr, int v)
+ll qry(int L, int R, int qL, int qR)
 {
-    if(ql <= L && R <= qr)
-    {
-        u->val += (R - L + 1ll) * v;
-        u->tag += v;
-        return;
-    }
-    u->push(L, R);
-    int mid = (L + R) >> 1;
-    if(ql <= mid)
-        update(u->lc, L, mid, ql, qr, v);
-    if(qr > mid)
-        update(u->rc, mid + 1, R, ql, qr, v);
-    u->pull();
+    Node &u = SGT[id(L, R)];
+    push(L, R);
+    if(qR < L || qL > R)
+        return {};
+    if(qL <= L && R <= qR)
+        return u.val;
+    int M = (L + R) >> 1;
+    return (qry(L, M, qL, qR) + qry(M + 1, R, qL, qR));
 }
-ll qry(Node *u, int L, int R, int ql, int qr)
-{
-    if(ql <= L && R <= qr)
-        return u->val;
-    u->push(L, R);
-    int mid = (L + R) >> 1;
-    ll res = 0;
-    if(ql <= mid)
-        res += qry(u->lc, L, mid, ql, qr);
-    if(qr > mid)
-        res += qry(u->rc, mid + 1, R, ql, qr);
-    return res;
-}
-// fill(begin(st), end(st), Node());
-// Node *root = st;
-// last_node = root;
-// build(root, 1, n);
+// vector<Node>().swap(SGT); to clear
+// SGT.assign((n << 1), Node()); to initialize, 0-based

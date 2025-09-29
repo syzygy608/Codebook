@@ -1,5 +1,5 @@
 // count the leftmost bit
-__builtin_clz(); // or __lg();
+bits - __builtin_clz(); // or __lg();
 // count bits
 __builtin_popcount(); // int
 __builtin_popcountll(); // long long

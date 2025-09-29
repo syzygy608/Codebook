@@ -8,7 +8,7 @@ pair<ll, ll> exgcd(int a, int b)
 
 ll inverse(ll a, ll b)
 {
-    if(__gcd(a, b) != 1)
+    if(gcd(a, b) != 1)
         return -1;
     pair<ll, ll> aa = exgcd(a, b);
     return (aa.x % b + b) % b;

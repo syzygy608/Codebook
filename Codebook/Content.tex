@@ -3,8 +3,6 @@
 \lstinputlisting{Basic/.vimrc}
 \subsection{Default Code}
 \lstinputlisting{Basic/DefaultCode.cpp}
-\subsection{Complier Shell}
-\lstinputlisting[language = sh]{Basic/Compile.sh}
 \subsection{Testing TODO list}
 \lstinputlisting{Basic/ToDoList.txt}
 \subsection{Pragma}
@@ -28,37 +26,35 @@
 
 \section{Graph}
 \subsection{Shortest Path Faster Algorithm}
-$O(kE)$
+\noindent $O(kE)$
 \lstinputlisting{Graph/SPFA.cpp}    
 \subsection{AP and Bridge}
-點雙連通: DFS 遇到 AP 就停，\\
+\noindent 點雙連通: DFS 遇到 AP 就停，\\
 邊雙連通: 不包含橋
 \lstinputlisting{Graph/AP_Bridge.cpp}
 \subsection{Kosaraju SCC}
-\lstinputlisting{Graph/KosarajuSCC.cpp}
+\noindent 依照第一次 DFS 離開點的順序的反序
+在反圖上做第二次 DFS，能走到的點皆為同一個 SCC。
 \subsection{2-SAT}
 \input{Graph/2-SAT.tex}
-\subsection{Tarjan SCC}
-\lstinputlisting{Graph/TarjanSCC.cpp}
 \subsection{Difference Constraints}
 \input{Graph/DifferenceConstraints.tex}
 \subsection{Euler Circuit}
-歐拉迴路\\
+\noindent 歐拉迴路\\
 無向圖: 所有點的度數為偶數\\
 有向圖: 所有點入度等於出度\\\\
 歐拉路徑\\
 無向圖: 有兩個點的度數為奇數\\
 有向圖: 全部點的入度出度一樣或剛好一個點出度‐1= 入度另一點入度‐1= 出度，\\
 其他點入度等於出度
+
 \section{Mathematics}
 \subsection{Divisor}
 \lstinputlisting{Mathematics/Divisor.cpp}
 \subsection{Linear Sieve}
 \lstinputlisting{Mathematics/LinearSieve.cpp}
-
 \subsection{Eratothenes Sieve With Bitset}
 \lstinputlisting{Mathematics/EratosthenesBitset.cpp}
-
 \subsection{Euler Function}
 \input{Mathematics/EulerFunction.tex}
 \subsection{Inverse}
@@ -67,8 +63,6 @@ $O(kE)$
 \lstinputlisting{Mathematics/PollardRho.cpp}
 \subsection{Pascal Triangle}
 \lstinputlisting{Mathematics/Pascal.cpp}
-\subsection{Combination}
-\lstinputlisting{Mathematics/Choose.cpp}
 \subsection{Chinese Remainder}
 \lstinputlisting{Mathematics/ChineseRemainder.cpp}
 \subsection{Type II Stiriling Number}
@@ -82,7 +76,6 @@ $O(kE)$
 \subsection{Xor Basis}
 \lstinputlisting{Mathematics/XorBasis.cpp}
 \subsection{Matrix Fast Pow}
-\input{Mathematics/MatrixFastPow.tex} 
 \lstinputlisting{Mathematics/MatrixFastPow.cpp}
 \subsection{Gaussian Eilmination}
 \lstinputlisting{Mathematics/Gaussian.cpp}
@@ -129,10 +122,9 @@ $O(kE)$
 \subsection{MCMF}
 \lstinputlisting{Flow/MCMF.cpp}
 \subsection{Maximum Weight Perfect Bipartite Matching}
-$O(N^3)$, 最小權則是用負的做。
+\noindent $O(N^3)$, 最小權則是用負的做。
 \lstinputlisting{Flow/KM.cpp}
-\subsection{Bouned Max Flow}
-\lstinputlisting{Flow/BoundedMaxFlow.cpp}
+
 \subsection{Flow theorem}
 \input{Flow/FlowTheorem.tex}
 
@@ -157,9 +149,9 @@ $O(N^3)$, 最小權則是用負的做。
 \lstinputlisting{Geometry/MinimumEuclideanDistance.cpp}
 \subsection{Pick's Theorem}
 \input{Geometry/Pick'sTherom.tex}
-\subsection{Half Plane Intersection}
-\lstinputlisting{Geometry/HalfPlaneIntersection.cpp}
 \subsection{Minkowskisum}
+\noindent 計算兩個凸多邊形點集的合成凸包， 
+計算兩個凸包距離可以把第二個凸包點取負，新的點集離(0, 0) 最近的點距離就是所求距離
 \lstinputlisting{Geometry/MinkowskiSum.cpp}
 
 \section{Dynamic Programming}
@@ -178,7 +170,6 @@ $O(N^3)$, 最小權則是用負的做。
 \subsection{Minimal Rotation}
 \lstinputlisting{String/MiniRotate.cpp}
 \subsection{Z algorithm}
-$Z(i)=\begin{cases}max\{k{P[0,k-1]=P[i,i+k-1]}\}&\text{if \(k\) exists.}\\ 0&\text{otherwise.}\end{cases}$
 \lstinputlisting{String/ZAlgorithm.cpp}
 \subsection{Knuth-Morris-Pratt}
 \lstinputlisting{String/KMP.cpp}

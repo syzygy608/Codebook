@@ -1,13 +1,17 @@
 \begin{itemize}
-    \item Catalan number : $C_n = {2n \choose n}/(n+1)$ = $C^{2n}_n - C^{2n}_{n-1}$ \\
-        $C_n = C_{n - 1} \times \frac{4n - 2}{n + 1}$
-    \item Polya' theorem ($c$ is number of color，$m$ is the number of cycle size): \\
-        $(\sum_{i=1}^{m}{c^{gcd(i,m)}})/m$
+    \item Catalan number : $$C_n = \frac{{2n \choose n}}{n+1} = C^{2n}_n - C^{2n}_{n-1}$$ 
+        $$C_n = C_{n - 1} \times \frac{4n - 2}{n + 1}$$
+    \item Polya' theorem ($c$ is number of color，$m$ is the number of cycle size): 
+        $$(\sum_{i=1}^{m}{c^{gcd(i,m)}})/m$$
     \item Burnside lemma: \\
         $|X/G| = \frac{1}{|G|}\sum\limits_{g\in G} |X^g|$
     \item 錯排公式 :  ($n$個人中，每個人皆不再原來位置的組合數): \\
         $dp[0]=1;dp[1]=0;$\\
         $dp[i]=(i-1)*(dp[i-1]+dp[i-2])$;
+    \item 不盡相異物排列： \\
+    $$\frac{(C_1 + \cdots + C_n)!}{C_1! \times \cdots \times C_n!} = {C_1 \choose C_1}{C_1 + C_2 \choose C_2} \cdots {C_1 + \cdots + C_n \choose C_n}$$
+    \item Vandermonde Identity \\
+    $${n + m \choose k} = \sum_{i = 0}^k {n \choose i} {m \choose k - i}$$
     \item Wilson's theorem :\\
         $(p-1)! \equiv -1 (mod \ p)$
     \item Fermat's little theorem :\\
