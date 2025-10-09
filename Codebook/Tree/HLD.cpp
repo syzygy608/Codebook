@@ -1,27 +1,24 @@
 int dep[N], sz[N], far[N], mxson[N], topf[N], idx[N], timer = -1;
-ll w_timed[N], node_w[N];
 void dfs(int now, int fa)
 {
     dep[now] = dep[fa] + 1;
     sz[now] = 1;
     far[now] = fa;
-    mxson[now] = 0;
+    mxson[now] = -1;
     for(auto v: G[now])
     {
-        if(v != fa)
-        {
-            dfs(v, now);
-            sz[now] += sz[v];
-            if(sz[v] > sz[mxson[now]])
-                mxson[now] = v;
-        }
+        if(v == fa)
+            continue;
+        dfs(v, now);
+        sz[now] += sz[v];
+        if(mxson[now] == -1 || sz[v] > sz[mxson[now]])
+            mxson[now] = v;
     }
 }
 void dfs2(int now, int top)
 {
     topf[now] = top;
     idx[now] = ++timer;
-    w_timed[timer] = node_w[now];
     if(mxson[now])
         dfs2(mxson[now], top);
     for(auto v: G[now])
