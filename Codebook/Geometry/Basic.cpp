@@ -1,10 +1,5 @@
 #define _T double
 const double eps = 1e-8, pi = acos(-1);
-int sign(double x)
-{
-    return abs(x) <= eps ? 0 : (x > 0 ? 1 : -1);
-}
-
 struct Pt {
     _T x, y;
     Pt() : x(0), y(0) {}
@@ -27,6 +22,10 @@ struct Cir
 {
     Pt o; double r;
 };
+int sign(double x)
+{
+    return abs(x) <= eps ? 0 : (x > 0 ? 1 : -1);
+}
 double abs2(Pt o)
 {
     return o.x * o.x + o.y * o.y;

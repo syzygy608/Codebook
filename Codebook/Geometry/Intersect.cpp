@@ -11,7 +11,10 @@ bool intersect(Pt a, Pt b, Pt c, Pt d)
 }
 Pt intersect_point(Pt a, Pt b, Pt c, Pt d)
 {
-    int adc = (d - a) ^ (c - a);
-    int bdc = (d - b) ^ (b - a);
-    return (a * bdc + b * adc) / (adc + bdc);
+    Pt ab = b - a, cd = d - c;
+    double det = ab ^ cd;
+    if(abs(det) < eps)
+        return Pt(nan(""), nan(""));
+    double t = ((c - a) ^ cd) / det;
+    return a + ab * t;
 } // include ori / sign / btw
