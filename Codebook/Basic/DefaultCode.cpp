@@ -9,7 +9,6 @@ const int INF = (numeric_limits<int>::max() >> 1);
 
 int main()
 {
-    IO
-    cin.exceptions(cin.failbit);
+    IO cin.exceptions(cin.failbit);
     return 0;
 }

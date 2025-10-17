@@ -13,8 +13,8 @@ int main()
         else if(k == 1) // 0/1
             for(int w = Limit; w - wt >= 0; --w)
                 dp[w] = max(dp[w], dp[w - wt] + val);
-        else // bounded 
-        { 
+        else // bounded
+        {
             int base = 1, rest = k;
             while(rest >= base)
             {

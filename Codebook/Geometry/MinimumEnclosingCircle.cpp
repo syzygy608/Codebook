@@ -1,19 +1,12 @@
 using Point = pair<double, double>;
 #define x first
 #define y second
-double dis_p(Point a, Point b)
-{
-    return sqrt((a.x - b.x) * (a.x - b.x)
-        + (a.y - b.y) * (a.y - b.y));
-}
+double dis_p(Point a, Point b) { return sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)); }
 struct Circle
 {
     Point p;
     double r;
-    double dis(Point a)
-    {
-        return dis_p(a, p) + r;
-    }
+    double dis(Point a) { return dis_p(a, p) + r; }
     Circle(Point _p, double _r)
     {
         p = _p;
@@ -50,8 +43,7 @@ pair<double, double> min_enclose_circle(vector<Circle> &circle)
     {
         double a = (2 * l + r) / 3;
         double b = (l + 2 * r) / 3;
-        if(rad(a, search_y(a, circle), circle) 
-            < rad(b, search_y(b, circle), circle))
+        if(rad(a, search_y(a, circle), circle) < rad(b, search_y(b, circle), circle))
             r = b;
         else
             l = a;

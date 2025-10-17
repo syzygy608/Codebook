@@ -1,8 +1,7 @@
 pair<ll, ll> CRT(ll x1, ll m1, ll x2, ll m2)
 {
     ll g = gcd(m1, m2);
-    if((x2 - x1) % g)
-        return {-1, -1};
+    if((x2 - x1) % g) return {-1, -1};
     m1 /= g, m2 /= g;
     pair<ll, ll> p = extgcd(m1, m2);
     ll lcm = m1 * m2 * g;
@@ -17,8 +16,7 @@ pair<ll, ll> general_CRT(int n, ll *a, ll *m)
     for(int i = 1; i < n; i++)
     {
         current = CRT(current.first, current.second, a[i], m[i]);
-        if(current.first == -1)
-            return {-1, -1};
+        if(current.first == -1) return {-1, -1};
     }
     return current;
 }

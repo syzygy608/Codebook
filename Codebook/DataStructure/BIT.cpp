@@ -3,7 +3,7 @@ struct BIT
     vector<ll> s;
     int n;
     BIT(int _n) : s(_n + 1), n(_n) {}
-    int lowbit(int x) {return x & (-x);}
+    int lowbit(int x) { return x & (-x); }
     ll get(int r)
     {
         ll ret = 0;
@@ -11,7 +11,7 @@ struct BIT
         {
             ret += s[r];
             r -= lowbit(r);
-        }        
+        }
         return ret;
     }
     void add(int x, int v)
@@ -28,8 +28,7 @@ struct BIT
         int mx = __lg(n) + 1;
         for(int i = mx; i >= 0; --i)
         {
-            if((id + (1 << i)) > n)
-                continue;
+            if((id + (1 << i)) > n) continue;
             if(res + s[id + (1 << i)] < k)
             {
                 id += (1 << i);

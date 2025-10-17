@@ -1,10 +1,10 @@
-istream& operator>>(istream& in, __int128& x)
+istream &operator>>(istream &in, __int128 &x)
 {
     string s;
     in >> s;
     __int128_t t = 0;
     int flag = 1;
-    for(char c: s)
+    for(char c : s)
     {
         if(c == '-')
         {
@@ -16,7 +16,7 @@ istream& operator>>(istream& in, __int128& x)
     x = flag * t;
     return in;
 }
-ostream& operator<<(ostream& out, __int128 x)
+ostream &operator<<(ostream &out, __int128 x)
 {
     string s;
     if(x < 0)

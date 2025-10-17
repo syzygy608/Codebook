@@ -7,10 +7,9 @@ inline void gauss_jordan()
     {
         int r = i;
         for(int j = i + 1; j <= n; ++j)
-            if(fabs(mat[r][i]) < fabs(mat[j][i]))
-                r = j; // find the max value
+            if(fabs(mat[r][i]) < fabs(mat[j][i])) r = j; // find the max value
         if(r != i)
-            for(int j = 1; j <= n + 1; ++j) 
+            for(int j = 1; j <= n + 1; ++j)
                 swap(mat[i][j], mat[r][j]);
         if(fabs(mat[i][i]) < EPS)
         {
@@ -29,4 +28,4 @@ inline void gauss_jordan()
     }
     for(int i = 1; i <= n; ++i)
         mat[i][n + 1] /= mat[i][i];
-} 
+}

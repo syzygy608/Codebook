@@ -1,7 +1,7 @@
 vector<int> build(string s)
 {
     int n = s.length();
-    vector <int> Z(n);
+    vector<int> Z(n);
     int l = 0, r = 0;
     for(int i = 0; i < n; ++i)
     {

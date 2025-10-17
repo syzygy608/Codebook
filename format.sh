@@ -1,0 +1,1 @@
+find . -type f -name '*.cpp' -exec clang-format -i {} +

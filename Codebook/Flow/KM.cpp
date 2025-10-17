@@ -1,6 +1,6 @@
 class KM
 {
-    private:
+  private:
     static constexpr ll INF = 1LL << 60;
     vector<ll> hl, hr, slk;
     vector<int> fl, fr, pre, qu;
@@ -9,8 +9,7 @@ class KM
     int n, ql, qr;
     bool check(int x)
     {
-        if(vl[x] = true, fl[x] != -1)
-            return vr[qu[qr++] = fl[x]] = true;
+        if(vl[x] = true, fl[x] != -1) return vr[qu[qr++] = fl[x]] = true;
         while(x != -1)
             swap(x, fr[fl[x] = pre[x]]);
         return false;
@@ -29,45 +28,55 @@ class KM
             {
                 for(int x = 0, y = qu[ql++]; x < n; ++x)
                 {
-                    if(!vl[x]&&slk[x]>=(d=hl[x]+hr[y]-w[x][y]))
+                    if(!vl[x] && slk[x] >= (d = hl[x] + hr[y] - w[x][y]))
                     {
-                        if(pre[x] = y, d) slk[x] = d;
-                        else if (!check(x)) return;
+                        if(pre[x] = y, d)
+                            slk[x] = d;
+                        else if(!check(x))
+                            return;
                     }
                 }
             }
             d = INF;
             for(int x = 0; x < n; ++x)
-                if(!vl[x] && d > slk[x])
-                    d = slk[x];
+                if(!vl[x] && d > slk[x]) d = slk[x];
             for(int x = 0; x < n; ++x)
             {
-                if(vl[x]) hl[x] += d;
-                else slk[x] -= d;
-                if (vr[x]) hr[x] -= d;
+                if(vl[x])
+                    hl[x] += d;
+                else
+                    slk[x] -= d;
+                if(vr[x]) hr[x] -= d;
             }
             for(int x = 0; x < n; ++x)
-                if (!vl[x] && !slk[x] && !check(x)) return;
+                if(!vl[x] && !slk[x] && !check(x)) return;
         }
     }
-    public:
+
+  public:
     void init(int n_)
     {
         qu.resize(n = n_);
-        fl.assign(n, -1); fr.assign(n, -1);
-        hr.assign(n, 0); hl.resize(n);
+        fl.assign(n, -1);
+        fr.assign(n, -1);
+        hr.assign(n, 0);
+        hl.resize(n);
         w.assign(n, vector<ll>(n));
-        slk.resize(n); pre.resize(n);
-        vl.resize(n); vr.resize(n);
+        slk.resize(n);
+        pre.resize(n);
+        vl.resize(n);
+        vr.resize(n);
     }
-    void set_edge(int u, int v, ll x){w[u][v] = x;}
+    void set_edge(int u, int v, ll x) { w[u][v] = x; }
     lld solve()
     {
         for(int i = 0; i < n; ++i)
             hl[i] = *max_element(w[i].begin(), w[i].end());
-        for(int i = 0; i < n; ++i) bfs(i);
+        for(int i = 0; i < n; ++i)
+            bfs(i);
         lld res = 0;
-        for(int i = 0; i < n; ++i) res += w[i][fl[i]];
+        for(int i = 0; i < n; ++i)
+            res += w[i][fl[i]];
         return res;
     }
-}km;
+} km;

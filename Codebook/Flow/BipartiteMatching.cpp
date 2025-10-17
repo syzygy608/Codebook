@@ -3,16 +3,12 @@ struct bipartiteMatching
     int n, match[N], vis[N];
     vector<int> g[N];
     bipartiteMatching(int n) : n(n) {};
-    void addEdge(int u, int v)
-    {
-        g[u].push_back(v);
-    }
+    void addEdge(int u, int v) { g[u].push_back(v); }
     bool dfs(int u)
     {
         for(int v : g[u])
         {
-            if(vis[v])
-                continue;
+            if(vis[v]) continue;
             vis[v] = 1;
             if(match[v] == -1 || dfs(match[v]))
             {
@@ -26,7 +22,7 @@ struct bipartiteMatching
     {
         int ans = 0;
         memset(match, -1, sizeof(match));
-        for (int i = 1; i <= n; i++)
+        for(int i = 1; i <= n; i++)
         {
             memset(vis, 0, sizeof(vis));
             ans += dfs(i);

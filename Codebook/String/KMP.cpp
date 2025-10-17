@@ -11,8 +11,7 @@ int match(string s, string t)
         if(f[i] == f[len])
         {
             pi[i] = len + 1;
-            if(pi[i] == s.size())
-                ret++;
+            if(pi[i] == s.size()) ret++;
         }
     }
     return ret;

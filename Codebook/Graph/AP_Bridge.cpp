@@ -1,7 +1,7 @@
 int n, m, dp[N], h[N];
 basic_string<int> g[N], cuts;
 basic_string<pair<int, int>> bridge;
- 
+
 void dfs(int u, int p)
 {
     int cnt = 0, pre = 0;
@@ -21,8 +21,6 @@ void dfs(int u, int p)
             pre = dp[u];
         }
     }
-    if((p == -1 && cnt > 1) || (cnt && p != -1))
-        cuts += u;
-    if(!dp[u] && p != -1)
-        bridge += make_pair(u, p);
+    if((p == -1 && cnt > 1) || (cnt && p != -1)) cuts += u;
+    if(!dp[u] && p != -1) bridge += make_pair(u, p);
 }

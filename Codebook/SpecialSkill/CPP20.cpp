@@ -12,29 +12,29 @@ ranges::sort(v); // sort v
 
 string str1{"Hello this article is from tjsw@medium."};
 auto my_adaptor =
-  views::transform([] (char c) { return toupper(c); })
-  | views::filter([] (char c) { return !isspace(c); });
+    views::transform([](char c) { return toupper(c); }) | views::filter([](char c) { return !isspace(c); });
 for(char c : str1 | views::drop(6) | my_adaptor)
-  cout << c;
+    cout << c;
 cout << '\n';
 // THISARTICLEISFROMTJSW@MEDIUM.
 
 string str{"Hello this article is from tjsw@medium."};
-for (auto word : str | views::split(' ')) {
-  cout << "-> ";
-  for (char c : word |
-    views::transform([] (char c) { return toupper(c); }) )
-    cout << c;
+for(auto word : str | views::split(' '))
+{
+    cout << "-> ";
+    for(char c : word | views::transform([](char c) { return toupper(c); }))
+        cout << c;
 }
 cout << '\n';
 // -> HELLO-> THIS-> ARTICLE-> IS-> FROM-> TJSW@MEDIUM.
 
 vector vec{10, 11, 0, 0, 8, 0, 3, 4, 0, 0, 0, 1, 2, 3};
 vector pat{0, 0};
-for (auto nums : vec | views::split(pat)) {
-  cout << "-> ";
-  for (int i : nums)
-    cout << i << ' ';
+for(auto nums : vec | views::split(pat))
+{
+    cout << "-> ";
+    for(int i : nums)
+        cout << i << ' ';
 }
 cout << '\n';
 // -> 10 11 -> 8 0 3 4 -> 0 1 2 3

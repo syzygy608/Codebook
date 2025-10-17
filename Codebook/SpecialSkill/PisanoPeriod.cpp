@@ -8,8 +8,7 @@ ll pisano_period(ll m)
         temp = pre;
         pre = cur;
         cur = (temp + cur) % m;
-        if(pre == 0 && cur == 1)
-            return i + 1;
+        if(pre == 0 && cur == 1) return i + 1;
     }
-    return 0; 
+    return 0;
 }

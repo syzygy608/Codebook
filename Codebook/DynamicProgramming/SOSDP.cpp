@@ -1,9 +1,12 @@
 
 const int m = 20;
 int dp[1 << m][2] = {};
-for (int i = 0; i < m; i++){
-    for (int mask = 0; mask < (1 << m); mask++){
-        if (mask & (1 << i)){
+for(int i = 0; i < m; i++)
+{
+    for(int mask = 0; mask < (1 << m); mask++)
+    {
+        if(mask & (1 << i))
+        {
             dp[mask][0] += dp[mask ^ (1 << i)][0];
             dp[mask ^ (1 << i)][1] += dp[mask][1];
         }

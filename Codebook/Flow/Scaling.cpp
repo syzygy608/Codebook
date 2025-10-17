@@ -13,8 +13,7 @@ struct MaxFlow
     vector<Edge> edges;
     vector<bool> seen;
     ll flow = 0;
-    MaxFlow(int n, int source, int sink)
-        : n(n), source(source), sink(sink), g(n) {}
+    MaxFlow(int n, int source, int sink) : n(n), source(source), sink(sink), g(n) {}
     int add_edge(int from, int to, ll forward, ll backward = 0)
     {
         const int id = (int)edges.size();
@@ -50,11 +49,12 @@ struct MaxFlow
         for(ll bit = 1ll << 62; bit > 0; bit /= 2)
         {
             bool found = false;
-            do{
+            do
+            {
                 seen.assign(n, false);
                 found = dfs(source, bit);
                 flow += bit * found;
-            }while(found);
+            } while(found);
         }
         return flow;
     }

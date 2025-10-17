@@ -2,16 +2,19 @@ void calcH(ll &t, ll &h, const ll p)
 {
     ll tmp = p - 1;
     for(t = 0; (tmp & 1) == 0; tmp /= 2)
-        t++; 
+        t++;
     h = tmp;
 }
 // solve equation x^2 mod p = a
 bool solve(ll a, ll p, ll &x, ll &y)
 {
-    if(p == 2) { x = y = 1; return true; }
+    if(p == 2)
+    {
+        x = y = 1;
+        return true;
+    }
     int p2 = p / 2, tmp = mypow(a, p2, p);
-    if(tmp == p - 1)
-        return false;
+    if(tmp == p - 1) return false;
     if((p + 1) % 4 == 0)
     {
         x = mypow(a, (p + 1) / 4, p);
@@ -20,13 +23,14 @@ bool solve(ll a, ll p, ll &x, ll &y)
     }
     else
     {
-        ll t, h, b, pb; calcH(t, h, p);
+        ll t, h, b, pb;
+        calcH(t, h, p);
         if(t >= 2)
         {
             do
             {
                 b = rand() % (p - 2) + 2;
-            }while(mypow(b, p / 2, p) != p - 1);
+            } while(mypow(b, p / 2, p) != p - 1);
             pb = mypow(b, h, p);
         }
         int s = mypow(a, h / 2, p);
@@ -35,12 +39,11 @@ bool solve(ll a, ll p, ll &x, ll &y)
             int ss = (((ll)(s * s) % p) * a) % p;
             for(int i = 0; i < t - step; i++)
                 ss = mul(ss, ss, p);
-            if(ss + 1 == p)
-                s = (s * pb) % p;
+            if(ss + 1 == p) s = (s * pb) % p;
             pb = ((ll)pb * pb) % p;
         }
         x = ((ll)s * a) % p;
         y = p - x;
     }
-    return true; 
+    return true;
 }

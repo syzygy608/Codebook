@@ -27,11 +27,10 @@ struct Upper
 struct DynHull
 { // 1 -> inside ; 2 -> border
     Upper U, L;
-    int is_inside(Pt p) 
+    int is_inside(Pt p)
     {
         int u = U.is_under(p), l = L.is_under(p * -1);
-        if (!u or !l)
-            return 0;
+        if(!u or !l) return 0;
         return max(u, l);
     }
     void insert(Pt p)

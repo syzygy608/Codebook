@@ -1,5 +1,4 @@
-template<class T>
-struct MaxFlow
+template <class T> struct MaxFlow
 {
     struct _Edge
     {
@@ -37,8 +36,7 @@ struct MaxFlow
                 if(c > 0 && h[v] == -1)
                 {
                     h[v] = h[u] + 1;
-                    if(v == t)
-                        return true;
+                    if(v == t) return true;
                     que.push(v);
                 }
             }
@@ -47,8 +45,7 @@ struct MaxFlow
     }
     T dfs(int u, int t, T f)
     {
-        if(u == t)
-            return f;
+        if(u == t) return f;
         auto r = f;
         for(int &i = cur[u]; i < int(g[u].size()); ++i)
         {
@@ -60,8 +57,7 @@ struct MaxFlow
                 e[j].cap -= a;
                 e[j ^ 1].cap += a;
                 r -= a;
-                if(r == 0)
-                    return f;
+                if(r == 0) return f;
             }
         }
         return f - r;

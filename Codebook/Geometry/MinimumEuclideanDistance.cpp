@@ -5,7 +5,7 @@ _T Minimun_Euclidean_Distance(vector<Pt> point)
     _T ans = (_T)8e18;
     int left = -1;
     set<Pt> s;
-    for(int right = 0;right < n;right++)
+    for(int right = 0; right < n; right++)
     {
         ll d = (ll)floor(sqrt(ans));
         while(left + 1 < right && point[left + 1].x < point[right].x - d)

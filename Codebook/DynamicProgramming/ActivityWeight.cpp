@@ -1,10 +1,7 @@
 struct Activity
 {
     int start, end, weight, idx, len;
-    bool operator<(const Activity &a) const
-    {
-        return end < a.end;
-    }
+    bool operator<(const Activity &a) const { return end < a.end; }
 };
 
 int main()

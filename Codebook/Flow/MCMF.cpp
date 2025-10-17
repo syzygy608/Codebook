@@ -1,5 +1,4 @@
-template<class T, class C>
-struct MCMF
+template <class T, class C> struct MCMF
 {
     struct Edge
     {

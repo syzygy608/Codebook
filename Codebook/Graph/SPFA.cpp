@@ -2,7 +2,7 @@ bool SPFA(int start)
 {
     deque<int> deq;
     deq.push_back(start);
-    vector<ll> dis(n, 1<<30);
+    vector<ll> dis(n, 1 << 30);
     vector<int> len(n, 0);
     vector<bool> inque(n, false);
     dis[start] = 0;
@@ -13,11 +13,10 @@ bool SPFA(int start)
         if(dis[deq.front()] < dis[deq.back()])
             u = deq.front(), deq.pop_front();
         else
-            u = deq.back(), deq.pop_back(); 
-        if(len[u] > n - 1)
-            return true;
+            u = deq.back(), deq.pop_back();
+        if(len[u] > n - 1) return true;
         inque[u] = false;
-        for(pair<int, int> i: G[u])
+        for(pair<int, int> i : G[u])
         {
             int v = i.fisrt, w = i.second;
             if(dis[v] > dis[u] + w)

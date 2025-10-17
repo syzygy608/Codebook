@@ -31,16 +31,16 @@ void solve()
         cnt.clear();
         mx_cnt = 0;
     }
-    sort(begin(qs), end(qs), [](Qry a, Qry b)
-    {
-        if(a.bid == b.bid)
-            return a.r < b.r;
-        return a.bid < b.bid;
-    });
+    sort(begin(qs), end(qs),
+         [](Qry a, Qry b)
+         {
+             if(a.bid == b.bid) return a.r < b.r;
+             return a.bid < b.bid;
+         });
     int r;
     for(int i = 0; i < size(qs); ++i)
     {
-        auto& q = qs[i];
+        auto &q = qs[i];
         int l0 = (q.bid + 1) * block_size;
         if(i == 0 || q.bid > qs[i - 1].bid)
         {

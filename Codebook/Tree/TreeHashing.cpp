@@ -21,10 +21,9 @@ map<pll, int> trees;
 ull getHash(int x, int fa)
 {
     ull hash = 1;
-    for(int i: edge[x])
+    for(int i : edge[x])
     {
-        if(i == fa)
-            continue;
+        if(i == fa) continue;
         hash += shift(getHash(i, x));
     }
     return hash;
@@ -39,8 +38,7 @@ int main()
     if(centroid[1])
     {
         hash.second = getHash(centroid[1], 0);
-        if(hash.first > hash.second)
-            swap(hash.first, hash.second);
+        if(hash.first > hash.second) swap(hash.first, hash.second);
     }
     else
         hash.second = hash.first;

@@ -8,15 +8,14 @@ vector<cd> A(SIZE), B(SIZE);
 
 void fft(vector<cd> &a, bool inv)
 {
-    int N = (int) a.size();
+    int N = (int)a.size();
     for(int i = 1, j = 0; i < N; i++)
     {
         int bit = N >> 1;
-        for(; j&bit; bit >>= 1)
+        for(; j & bit; bit >>= 1)
             j ^= bit;
         j ^= bit;
-        if(i < j)
-            swap(a[i], a[j]);
+        if(i < j) swap(a[i], a[j]);
     }
     for(int len = 2; len <= N; len <<= 1)
     {
@@ -27,9 +26,9 @@ void fft(vector<cd> &a, bool inv)
             cd w(1);
             for(int j = 0; j < len / 2; j++)
             {
-                cd u = a[i+j], v = a[i+j+len/2] * w;
-                a[i+j] = u + v;
-                a[i+j+len/2] = u - v;
+                cd u = a[i + j], v = a[i + j + len / 2] * w;
+                a[i + j] = u + v;
+                a[i + j + len / 2] = u - v;
                 w *= wlen;
             }
         }
