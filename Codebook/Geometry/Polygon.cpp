@@ -1,6 +1,6 @@
-double polygon_area(vector<Pt> pts)
+T polygon_area(vector<Pt> pts)
 {
-    double ret = 0;
+    T ret = 0;
     for(int i = 0; i < pts.size(); i++)
         ret += pts[i] ^ pts[(i + 1) % pts.size()];
     return abs(ret) / 2;

@@ -34,17 +34,21 @@ int sign(T x) { return abs(x) <= eps ? 0 : (x > 0 ? 1 : -1); }
 T abs2(Pt o) { return o.x * o.x + o.y * o.y; }
 T abs(Pt o) { return sqrt(abs2(o)); }
 int ori(Pt o, Pt a, Pt b)
-{ // 0: on, 1: CCW, -1: CW
+{
+    // 0: on, 1: CCW, -1: CW
     return sign((o - a) ^ (o - b));
 }
 bool btw(Pt a, Pt b, Pt c)
-{ // c on segment ab?
+{
+    // c on segment ab?
+    // ori(a, b, c) == 0 共線
     return ori(a, b, c) == 0 && sign((c - a) * (c - b)) <= 0;
 }
 T area(Pt a, Pt b, Pt c) { return abs((a - b) ^ (a - c)) / 2; }
 Pt unit(Pt o) { return o / abs(o); }
 Pt rot(Pt a, double o)
-{ // CCW
+{
+    // 逆時針轉 o 度
     double c = cos(o), s = sin(o);
     return Pt(c * a.x - s * a.y, s * a.x + c * a.y);
 }

@@ -1,15 +1,16 @@
 vector<Pt> convex_hull(vector<Pt> pts)
 {
-    sort(pts.begin(), pts.end(), [](Pt a, Pt b) { return a.x < b.x || (a.x == b.x && a.y < b.y); });
+    sort(pts.begin(), pts.end());
     pts.erase(unique(pts.begin(), pts.end()), pts.end());
-    if(pts.size() <= 1) return pts;
+    if(size(pts) <= 1)
+        return pts;
     vector<Pt> ret;
     for(int t = 0; t < 2; ++t)
     {
-        int m = ret.size();
+        int m = size(ret);
         for(auto p : pts)
         {
-            while((int)ret.size() >= m + 2 && ori(ret[ret.size() - 2], ret.back(), p) <= 0)
+            while(size(ret) >= m + 2 && ori(ret[ssize(ret) - 2], ret.back(), p) <= 0)
                 ret.pop_back();
             ret.push_back(p);
         }

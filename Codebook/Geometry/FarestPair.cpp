@@ -1,6 +1,6 @@
-double farest_pair_of_point(vector<Pt> hull)
+T farest_pair_of_point(vector<Pt> hull)
 {
-    double ret = 0;
+    T ret = 0;
     int n = hull.size();
     if(n == 2) return abs(hull[0] - hull[1]);
     hull.push_back(hull[0]);

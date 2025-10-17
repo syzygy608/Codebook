@@ -1,8 +1,8 @@
-_T Minimun_Euclidean_Distance(vector<Pt> point)
+T Minimun_Euclidean_Distance(vector<Pt> point)
 {
     int n = (int)point.size();
     sort(point.begin(), point.end());
-    _T ans = (_T)8e18;
+    T ans = (T)8e18;
     int left = -1;
     set<Pt> s;
     for(int right = 0; right < n; right++)
