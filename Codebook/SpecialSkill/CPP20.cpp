@@ -8,11 +8,12 @@ vector<int> v = {4, 2, 1, 3, 5};
 ranges::sort(v); // sort v
 // drop(2, v) = {1, 3, 5}
 // drop(2, v) | views::reverse = {5, 3, 1}
-// drop(2, v) | views::reverse | views::take(2) = {5, 3}
+// drop(2, v) | views::reverse | views::take(2) =
+// {5, 3}
 
 string str1{"Hello this article is from tjsw@medium."};
-auto my_adaptor =
-    views::transform([](char c) { return toupper(c); }) | views::filter([](char c) { return !isspace(c); });
+auto my_adaptor = views::transform([](char c) { return toupper(c); }) |
+                  views::filter([](char c) { return !isspace(c); });
 for(char c : str1 | views::drop(6) | my_adaptor)
     cout << c;
 cout << '\n';
@@ -26,7 +27,8 @@ for(auto word : str | views::split(' '))
         cout << c;
 }
 cout << '\n';
-// -> HELLO-> THIS-> ARTICLE-> IS-> FROM-> TJSW@MEDIUM.
+// -> HELLO-> THIS-> ARTICLE-> IS-> FROM->
+// TJSW@MEDIUM.
 
 vector vec{10, 11, 0, 0, 8, 0, 3, 4, 0, 0, 0, 1, 2, 3};
 vector pat{0, 0};

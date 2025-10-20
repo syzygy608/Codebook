@@ -14,7 +14,8 @@ bool SPFA(int start)
             u = deq.front(), deq.pop_front();
         else
             u = deq.back(), deq.pop_back();
-        if(len[u] > n - 1) return true;
+        if(len[u] > n - 1)
+            return true;
         inque[u] = false;
         for(pair<int, int> i : G[u])
         {

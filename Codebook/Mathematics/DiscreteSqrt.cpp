@@ -14,7 +14,8 @@ bool solve(ll a, ll p, ll &x, ll &y)
         return true;
     }
     int p2 = p / 2, tmp = mypow(a, p2, p);
-    if(tmp == p - 1) return false;
+    if(tmp == p - 1)
+        return false;
     if((p + 1) % 4 == 0)
     {
         x = mypow(a, (p + 1) / 4, p);
@@ -39,7 +40,8 @@ bool solve(ll a, ll p, ll &x, ll &y)
             int ss = (((ll)(s * s) % p) * a) % p;
             for(int i = 0; i < t - step; i++)
                 ss = mul(ss, ss, p);
-            if(ss + 1 == p) s = (s * pb) % p;
+            if(ss + 1 == p)
+                s = (s * pb) % p;
             pb = ((ll)pb * pb) % p;
         }
         x = ((ll)s * a) % p;

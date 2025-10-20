@@ -1,5 +1,6 @@
 unordered_map<int, int> cnt;
-int mx_cnt = 0, val = 0; // 紀錄區間出現最多次的最小值
+int mx_cnt = 0,
+    val = 0; // 紀錄區間出現最多次的最小值
 void add(int x)
 {
     int c = ++cnt[x];
@@ -34,7 +35,8 @@ void solve()
     sort(begin(qs), end(qs),
          [](Qry a, Qry b)
          {
-             if(a.bid == b.bid) return a.r < b.r;
+             if(a.bid == b.bid)
+                 return a.r < b.r;
              return a.bid < b.bid;
          });
     int r;

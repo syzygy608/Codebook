@@ -21,6 +21,8 @@ void dfs(int u, int p)
             pre = dp[u];
         }
     }
-    if((p == -1 && cnt > 1) || (cnt && p != -1)) cuts += u;
-    if(!dp[u] && p != -1) bridge += make_pair(u, p);
+    if((p == -1 && cnt > 1) || (cnt && p != -1))
+        cuts += u;
+    if(!dp[u] && p != -1)
+        bridge += make_pair(u, p);
 }

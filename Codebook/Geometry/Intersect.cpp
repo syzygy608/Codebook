@@ -10,7 +10,7 @@ bool intersect(Pt a, Pt b, Pt c, Pt d)
 } // include ori / sign / btw
 Pt intersect_point(Pt a, Pt b, Pt c, Pt d)
 {
-    T abc = (b - a) ^ (c - a);
-    T abd = (b - a) ^ (d - a);
+    T abc = cross(a, b, c);
+    T abd = cross(a, b, d);
     return (d * abc - c * abd) / (abc - abd);
-}
+} // include cross

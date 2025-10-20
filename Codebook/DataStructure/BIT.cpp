@@ -6,10 +6,10 @@ struct BIT
     int lowbit(int x) { return x & (-x); }
     ll get(int r)
     {
-        ll ret = 0;
+        ll res = 0;
         while(r)
         {
-            ret += s[r];
+            res += s[r];
             r -= lowbit(r);
         }
         return ret;
@@ -24,14 +24,15 @@ struct BIT
     }
     int findk(int k)
     {
-        int id = 0, res = 0;
-        int mx = __lg(n) + 1;
+        int id = 0, mx = __lg(n) + 1;
+        ll res = 0;
         for(int i = mx; i >= 0; --i)
         {
-            if((id + (1 << i)) > n) continue;
-            if(res + s[id + (1 << i)] < k)
+            if((id + (1 << i)) > n)
+                continue;
+            if(res + s[id | (1 << i)] < k)
             {
-                id += (1 << i);
+                id |= (1 << i);
                 res += s[id];
             }
         }

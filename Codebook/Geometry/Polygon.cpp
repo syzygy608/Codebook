@@ -12,11 +12,13 @@ bool is_point_in_polygon(vector<Pt> pol, Pt p)
     for(int i = 0; i < pol.size(); i++)
     {
         int j = (i + 1) % pol.size();
-        if(btw(pol[i], pol[j], p)) return true;
+        if(btw(pol[i], pol[j], p))
+            return true;
         if(ori(p, q, pol[i]) == 0)
         {
             int k = (i + pol.size() - 1) % pol.size();
-            if(ori(p, q, pol[k]) * ori(p, q, pol[j]) < 0) cnt++;
+            if(ori(p, q, pol[k]) * ori(p, q, pol[j]) < 0)
+                cnt++;
         }
         else if(ori(p, q, pol[i]) * ori(p, q, pol[j]) < 0)
             cnt++;

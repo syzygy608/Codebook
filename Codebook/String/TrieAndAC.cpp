@@ -27,7 +27,8 @@ void BuildAC()
 {
     queue<int> q;
     for(int i = 0; i < W; i++)
-        if(trie[0][i]) q.push(trie[0][i]);
+        if(trie[0][i])
+            q.push(trie[0][i]);
 
     while(!q.empty())
     {
@@ -55,7 +56,8 @@ void BuildAC()
 
 void Print(int now, string &s)
 {
-    if(cnt[now] > 0) cout << s << ": " << cnt[now] << "\n";
+    if(cnt[now] > 0)
+        cout << s << ": " << cnt[now] << "\n";
     for(int i = 0; i < W; i++)
     {
         if(trie[now][i])

@@ -60,7 +60,8 @@ void merge(Node *&Treap, Node *left, Node *right)
 }
 void DFS_print(Node *Treap)
 {
-    if(!Treap) return;
+    if(!Treap)
+        return;
     DFS_print(Treap->lc);
     cout << Treap->val << '\n';
     DFS_print(Treap->rc);

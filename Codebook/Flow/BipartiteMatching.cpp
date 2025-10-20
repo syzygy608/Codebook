@@ -8,7 +8,8 @@ struct bipartiteMatching
     {
         for(int v : g[u])
         {
-            if(vis[v]) continue;
+            if(vis[v])
+                continue;
             vis[v] = 1;
             if(match[v] == -1 || dfs(match[v]))
             {

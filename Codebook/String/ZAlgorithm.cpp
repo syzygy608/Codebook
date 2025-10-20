@@ -1,6 +1,6 @@
 vector<int> build(string s)
 {
-    int n = s.length();
+    int n = size(s);
     vector<int> Z(n);
     int l = 0, r = 0;
     for(int i = 0; i < n; ++i)
@@ -11,5 +11,4 @@ vector<int> build(string s)
     }
     return Z;
 }
-// how to pattern ? T = P + $ + S
-// build z for T
+// 以 i 為起點的字串與前綴的最長匹配

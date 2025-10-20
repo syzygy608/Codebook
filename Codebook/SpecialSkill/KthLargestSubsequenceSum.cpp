@@ -19,7 +19,8 @@ while(--k)
     if(i < v.size())
     {
         pq.push({s + v[i], i + 1});
-        if(i) pq.push({s + v[i] - v[i - 1], i + 1});
+        if(i)
+            pq.push({s + v[i] - v[i - 1], i + 1});
     }
 }
 cout << sum - pq.top().first;

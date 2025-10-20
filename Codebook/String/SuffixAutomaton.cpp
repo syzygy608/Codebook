@@ -40,7 +40,8 @@ void SA(const string &s)
         for(s = x; s != -1 && state[s][c] == 0; s = link_to[s])
             state[s][c] = y;
 
-        if(s == -1) continue;
+        if(s == -1)
+            continue;
 
         int u = state[s][c];
         if(length[s] + 1 == length[u])

@@ -22,7 +22,8 @@ struct Matrix
             for(int k = 0; k < m; ++k)
             {
                 int val = (*this)(i, k);
-                if(!val) continue;
+                if(!val)
+                    continue;
                 for(int j = 0; j < b.m; ++j)
                     res(i, j) = (res(i, j) + 1LL * val * b(k, j)) % MOD;
             }
@@ -36,7 +37,8 @@ Matrix fastPow(Matrix base, long long exp)
     Matrix res(base.n, base.m, true);
     while(exp)
     {
-        if(exp & 1) res = res * base;
+        if(exp & 1)
+            res = res * base;
         base = base * base;
         exp >>= 1;
     }

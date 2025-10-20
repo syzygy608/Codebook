@@ -11,12 +11,14 @@ vector<ll> BerlekampMassey(vector<ll> s)
         ll d = s[i] % MOD;
         for(int j = 1; j < L + 1; j++)
             d = (d + C[j] * s[i - j]) % MOD;
-        if(!d) continue;
+        if(!d)
+            continue;
         T = C;
         ll coef = d * binExp(b, MOD - 2) % MOD;
         for(int j = m; j < n; j++)
             C[j] = (C[j] - coef * B[j - m]) % MOD;
-        if(2 * L > i) continue;
+        if(2 * L > i)
+            continue;
         L = i + 1 - L;
         B = T, b = d, m = 0;
     }
@@ -46,7 +48,8 @@ ll linearRec(Poly S, Poly tr, ll k)
     pol[0] = e[1] = 1;
     for(++k; k; k /= 2)
     {
-        if(k % 2) pol = combine(pol, e);
+        if(k % 2)
+            pol = combine(pol, e);
         e = combine(e, e);
     }
     ll res = 0;
@@ -55,7 +58,7 @@ ll linearRec(Poly S, Poly tr, ll k)
     return res;
 }
 vector<ll> x;
-// some brute forced linear-recurrence S
+// some brute forced linear-recurrence x
 vector<ll> tr = BerlekampMassey(x);
 x.resize(tr.size());
 ll ans = linearRec(x, tr, k)

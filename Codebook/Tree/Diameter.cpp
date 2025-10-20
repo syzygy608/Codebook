@@ -7,7 +7,8 @@ ll dfs(int u, int parent)
     int mx = 0, smx = 0;
     for(auto v : graph[u])
     {
-        if(v.first == parent) continue;
+        if(v.first == parent)
+            continue;
         dfs(v.first, u);
         int d = dfs(v.first, u) + v.second;
         if(d > mx)

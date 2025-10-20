@@ -17,7 +17,8 @@ int main()
     }
     sort(a.begin() + 1, a.end());
     vector<pair<ll, ll>> dp(n + 1);
-    // {weight, time_duration}, weight max, time min
+    // {weight, time_duration}, weight max, time
+    // min
     vector<int> pre(n + 1);
     dp[0] = {0, 0};
     pre[0] = 0;
@@ -29,7 +30,8 @@ int main()
         {
             --it;
             int idx = it - a.begin();
-            dp[i] = max(dp[i - 1], {dp[idx].first + a[i].weight, dp[idx].second - a[i].len});
+            dp[i] =
+                max(dp[i - 1], {dp[idx].first + a[i].weight, dp[idx].second - a[i].len});
             if(dp[i] == dp[i - 1])
                 pre[i] = -1;
             else

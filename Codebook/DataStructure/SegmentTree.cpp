@@ -7,13 +7,16 @@ template <class T> struct Tree
         void pull() { val = lc->val + rc->val; }
         void push(int l, int r)
         {
-            if(!tag) return;
+            if(!tag)
+                return;
             val += (r - l + 1LL) * tag;
             if(l != r)
             {
-                if(!lc) lc = new Node();
+                if(!lc)
+                    lc = new Node();
                 lc->tag += tag;
-                if(!rc) rc = new Node();
+                if(!rc)
+                    rc = new Node();
                 rc->tag += tag;
             }
             tag = 0;
@@ -22,9 +25,11 @@ template <class T> struct Tree
     Node *root{};
     void update(Node *&node, int l, int r, int ql, int qr, T v)
     {
-        if(!node) node = new Node();
+        if(!node)
+            node = new Node();
         node->push(l, r);
-        if(qr < l || ql > r) return;
+        if(qr < l || ql > r)
+            return;
         if(ql <= l && r <= qr)
         {
             node->tag += v;
@@ -38,10 +43,13 @@ template <class T> struct Tree
     }
     T query(Node *&node, int l, int r, int ql, int qr)
     {
-        if(!node) node = new Node();
+        if(!node)
+            node = new Node();
         node->push(l, r);
-        if(qr < l || ql > r) return {};
-        if(ql <= l && r <= qr) return node->val;
+        if(qr < l || ql > r)
+            return {};
+        if(ql <= l && r <= qr)
+            return node->val;
         int M = (l + r) >> 1;
         T res = 0;
         res += query(node->lc, l, M, ql, qr);

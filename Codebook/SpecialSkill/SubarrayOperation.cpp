@@ -8,7 +8,8 @@ for(int i = n - 1; i >= 0; --i)
     for(int j = 1; j < ors.size(); ++j)
     {
         ors[j].first |= nums[i];
-        if(ors[k].first == ors[j].first) ors[k].second = ors[j].second;
+        if(ors[k].first == ors[j].first)
+            ors[k].second = ors[j].second;
         // 合併相同的 or 值，取最小的 end index
         else
             ors[++k] = ors[j];

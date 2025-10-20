@@ -15,7 +15,8 @@ void fft(vector<cd> &a, bool inv)
         for(; j & bit; bit >>= 1)
             j ^= bit;
         j ^= bit;
-        if(i < j) swap(a[i], a[j]);
+        if(i < j)
+            swap(a[i], a[j]);
     }
     for(int len = 2; len <= N; len <<= 1)
     {

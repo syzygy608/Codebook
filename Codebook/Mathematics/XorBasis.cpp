@@ -1,14 +1,8 @@
-ll p[53];
+vector<ll> p;
 void add(ll x)
 {
-    for(ll i = 52; i >= 0; --i)
-    {
-        if(((x >> i) & 1ll) == 0) continue;
-        if(!p[i])
-        {
-            p[i] = x;
-            break;
-        }
-        x ^= p[i];
-    }
+    for(ll i : p)
+        x = min(x, x ^ i);
+    if(x)
+        p.push_back(x);
 }

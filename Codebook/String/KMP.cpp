@@ -1,18 +1,17 @@
-int match(string s, string t)
+
+int F[N];
+void Failure(string &pat)
 {
-    string f = s + '#' + t;
-    int ret = 0;
-    vector<int> pi(f.size());
-    for(int i = 1; i < pi.size(); ++i)
+    // build Failure Function
+    int n = (int)pat.size(), j = 0;
+    F[0] = 0;
+    for(int i = 1; i < n; i++)
     {
-        int len = pi[i - 1];
-        while(len && f[i] != f[len])
-            len = pi[len - 1];
-        if(f[i] == f[len])
-        {
-            pi[i] = len + 1;
-            if(pi[i] == s.size()) ret++;
-        }
+        while(j != 0 && pat[i] != pat[j])
+            j = F[j - 1];
+        if(pat[j] == pat[i])
+            j++;
+        F[i] = j;
     }
-    return ret;
 }
+// 最長公共真前後綴長度

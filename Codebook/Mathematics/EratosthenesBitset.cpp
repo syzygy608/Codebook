@@ -12,6 +12,7 @@ vector<int> eratosthenesSieve(int lim)
                 isprime[j] = 0;
     vector<int> pr;
     for(int i = 2; i <= lim; ++i)
-        if(isprime[i]) pr.push_back(i);
+        if(isprime[i])
+            pr.push_back(i);
     return pr;
 }

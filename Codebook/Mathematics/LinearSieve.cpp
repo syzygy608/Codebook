@@ -12,9 +12,21 @@ void sieve(int n)
         }
         for(auto p : primes)
         {
-            if(i * p > n) break;
+            if(i * p > n)
+                break;
             minp[i * p] = p;
-            if(p == minp[i]) break;
+            if(p == minp[i])
+                break;
         }
     }
+}
+vector<int> factorial(int x)
+{
+    vector<int> res;
+    while(x > 1)
+    {
+        res.push_back(minp[x]);
+        x /= minp[x];
+    }
+    return res;
 }

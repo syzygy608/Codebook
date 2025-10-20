@@ -1,7 +1,8 @@
 void reorder(vector<Pt> &P)
 {
     rotate(P.begin(),
-           min_element(P.begin(), P.end(), [&](Pt a, Pt b) { return make_pair(a.y, a.x) < make_pair(b.y, b.x); }),
+           min_element(P.begin(), P.end(), [&](Pt a, Pt b)
+                       { return make_pair(a.y, a.x) < make_pair(b.y, b.x); }),
            P.end());
 }
 vector<Pt> Minkowski(vector<Pt> P, vector<Pt> Q)
@@ -16,8 +17,10 @@ vector<Pt> Minkowski(vector<Pt> P, vector<Pt> Q)
     {
         ans.push_back(P[i] + Q[j]);
         auto val = (P[i + 1] - P[i]) ^ (Q[j + 1] - Q[j]);
-        if(val >= 0) i++;
-        if(val <= 0) j++;
+        if(val >= 0)
+            i++;
+        if(val <= 0)
+            j++;
     }
     return ans;
 }

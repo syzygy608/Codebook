@@ -7,30 +7,36 @@ void dfs(int now, int fa)
     mxson[now] = -1;
     for(auto v : G[now])
     {
-        if(v == fa) continue;
+        if(v == fa)
+            continue;
         dfs(v, now);
         sz[now] += sz[v];
-        if(mxson[now] == -1 || sz[v] > sz[mxson[now]]) mxson[now] = v;
+        if(mxson[now] == -1 || sz[v] > sz[mxson[now]])
+            mxson[now] = v;
     }
 }
 void dfs2(int now, int top)
 {
     topf[now] = top;
     idx[now] = ++timer;
-    if(mxson[now]) dfs2(mxson[now], top);
+    if(mxson[now])
+        dfs2(mxson[now], top);
     for(auto v : G[now])
-        if(v != far[now] && v != mxson[now]) dfs2(v, v); // new chain
+        if(v != far[now] && v != mxson[now])
+            dfs2(v, v); // new chain
 }
 ll query_path(int x, int y)
 {
     ll res = 0;
     while(topf[x] != topf[y])
     {
-        if(dep[topf[x]] < dep[topf[y]]) swap(x, y);
+        if(dep[topf[x]] < dep[topf[y]])
+            swap(x, y);
         res = (res + qry(0, timer, idx[topf[x]], idx[x])) % mod;
         x = far[topf[x]];
     }
-    if(idx[x] > idx[y]) swap(x, y);
+    if(idx[x] > idx[y])
+        swap(x, y);
     res = (res + qry(0, timer, idx[x], idx[y])) % mod;
     return res;
 }

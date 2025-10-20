@@ -12,7 +12,8 @@ string mcp(string s)
             j += k + 1;
         else
             i += k + 1;
-        if(i == j) j++;
+        if(i == j)
+            j++;
     }
     int ans = i < n ? i : j;
     return s.substr(ans, n);

@@ -5,69 +5,75 @@ template <class T, class C> struct MCMF
         int to;
         C cap;
         T cost;
-        Edge(int v, int c, int f) : to(v), cap(c), cost(f) {}
+        Edge(int v, C c, T f) : to(v), cap(c), cost(f) {}
     };
     const T INF = numeric_limits<T>::max() / 2;
     const int n;
     vector<Edge> e;
     vector<vector<int>> g;
-    vector<T> dis;
+    vector<T> dis, pot;
     vector<int> pre;
     MCMF(int n) : n(n), g(n) {}
-    bool spfa(int s, int t)
-    {
-        dis.assign(n, INF);
-        pre.assign(n, -1);
-        vector<bool> inqueue(n, false);
-        queue<int> q;
-        dis[s] = 0;
-        q.push(s);
-        while(q.size())
-        {
-            int u = q.front();
-            q.pop();
-            inqueue[u] = false;
-            for(int i : g[u])
-            {
-                auto [v, c, f] = e[i];
-                if(c > 0 && dis[v] > f + dis[u])
-                {
-                    dis[v] = dis[u] + f;
-                    pre[v] = i;
-                    if(!inqueue[v])
-                    {
-                        q.push(v);
-                        inqueue[v] = true;
-                    }
-                }
-            }
-        }
-        return dis[t] != INF;
-    }
-    void addEdge(int u, int v, int cap, int cost)
+    void addEdge(int u, int v, C cap, T cost)
     {
         g[u].push_back(e.size());
         e.emplace_back(v, cap, cost);
         g[v].push_back(e.size());
         e.emplace_back(u, 0, -cost);
     }
-    pair<C, T> flow(int s, int t)
+    bool dijkstra(int s, int t)
     {
+        dis.assign(n, INF);
+        pre.assign(n, -1);
+        using P = pair<T, int>;
+        priority_queue<P, vector<P>, greater<P>> pq;
+        dis[s] = 0;
+        pq.emplace(0, s);
+        while(!pq.empty())
+        {
+            auto [d, u] = pq.top();
+            pq.pop();
+            if(d != dis[u])
+                continue;
+            for(int i : g[u])
+            {
+                auto [v, c, f] = e[i];
+                if(c > 0)
+                {
+                    T nd = d + f + pot[u] - pot[v];
+                    if(nd < dis[v])
+                    {
+                        dis[v] = nd;
+                        pre[v] = i;
+                        pq.emplace(nd, v);
+                    }
+                }
+            }
+        }
+        return dis[t] != INF;
+    }
+    pair<C, T> flow(int s, int t, C f = numeric_limits<C>::max())
+    {
+        pot.assign(n, 0);
         C flow = 0;
         T cost = 0;
-        while(spfa(s, t))
+        while(f > 0 && dijkstra(s, t))
         {
-            T aug = INF;
-            for(int i = t; i != s; i = e[pre[i] ^ 1].to)
-                aug = min(aug, e[pre[i]].cap);
-            for(int i = t; i != s; i = e[pre[i] ^ 1].to)
+            for(int i = 0; i < n; i++)
+                if(dis[i] < INF)
+                    pot[i] += dis[i];
+            C aug = f;
+            for(int v = t; v != s; v = e[pre[v] ^ 1].to)
+                aug = min(aug, e[pre[v]].cap);
+            for(int v = t; v != s; v = e[pre[v] ^ 1].to)
             {
-                e[pre[i]].cap -= aug;
-                e[pre[i] ^ 1].cap += aug;
+                e[pre[v]].cap -= aug;
+                e[pre[v] ^ 1].cap += aug;
             }
             flow += aug;
-            cost += 1ll * aug * dis[t];
+            cost += aug * pot[t];
+            f -= aug;
         }
-        return make_pair(flow, cost);
+        return {flow, cost};
     }
 };

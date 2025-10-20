@@ -1,26 +1,31 @@
 template <class T> struct MaxFlow
 {
-    struct _Edge
+    struct Edge
     {
         int to;
         T cap;
-        _Edge(int to, T cap) : to(to), cap(cap) {}
+        Edge(int to, T cap) : to(to), cap(cap) {}
     };
     int n;
-    vector<_Edge> e;
+    vector<Edge> e;
     vector<vector<int>> g;
     vector<int> cur, h;
-    MaxFlow() {}
-    MaxFlow(int n) { init(n); }
-    void init(int n)
+    T max_cap, INF = numeric_limits<T>::max() / 2;
+    MaxFlow(int n = 0) : n(n), max_cap(0)
     {
-        this->n = n;
-        e.clear();
         g.assign(n, {});
         cur.resize(n);
         h.resize(n);
     }
-    bool bfs(int s, int t)
+    void addEdge(int u, int v, T c)
+    {
+        max_cap = max(max_cap, c);
+        g[u].push_back(e.size());
+        e.emplace_back(v, c);
+        g[v].push_back(e.size());
+        e.emplace_back(u, 0);
+    }
+    bool bfs(int s, int t, T base = 1)
     {
         h.assign(n, -1);
         queue<int> que;
@@ -28,54 +33,59 @@ template <class T> struct MaxFlow
         que.push(s);
         while(!que.empty())
         {
-            const int u = que.front();
+            int u = que.front();
             que.pop();
             for(int i : g[u])
             {
                 auto [v, c] = e[i];
-                if(c > 0 && h[v] == -1)
+                if(c >= base && h[v] == -1)
                 {
                     h[v] = h[u] + 1;
-                    if(v == t) return true;
+                    if(v == t)
+                        return true;
                     que.push(v);
                 }
             }
         }
         return false;
     }
-    T dfs(int u, int t, T f)
+    T dfs(int u, int t, T f, T base)
     {
-        if(u == t) return f;
-        auto r = f;
-        for(int &i = cur[u]; i < int(g[u].size()); ++i)
+        if(u == t)
+            return f;
+        T r = f;
+        for(int &i = cur[u]; i < ssize(g[u]); ++i)
         {
-            const int j = g[u][i];
+            int j = g[u][i];
             auto [v, c] = e[j];
-            if(c > 0 && h[v] == h[u] + 1)
+            if(c >= base && h[v] == h[u] + 1)
             {
-                auto a = dfs(v, t, min(r, c));
-                e[j].cap -= a;
-                e[j ^ 1].cap += a;
-                r -= a;
-                if(r == 0) return f;
+                T a = dfs(v, t, min(r, c), base);
+                if(a > 0)
+                {
+                    e[j].cap -= a;
+                    e[j ^ 1].cap += a;
+                    r -= a;
+                    if(r < base)
+                        break;
+                }
             }
         }
         return f - r;
     }
-    void addEdge(int u, int v, T c)
-    {
-        g[u].push_back(e.size());
-        e.emplace_back(v, c);
-        g[v].push_back(e.size());
-        e.emplace_back(u, 0);
-    }
     T flow(int s, int t)
     {
+        if(max_cap == 0)
+            return 0;
         T ans = 0;
-        while(bfs(s, t))
+        for(int bit = 63 - __builtin_clzll(max_cap); bit >= 0; bit--)
         {
-            cur.assign(n, 0);
-            ans += dfs(s, t, numeric_limits<T>::max());
+            T base = T(1) << bit;
+            while(bfs(s, t, base))
+            {
+                cur.assign(n, 0);
+                ans += dfs(s, t, INF, base);
+            }
         }
         return ans;
     }
@@ -85,24 +95,5 @@ template <class T> struct MaxFlow
         for(int i = 0; i < n; i++)
             c[i] = (h[i] != -1);
         return c;
-    }
-    struct Edge
-    {
-        int from, to;
-        T cap, flow;
-    };
-    vector<Edge> edges()
-    {
-        vector<Edge> a;
-        for(int i = 0; i < e.size(); i += 2)
-        {
-            Edge x;
-            x.from = e[i + 1].to;
-            x.to = e[i].to;
-            x.cap = e[i].cap + e[i + 1].cap;
-            x.flow = e[i + 1].cap;
-            a.push_back(x);
-        }
-        return a;
     }
 };

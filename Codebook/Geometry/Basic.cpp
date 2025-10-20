@@ -33,10 +33,11 @@ struct Cir
 int sign(T x) { return abs(x) <= eps ? 0 : (x > 0 ? 1 : -1); }
 T abs2(Pt o) { return o.x * o.x + o.y * o.y; }
 T abs(Pt o) { return sqrt(abs2(o)); }
+T cross(Pt a, Pt b, Pt c) { return (b - a) ^ (c - a); }
 int ori(Pt o, Pt a, Pt b)
 {
     // 0: on, 1: CCW, -1: CW
-    return sign((o - a) ^ (o - b));
+    return sign(cross(o, a, b));
 }
 bool btw(Pt a, Pt b, Pt c)
 {
@@ -44,7 +45,8 @@ bool btw(Pt a, Pt b, Pt c)
     // ori(a, b, c) == 0 共線
     return ori(a, b, c) == 0 && sign((c - a) * (c - b)) <= 0;
 }
-T area(Pt a, Pt b, Pt c) { return abs((a - b) ^ (a - c)) / 2; }
+
+T area(Pt a, Pt b, Pt c) { return abs(cross(a, b, c)) / 2; }
 Pt unit(Pt o) { return o / abs(o); }
 Pt rot(Pt a, double o)
 {
