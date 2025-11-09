@@ -16,10 +16,10 @@ struct Hash
             p2[i + 1] = (BASE * p2[i]) % P2;
         }
     }
-    ull get(int l, int r) // [l, r], 0-based
+    ull get(int l, int r) // [l, r], 1-based
     {
-        ull v1 = (h1[r + 1] - h1[l] * p1[r - l + 1] % P1 + P1) % P1;
-        ull v2 = (h2[r + 1] - h2[l] * p2[r - l + 1] % P2 + P2) % P2;
+        ull v1 = (h1[r] - h1[l - 1] * p1[r - l + 1] % P1 + P1) % P1;
+        ull v2 = (h2[r] - h2[l - 1] * p2[r - l + 1] % P2 + P2) % P2;
         return (v1 << 32 | v2);
     }
     // must check p1, p2, h1, h2
