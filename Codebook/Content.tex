@@ -159,6 +159,21 @@
 \section{Dynamic Programming}
 \subsection{Various Knapsack}
 \lstinputlisting{DynamicProgramming/VariousPack.cpp}
+\subsection{Large Infinite Knapsack (同餘最短路)}
+
+給定 $x, y, z$ 和 $H$，問 $a_x x + a_y y + a_z z$ 可以湊出幾個介於 $[1, H]$ 的數字，
+同時滿足 $a_x, a_y, a_z$ 為非負整數，其實就相當於無限背包問題，問每種物品任選可以湊出幾種結果，介於 $[1, H]$，
+在 $H$ 不大時可以直接背包，假設 $H$ 很大，但是 $x, y, z$ 不大，考慮同餘最短路。
+
+假設有辦法使得 $a_y y + a_z z = i$，則 $i, i + x, i + 2x, \cdots, i + kx$ 都是可以湊出來的，
+因此我們只要求出能達到 $i \pmod x$ 的最小權值 $f(i)$，則有 $\lfloor \frac{H - f(i)}{x} \rfloor + 1$ 的數字都可以湊出來。
+透過最短路求解，建立邊 $i \rightarrow (i + y) \bmod x$ 權重為 $y$，隨機圖上 SPFA 很快，時間複雜度跟 $x$ 剩餘係大小有關，因此都選最小可能的 $x$。
+
+用最短路寫同餘最短路如同用手機玩原神，一位高人如是說。
+因為 $i + ky \pmod x$ 最後還是會回到 $i$，此時 $k = \frac{x}{\gcd(x, y)}$，因此其實不用跑最短路，
+只要沿著環繞兩圈必能求解，時間複雜度 $O(nX)$。
+
+\lstinputlisting{DynamicProgramming/LargeInfiniteKnapsack.cpp}
 \subsection{Activity Weighted}
 \lstinputlisting{DynamicProgramming/ActivityWeight.cpp}
 \subsection{Digit DP}
@@ -185,6 +200,8 @@
 \lstinputlisting{String/TrieAndAC.cpp}
 \subsection{Manacher}
 \lstinputlisting{String/Manacher.cpp}
+\subsection{Multiple Pattern Matching with Modify}
+\lstinputlisting{String/BitsetMatching.cpp}
 
 \section{Speicial Skill}
 \subsection{int 128}
