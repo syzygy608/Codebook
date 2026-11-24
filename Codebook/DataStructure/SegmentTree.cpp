@@ -9,12 +9,12 @@ template <class T> struct Tree
     void pr(int x) { (!rc[x]) ? rc[x] = idx++ : return; }
     void push(int x, int l, int r)
     {
-        pl(x), pr(x);
         if(!tag[x])
             return;
         val[x] += (r - l + 1LL) * tag[x];
         if(l != r)
         {
+            pl(x), pr(x);
             tag[lc[x]] += tag[x];
             tag[rc[x]] += tag[x];
         }
