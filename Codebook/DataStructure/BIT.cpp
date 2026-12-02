@@ -12,7 +12,7 @@ struct BIT
             res += s[r];
             r -= lowbit(r);
         }
-        return ret;
+        return res;
     }
     void add(int x, int v)
     {
