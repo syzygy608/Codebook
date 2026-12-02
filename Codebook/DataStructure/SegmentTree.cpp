@@ -2,17 +2,24 @@ const int N = 100005;
 #define MID ((l + r) >> 1)
 template <class T> struct Tree
 {
-    T val[N << 1]{}, tag[N << 1]{};
-    int lc[N << 1]{}, rc[N << 1]{}, idx = 1;
+    vector<T> val, tag;
+    vector<int> lc, rc;
+    int idx = 1
+    Tree(int n)
+    {
+        int size = n << 1;
+        val.resize(size); tag.resize(size);
+        lc.resize(size); rc.resize(size);
+    }
     void pull(int x) { val[x] = val[lc[x]] + val[rc[x]]; }
-    void pl(int x) { (!lc[x]) ? lc[x] = idx++ : return; }
-    void pr(int x) { (!rc[x]) ? rc[x] = idx++ : return; }
+    void pl(int x) { if(!lc[x]) lc[x] = ++idx; }
+    void pr(int x) { if(!rc[x]) rc[x] = ++idx; }
     void push(int x, int l, int r)
     {
         pl(x), pr(x);
         if(!tag[x])
             return;
-        val[x] += (r - l + 1LL) * tag[x];
+        val[x] += (r - l + 1LL) * tag[x]; 
         if(l != r)
         {
             tag[lc[x]] += tag[x];
@@ -35,6 +42,7 @@ template <class T> struct Tree
         update(rc[x], MID + 1, r, ql, qr, v);
         pull(x);
     }
+    
     T query(int x, int l, int r, int ql, int qr)
     {
         push(x, l, r);
@@ -42,8 +50,7 @@ template <class T> struct Tree
             return {};
         if(ql <= l && r <= qr)
             return val[x];
-        T res = 0;
-        res += query(lc[x], l, MID, ql, qr);
+        T res = query(lc[x], l, MID, ql, qr);
         res += query(rc[x], MID + 1, r, ql, qr);
         return res;
     }

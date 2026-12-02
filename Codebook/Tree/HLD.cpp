@@ -19,7 +19,7 @@ void dfs2(int now, int top)
 {
     topf[now] = top;
     idx[now] = ++timer;
-    if(mxson[now])
+    if(mxson[now] != -1)
         dfs2(mxson[now], top);
     for(auto v : G[now])
         if(v != far[now] && v != mxson[now])
