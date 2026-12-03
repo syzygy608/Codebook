@@ -58,11 +58,3 @@ void merge(Node *&Treap, Node *left, Node *right)
         Treap->size = size(Treap->lc) + size(Treap->rc) + 1;
     }
 }
-void DFS_print(Node *Treap)
-{
-    if(!Treap)
-        return;
-    DFS_print(Treap->lc);
-    cout << Treap->val << '\n';
-    DFS_print(Treap->rc);
-}

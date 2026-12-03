@@ -14,8 +14,8 @@ Q.size();
 Q.modify(it, 6);
 Q.erase(it);
 
-template <typename T> using BST =
-    tree<T, null_type, less<T>, rb_tree_tag, tree_order_statistics_node_update>;
+template <typename T>
+using BST = tree<T, null_type, less<T>, rb_tree_tag, tree_order_statistics_node_update>;
 
 // 避免使用 less_equal
 bst.insert((x << 20) + i);

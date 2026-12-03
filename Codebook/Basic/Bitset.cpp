@@ -1,4 +1,4 @@
-bitset<5> b;                // 初始化 00000
+bitset<5> b; // 初始化 00000
 b[0] = 1;
 b.set();
 b.reset();

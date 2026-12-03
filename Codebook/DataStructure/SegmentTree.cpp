@@ -4,21 +4,30 @@ template <class T> struct Tree
 {
     vector<T> val, tag;
     vector<int> lc, rc;
-    int idx = 1
-    Tree(int n)
+    int idx = 1 Tree(int n)
     {
         int size = n << 1;
-        val.resize(size); tag.resize(size);
-        lc.resize(size); rc.resize(size);
+        val.resize(size);
+        tag.resize(size);
+        lc.resize(size);
+        rc.resize(size);
     }
     void pull(int x) { val[x] = val[lc[x]] + val[rc[x]]; }
-    void pl(int x) { if(!lc[x]) lc[x] = ++idx; }
-    void pr(int x) { if(!rc[x]) rc[x] = ++idx; }
+    void pl(int x)
+    {
+        if(!lc[x])
+            lc[x] = ++idx;
+    }
+    void pr(int x)
+    {
+        if(!rc[x])
+            rc[x] = ++idx;
+    }
     void push(int x, int l, int r)
     {
         if(!tag[x])
             return;
-        val[x] += (r - l + 1LL) * tag[x]; 
+        val[x] += (r - l + 1LL) * tag[x];
         if(l != r)
         {
             pl(x), pr(x);
@@ -42,7 +51,7 @@ template <class T> struct Tree
         update(rc[x], MID + 1, r, ql, qr, v);
         pull(x);
     }
-    
+
     T query(int x, int l, int r, int ql, int qr)
     {
         push(x, l, r);
